@@ -54,17 +54,17 @@ OR (Lead Status = `Demo Scheduled` AND `Date_Reached_Demo_Scheduled__c` is empty
 | 1 | D0 | If/else | Enrolled in W0 in the last 30 days → end (no double confirmations when a demo is rebooked) |
 | 2 | D0 | Update field | `LC_Stage` = Demo booked |
 | 3 | D0 | Campaign member | `LC27 Lifecycle` → `Enrolled - Demo booked` |
-| 4 | D0, straight away | Send email | **D1 · Before your demo** (Personal note template, from the owner). Subject `Before we meet: 3 quick things`. Preview `So we spend the 30 minutes on what matters to you`. Body: what the demo covers, three questions to think about (number of locations, where guests leave reviews and messages, the tools in use today), and a 2-minute Alfie + Rockie video `[ASSET]`. |
+| 4 | D0, straight away | Send email | **D1 · Before your demo** (Personal note template with banner). From `marketing@momos.com` as "Momos", Reply-To = contact owner, so questions and reschedules reach the rep. Subject `Before we meet: 3 quick things`. Preview `So we spend the 30 minutes on what matters to you`. Body: what the demo covers, three questions to think about (number of locations, where guests leave reviews and messages, the tools in use today), and a 2-minute Alfie + Rockie video `[ASSET]`. |
 | 5 | D0 | Task (High, due today) | "Pre-demo prep: {{company}}". Description: "Before the demo: pull Google rating, review count and reply rate for 3 of their locations. Note one unanswered review to show live. Add to the opportunity notes." |
 | 6 | D0 | Slack | "📅 Demo booked: {{first name}} {{last name}}, {{company}} ({{segment}}). Owner {{owner}}." |
 | 7 | D0 | If/else | Contact role on an opportunity with `Product Demo Date` in the future? |
 | 7a | Yes | Wait for condition (max 21 days) | `Product Demo Date` is tomorrow, then wait for 9:00 recipient time |
-| 7b | | Send email | **D2 · See you tomorrow**. Subject `See you tomorrow, {{first name}}`. Preview `The agenda, and how to move it if you need to`. Short agenda. "Need another time? Reply here or propose a new time on the calendar invite." |
+| 7b | | Send email | **D2 · See you tomorrow** (from marketing, Reply-To owner). Subject `See you tomorrow, {{first name}}`. Preview `The agenda, and how to move it if you need to`. Short agenda. "Need another time? Reply here or propose a new time on the calendar invite." |
 | 7c | No | | Skip. The calendar invite sends the reminder. |
 | 8 | D0 → D10 | Wait for condition (max 10 days) | Lead Status = `Sales Accepted (SQL)` OR contact role on an opportunity with Stage SQL or later → **end** (W1 picks them up) |
 | 9 | D10, timed out | Task (High) | "Demo status: did {{first name}} show?" Description: "Held: set Lead Status to Sales Accepted (SQL), or create the opportunity at SQL. No-show: send a new Google Calendar invite or reply to their email. Not a fit: set Disqualified." |
 | 10 | D12 | If/else | Lead Status still `Demo Scheduled`? |
-| 10a | Yes | Send email | **D3 · Sorry we missed you** (from the owner). Subject `Want to find another time?`. Preview `Send me two times that work this week`. Two lines, no blame: "Reply with two times that suit you and I'll send a new invite." |
+| 10a | Yes | Send email | **D3 · Sorry we missed you** (from marketing, Reply-To owner). Subject `Want to find another time?`. Preview `Send me two times that work this week`. Two lines, no blame: "Reply with two times that suit you and I'll send a new invite." |
 | 10b | No | End | |
 | 11 | D21 | If/else | Still `Demo Scheduled`, and **no** opportunity on the contact or the account → `LC_Stall_Reason` = "No-show, not rebooked", Slack "🟠 Demo no-show: …", Start W8 Nurture. Still `Demo Scheduled` **with** an opportunity → Slack "⚠️ {{company}} has an opportunity but the lead is still Demo Scheduled. Set the stage.", no nurture (it was probably held and not logged). Otherwise end. |
 
@@ -196,7 +196,8 @@ Backup when there's no contact role: Contact `Date_Reached_Sales_Accepted_SQL__c
 - **Calendar:** Google Calendar only, no booking link. Reschedule and rebook go through a reply or the calendar invite (D2, D3).
 - **SQL:** set by hand by the AE (to be confirmed with sales ops). W1's Direct path covers SQLs set without a logged demo.
 
+- **W0 emails:** sent from marketing (`marketing@momos.com`, "Momos") with Reply-To set to the contact owner.
+- **Demo Scheduled:** reps set it for every demo (to be confirmed). If W0 enrolments look low against demos held, add a daily Slack list of opportunities with a `Product Demo Date` and no Demo Scheduled lead.
+
 ## Still to decide before building
-1. **Who should own the D1 "Before your demo" email?** It goes to the contact owner. Does the owner on a Demo Scheduled lead stay the SDR, or switch to the AE?
-2. **Do reps set `Demo Scheduled` every time they send a Google Calendar demo invite?** W0 only works if they do. If not, the fallback is a daily Slack list of new opportunities with a `Product Demo Date` but no Demo Scheduled lead.
-3. **The two stale demo fields** on Opportunity: retire them, or fix the Salesforce flow that stamps them?
+1. **The two stale demo fields** on Opportunity: retire them, or fix the Salesforce flow that stamps them?
