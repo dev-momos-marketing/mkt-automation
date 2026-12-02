@@ -201,3 +201,42 @@ Backup when there's no contact role: Contact `Date_Reached_Sales_Accepted_SQL__c
 
 ## Still to decide before building
 1. **The two stale demo fields** on Opportunity: retire them, or fix the Salesforce flow that stamps them?
+
+---
+
+## Build log: W0 (built 2026-12-02, PAUSED, emails are unpublished drafts)
+
+Everything lives in the Conversion folder **[Lifecycle 2027]** (`3a1e96a1-027a-483d-b50e-e827eaa7b247`).
+
+| Item | ID | Notes |
+|---|---|---|
+| Workflow `[LC27] W0 · Demo booked` | `f344f967-8d8e-46b2-a103-d349ebb64efb` | Status PAUSED, never activated |
+| D1 `Before we meet: 3 quick things` | `1f709071-a066-4ba4-93cd-6d4eec9398b1` | Draft |
+| D2 `See you tomorrow, {first name}` | `767478a6-e1d9-499d-91e5-5eb66f09877a` | Draft |
+| D3 `Want to find another time?` | `cdb53350-cb27-42f2-a9f9-16c10d2350a3` | Draft |
+| Contact field `lc_stage` | `2dd0e91a-8b5a-45d1-ab10-e7f1ebe6474b` | STRING |
+| Contact field `lc_stall_reason` | `3af78b0c-4011-49be-ab3f-6554203c0cd5` | STRING |
+| Contact field `lc_demo_reminder_date` | `30fcf8b4-f994-4d6c-8952-763f55a25ad8` | DATE, helper for D2 timing |
+
+All three emails: From `marketing@momos.com` as "Momos", Reply-To = contact owner (falls back to marketing@), Default topic, Personal-note banner design.
+
+### What was built vs the spec above
+
+- **Trigger:** as specced. Re-enrol Always. Loop guard: the "status only, no date" path also needs `lc_stage` not already `Demo booked` / `Stalled` (Conversion can't reference the workflow's own ID at creation).
+- **Exit:** Lead Status = Sales Accepted (SQL), Disqualified or Nurture / Recycle, or unsubscribed. There is no "Not Interested" lead status in the data. SQL is an exit, which replaces spec step 8 (wait for SQL then end). No "live customer" exit yet.
+- **Steps 2, 4, 5, 6:** as specced. Step 3 (campaign status) is skipped until the `LC27 Lifecycle` campaign exists.
+- **Step 7 (D2):** Conversion can't put two date checks on one opportunity field, so a Liquid step writes the earliest future `DemoDate__c` minus 1 day into `lc_demo_reminder_date`. The workflow then waits for that date (max ~14 days after the contact's demo-scheduled date), checks the demo is still ahead, and sends D2 between 9am and 12pm recipient time. The Liquid only runs live, so test it on one contact before go-live.
+- **Step 9 timing:** no demo date → task on day 10. Demo date known → task 2 days after the D2 step.
+- **Step 10:** D3 two days after the task, only if still Demo Scheduled.
+- **Step 11:** nine days later. Still Demo Scheduled with an open opp (SQL/SAL/SQO/Trial) → Slack ⚠️. Still Demo Scheduled without one → `lc_stall_reason` = "No-show, not rebooked", `lc_stage` = Stalled, Slack 🟠. **Start W8 is not wired** (W8 isn't built yet).
+- **Slack:** posts to the channel used by `[Lifecycle] Slack automation (SDR leads - hot leads)` (`C041HCUBV3K`). Swap it if W0 should post elsewhere.
+- **D1 video button:** links to the product education hub until the 2-min Alfie + Rockie video exists.
+
+### Before go-live
+
+1. Review and publish D1–D3 in Conversion (a person publishes).
+2. Test the reminder-date Liquid on one contact with a future `DemoDate__c`.
+3. Confirm the Slack channel and that reps set Lead Status = Demo Scheduled.
+4. Activate the workflow.
+
+Rebuild sources: `build/gen_w0_emails.py` (email JSON) and `build/build_w0_workflow.py` (workflow graph).
