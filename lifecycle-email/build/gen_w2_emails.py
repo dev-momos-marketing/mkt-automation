@@ -17,6 +17,7 @@ PM = CS + "/papa-murphys-turns-guest-feedback-into-2m-in-recovered-revenue"
 LEE = CS + "/how-lees-famous-recipe-chicken-boosted-review-response-rates-by-24-driving-faster-recovery-and-smarter-guest-feedback"
 e = Email(); e.hero(H_CONTENT, "Stories from teams like yours", f"{PM}?{U}sal-a1-hero")
 e.eyebrow("Customer stories · Guest feedback"); e.heading(t("Surveys, reviews and recovery in one place"))
+e.photo_row([(PHOTO_SQ["papa"], "Papa Murphy's", f"{PM}?{U}sal-a1-photo"), (PHOTO_SQ["lees"], "Lee's Famous Recipe Chicken", f"{LEE}?{U}sal-a1-photo")])
 e.text(spaced(hi(),
     para(t("One question that comes up after a first meeting: where does survey feedback live today, and who acts on it? Here's how two brands run it on Momos.")),
     para(b("Papa Murphy's"), t(" (1,000+ locations) collected 571,946 survey submissions in its first year on Momos. Unhappy guests got recovery offers from the same place, and CSAT went from 73.7% to 93.7%.")),
@@ -67,6 +68,13 @@ A3 = {
 for k, c in A3.items():
     e = Email(); e.hero(H_CONTENT, "Stories from teams like yours", f"{c['url']}?{U}sal-a3-{k}-hero")
     e.eyebrow(c["eyebrow"]); e.heading(t(c["head"]))
+    ph = {"smb": ("caribou", "Caribou Coffee"), "mid": ("lees", "Lee's Famous Recipe Chicken"), "ent": ("potbelly", "Potbelly")}
+    if k in ph:
+        e.photo(PHOTO[ph[k][0]], ph[k][1], f"{c['url']}?{U}sal-a3-{k}-photo")
+    else:
+        e.photo_row([(PHOTO_SQ["caribou"], "Caribou Coffee", f"{CAR}?{U}sal-a3-other-photo"),
+                     (PHOTO_SQ["lees"], "Lee's Famous Recipe Chicken", f"{LEE}?{U}sal-a3-other-photo"),
+                     (PHOTO_SQ["potbelly"], "Potbelly", f"{POT}?{U}sal-a3-other-photo")])
     intro = para(t("One more brand close to "), co(), t(" in size, and what changed for them on Momos.")) if k != "other" else \
             para(t("Three more restaurant brands running guest experience on Momos, and what changed for them."))
     e.text(spaced(hi(), intro, *c["body"]))

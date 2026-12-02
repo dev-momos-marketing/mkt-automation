@@ -10,16 +10,16 @@ def sign(e, line="Best,"):
 out = {}
 
 CASES = {
- "smb": dict(brand="Condado Tacos", url=CS+"condado-tacos", eyebrow="Customer story · Condado Tacos",
+ "smb": dict(photo="condado", brand="Condado Tacos", url=CS+"condado-tacos", eyebrow="Customer story · Condado Tacos",
    head="How Condado Tacos spots the same complaint across 30+ locations",
    body=[para(t("Condado Tacos runs 30+ locations. Momos tags every complaint by type, such as order accuracy, wait time and service quality, so the team sees when the same problem repeats across the chain.")),
          para(t("Reviews and messages from DoorDash, Facebook, Google, Grubhub, Olo, Punchh, Uber Eats and Yelp land in one place."))],
    stats=None),
- "mid": dict(brand="Just Salad", url=CS+"just-salad-consolidated-1000-monthly-customer-interactions-with-momos", eyebrow="Customer story · Just Salad",
+ "mid": dict(photo="justsalad", brand="Just Salad", url=CS+"just-salad-consolidated-1000-monthly-customer-interactions-with-momos", eyebrow="Customer story · Just Salad",
    head="How Just Salad handles guest feedback across 120+ locations",
    body=[para(t("Just Salad brought 1,000+ guest interactions a month into the Momos Inbox. Recovery offers go out from the same place, and when a guest redeems a winback offer, Momos asks them for an updated review."))],
    stats=[("1,200+", "hours saved a month"), ("95%", "review response rate, up from 75%"), ("99%", "faster response time")]),
- "ent": dict(brand="Papa Murphy's", url=CS+"papa-murphys-turns-guest-feedback-into-2m-in-recovered-revenue", eyebrow="Customer story · Papa Murphy's",
+ "ent": dict(photo="papa", brand="Papa Murphy's", url=CS+"papa-murphys-turns-guest-feedback-into-2m-in-recovered-revenue", eyebrow="Customer story · Papa Murphy's",
    head="How Papa Murphy's turned guest feedback into $2M+ in recovered revenue",
    body=[para(t("Papa Murphy's partnered with Momos in July 2024 across 1,000+ locations. One year in, 97.7% of review replies were automated and offers sent to unhappy guests had recovered more than $2M in revenue."))],
    stats=[("4.72", "average rating, up from 3.96"), ("$2M+", "recovered revenue"), ("93.7%", "CSAT, up from 73.7%")]),
@@ -33,6 +33,12 @@ CASES = {
 for k, c in CASES.items():
     e = Email(); e.hero(H_CONTENT, "Stories from teams like yours", f"{c['url']}?{U}sql-s1-{k}-hero")
     e.eyebrow(c["eyebrow"]); e.heading(t(c["head"]))
+    if k != "other":
+        e.photo(PHOTO[c["photo"]], c["brand"], f"{c['url']}?{U}sql-s1-{k}-photo")
+    else:
+        e.photo_row([(PHOTO_SQ["papa"], "Papa Murphy's", f"{CS}papa-murphys-turns-guest-feedback-into-2m-in-recovered-revenue?{U}sql-s1-other-photo"),
+                     (PHOTO_SQ["justsalad"], "Just Salad", f"{CS}just-salad-consolidated-1000-monthly-customer-interactions-with-momos?{U}sql-s1-other-photo"),
+                     (PHOTO_SQ["lees"], "Lee's Famous Recipe Chicken", f"{CS}how-lees-famous-recipe-chicken-boosted-review-response-rates-by-24-driving-faster-recovery-and-smarter-guest-feedback?{U}sql-s1-other-photo")])
     intro = para(t("Following up on our conversation: here's how a brand close to "), co(), t(" in size runs guest experience on Momos.")) if k != "other" else \
             para(t("Following up on our conversation: here's what a few brands changed after moving guest experience to Momos."))
     body = [hi(), intro] + c["body"]

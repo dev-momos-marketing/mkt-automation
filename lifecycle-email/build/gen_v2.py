@@ -9,6 +9,14 @@ H_ONBOARD = IMG("dde647bd-e7a6-4c23-8aad-d4d29d224883")
 H_SCORE = IMG("7fcb6655-724a-48aa-8662-10f462e1c96f")
 H_EVENT = IMG("c259b579-e8ed-430d-b679-4dbeb5db5424")
 STRIP = IMG("e80cdc98-2ab1-48f0-91d6-0252ccb18822")
+# Real photos from the momos.com case-study pages (re-hosted on Conversion)
+PHOTO = {"caribou": IMG("b2a56345-f12d-4a55-bca6-985daa02156a"), "lees": IMG("5b7c0d8d-ee10-48f9-b450-18c1ddce2a70"),
+         "papa": IMG("6fb0fbae-2fec-4413-b351-d44ffefb5de2"), "justsalad": IMG("dfdb9a3a-35bd-441b-b0c2-35c2ce25535f"),
+         "condado": IMG("3ca9f4ef-eecd-4052-b826-032fea88598f"), "potbelly": IMG("0d436553-fec6-4bcc-a74e-7388338e5885")}
+# 4:3 crops of the same photos, for side-by-side rows
+PHOTO_SQ = {"caribou": IMG("08e5b180-862b-44e7-ba7b-03e4bd4feeaf"), "lees": IMG("449c45e2-3b67-4ac5-aded-a458d38fa857"),
+            "papa": IMG("663c3030-0103-4a8b-8260-5adf23624133"), "justsalad": IMG("cca65dec-7ec8-443c-96aa-09ec1cf66d61"),
+            "potbelly": IMG("a8585cee-ffd2-49c2-b177-adb38616f790")}
 AV = {"alfie": IMG("e78ec41e-b0fa-40e7-834f-58152e66be1d"), "rockie": IMG("d853b4d8-dc37-4167-bf2d-549b2a788bcf"), "rosie": IMG("fbe0db40-bd70-4156-8b73-d555f7014305")}
 
 RED = "#D73E33"; INK = "#15181E"; BODY = "#4D4D4D"; MUTED = "#8A8A8A"; CREAM = "#FBF8F4"; BLUSH = "#FFEBEB"; DIVIDER = "#EAEAEA"
@@ -55,6 +63,15 @@ class Email:
     def image(self, src, alt, href, pad=P(8, 32, 8, 32), scale="100%"):
         self.add({"type": "image", "data": {"src": src, "alt": alt, "href": href},
                   "styles": {"scale": scale, "justify": "center", "padding": pad, "aspectRatio": "auto", "border": False}})
+    def photo(self, src, alt, href, pad=P(8, 32, 8, 32)):
+        self.add({"type": "image", "data": {"src": src, "alt": alt, "href": href},
+                  "styles": {"scale": "100%", "justify": "center", "padding": pad, "aspectRatio": "auto", "border": False, "borderRadius": "16px"}})
+    def photo_row(self, items, pad=P(8, 24, 8, 24)):
+        # items: [(src, alt, href)], side by side
+        cols = self.section("#FFFFFF", [round(100 / len(items))] * len(items), pad=pad, align="flex-start")
+        for (src, alt, href), col in zip(items, cols):
+            self.add({"type": "image", "data": {"src": src, "alt": alt, "href": href},
+                      "styles": {"scale": "100%", "justify": "center", "padding": P(0, 0, 0, 0), "aspectRatio": "auto", "border": False, "borderRadius": "12px"}}, col["children"])
     def eyebrow(self, label, color=None, top=32):
         c = color or self.accent
         self.add({"type": "text", "data": {"value": doc(para(t(label, 1)))},

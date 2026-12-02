@@ -330,3 +330,23 @@ Sender, Reply-To, topic and sign-off are the same as W1. Every number comes from
 4. Activate the workflow.
 
 Rebuild sources: `build/gen_w2_emails.py` (email JSON) and `build/build_w2_workflow.py` (workflow graph, reuses W1's helpers).
+
+## Update 2026-12-02: real customer photos in the case-study emails
+
+Photos come from the momos.com case-study pages. They're re-hosted on Conversion assets, and each one links to its case study (`utm_campaign=...-photo`). Only drafts changed; a person publishes.
+
+| Email | Photo |
+|---|---|
+| W1 S1 SMB | Condado Tacos |
+| W1 S1 Mid-Market | Just Salad |
+| W1 S1 Enterprise and Mega | Papa Murphy's |
+| W1 S1 Roundup | Row of Papa Murphy's, Just Salad and Lee's |
+| W2 A1 | Row of Papa Murphy's and Lee's |
+| W2 A3 SMB | Caribou Coffee |
+| W2 A3 Mid-Market | Lee's Famous Recipe Chicken |
+| W2 A3 Enterprise and Mega | Potbelly |
+| W2 A3 Roundup | Row of Caribou Coffee, Lee's and Potbelly |
+
+- **Image ids:** `PHOTO` (full width) and `PHOTO_SQ` (pre-cropped 4:3 for rows) in `build/gen_v2.py`. Photos in rows are pre-cropped because the editor ignores `aspectRatio`.
+- **Photos taken from the case-study hub card:** Potbelly and Condado. Their own pages have no unique photo.
+- **No photo needed:** S2, S3 and A2 aren't customer-story emails, so they're unchanged.
