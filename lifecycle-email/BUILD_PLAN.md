@@ -361,7 +361,7 @@ The first name and company name are live fields. `[Brackets]` mark the text to s
 
 | Template | Conversion id | Images | Use for |
 | --- | --- | --- | --- |
-| `LC27 · Template · Personal note (sales)` | `2ccb50e1-6786-4b24-9b97-6ce59fc04c0c` | Logo, plus a strip of customer logos under the signature (Potbelly, Caribou Coffee, Hopdoddy, Papa Murphy's) | S3, breakup-style notes, nurture notes. No button, an inline link only, so it reads like a 1:1 email. |
+| `LC27 · Template · Personal note (sales)` | `2ccb50e1-6786-4b24-9b97-6ce59fc04c0c` | Banner: "Guest experience for every location", with the three agents on a coral-blush panel. A strip of customer logos under the signature (Potbelly, Caribou Coffee, Hopdoddy, Papa Murphy's) | S3, breakup-style notes, nurture notes. No button, an inline link only, so it reads like a 1:1 email. |
 | `LC27 · Template · Content drop (case study / video)` | `7eb04d20-232b-4b3a-a5a6-9d894fa92f88` | Header 01: Rockie studying the data, line graph, coral-blush panel. Blush band with 3 result numbers and a pull quote. | S1, S2, A1–A3, SQO persona emails, Q-Ref, N1–N2 |
 | `LC27 · Template · Onboarding step` | `d4d75b25-1f65-49aa-b0f8-f50a004e7d23` | Header 02: red announcement with the agents cheering. One row per agent with the Alfie, Rockie and Rosie avatars. | P1, P2, O-A1–A6, O-U1–U5 |
 | `LC27 · Template · Scorecard / report` | `01922538-6f62-4256-a6db-9c92f855eef2` | Rockie layout: Rockie with the magnifier, olive line graph. Olive band with 3 numbers, plus a "Rockie's note" row. | P3 weekly scorecard, O-H1 monthly health, R1 renewal |

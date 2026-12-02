@@ -84,3 +84,16 @@ page("strip_trusted", f"""
 # 6. Agent avatars for onboarding steps (square, cream circle)
 for n in ["alfie", "rockie", "rosie"]:
     page(f"av_{n}", f'<img class=abs src="{A}av_{n}.png" style="left:0;top:0;width:240px;height:240px">', w=240, h=240, bg="transparent")
+
+# 6. Personal note: header 01 layout, the three agents standing on a coral-blush panel
+page("h_personal", f"""
+<img class=dots src="{A}dots.svg">
+<img class=logo src="{A}logo_full.svg">
+<h1 style="top:128px">Guest experience<br>for every <span style="color:#D73E33">location</span></h1>
+<div class=sub style="top:272px">Reviews, guest messages and insights<br>for restaurant brands, in one place</div>
+<div class=panel style="left:660px;top:60px;width:480px;height:280px;background:linear-gradient(135deg,#FF787A 0%,#FFEBEB 100%)">
+  <img class=abs src="{A}group_standing.png" style="left:-30px;top:44px;width:560px">
+  <img class=abs src="{A}star_white.svg" style="left:28px;top:24px;width:44px">
+  <img class=abs src="{A}star_white.svg" style="left:84px;top:16px;width:20px">
+</div>
+""")

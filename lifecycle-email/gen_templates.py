@@ -7,6 +7,7 @@ IMG = lambda i: "https://assets.conversion.ai/i/" + i
 H_CONTENT = IMG("541598af-efca-4a11-b749-7a6bd2a6f7b2")
 H_ONBOARD = IMG("dde647bd-e7a6-4c23-8aad-d4d29d224883")
 H_SCORE = IMG("7fcb6655-724a-48aa-8662-10f462e1c96f")
+H_PERSONAL = IMG("0c245b79-6447-412c-9c86-8868ee79cba9")
 H_EVENT = IMG("c259b579-e8ed-430d-b679-4dbeb5db5424")
 STRIP = IMG("e80cdc98-2ab1-48f0-91d6-0252ccb18822")
 AV = {"alfie": IMG("e78ec41e-b0fa-40e7-834f-58152e66be1d"), "rockie": IMG("d853b4d8-dc37-4167-bf2d-549b2a788bcf"), "rosie": IMG("fbe0db40-bd70-4156-8b73-d555f7014305")}
@@ -114,12 +115,12 @@ class Email:
 out = {}
 
 # T1 Personal note: reads like a 1:1 email; brand shows in the logo and the trusted-by strip
-e = Email(); e.logo()
+e = Email(); e.hero(H_PERSONAL, "Momos: guest experience for every location", f"https://www.momos.com/?{U}personal-note-hero")
 e.text(spaced(hi(),
     para(t("A quick one. If you're weighing whether a platform like ours fits a brand the size of "), co(), t(", it helps to know who else uses it.")),
     para(t("Potbelly, Caribou Coffee, Hopdoddy and Papa Murphy's all run guest experience on Momos. Their teams use it to reply to reviews, answer guest messages and spot issues across locations.")),
     para(t("If one of those names is a useful comparison, "), link(f"https://www.momos.com/case-studies?{U}personal-note", t("their stories are here")), t(". Happy to walk you through how they set it up.")),
-), pad=P(16, 32, 8, 32))
+), pad=P(32, 32, 8, 32))
 e.signoff("Best,", "[Your name]", "[Title] · Momos")
 e.image(STRIP, "Potbelly, Caribou Coffee, Hopdoddy and Papa Murphy's run guest experience on Momos", f"https://www.momos.com/case-studies?{U}personal-note-logos", pad=P(0, 0, 16, 0))
 out["t1_personal_note"] = e.data()
