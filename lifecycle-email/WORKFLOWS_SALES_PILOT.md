@@ -240,3 +240,50 @@ All three emails: From `marketing@momos.com` as "Momos", Reply-To = contact owne
 4. Activate the workflow.
 
 Rebuild sources: `build/gen_w0_emails.py` (email JSON) and `build/build_w0_workflow.py` (workflow graph).
+
+## Build log: W1 (built 2026-12-02, PAUSED, emails are unpublished drafts)
+
+Same folder: **[Lifecycle 2027]** (`3a1e96a1-027a-483d-b50e-e827eaa7b247`).
+
+| Item | ID | Notes |
+|---|---|---|
+| Workflow `[LC27] W1 · SQL` | `9032b0ca-f90b-4cd7-ac4f-8b1fe0732c4e` | Status PAUSED, never activated. 43 nodes |
+| S1 SMB `How Condado Tacos runs guest experience` | `d49e89d0-8cff-4a07-a8a0-b2540e55f324` | Draft |
+| S1 Mid-Market `How Just Salad runs guest experience` | `8f188266-26c0-4912-a3d2-d7bdc6065614` | Draft |
+| S1 Enterprise + Mega `How Papa Murphy's runs guest experience` | `e77aebf8-8274-4947-ba74-aedbbf9377a1` | Draft |
+| S1 To be Classified `How restaurant brands run guest experience` | `96d60c77-9a3b-4e9b-9750-c80cd8f402d3` | Draft, 3-brand roundup |
+| S2 `Two agents, 60 seconds` | `c9af78d3-a70d-439f-ad3c-c3c338d20db5` | Draft |
+| S3 `Who else is running Momos` | `da71d4cf-3173-4740-862b-200afb27c054` | Draft |
+
+All six emails: From = contact owner (falls back to `marketing@momos.com`), Reply-To = contact owner (same fallback), Default topic. The sign-off is the sender's name, `{{ sender.Name | default: 'The Momos team' }}`.
+
+Every number comes from a case study listed in `blog-migration/tools/momos.json`: Papa Murphy's, Just Salad, Lee's Famous Recipe Chicken, Caribou Coffee, Condado Tacos and Potbelly. The S2 agent copy and the one-week setup come from the same file.
+
+### What was built vs the spec above
+
+- **Trigger:** OR of (opportunity Stage = SQL AND opportunity Date Reached SQL in the last 3 days) and (contact `Date_Reached_Sales_Accepted_SQL__c` in the last 3 days). Re-enrol Always.
+- **Exit:** any opportunity on the company at SAL, SQO, Trial, Value Identified, Proposal, Negotiation, Billing or Closed Won. Also exits on Lead Status Disqualified or Nurture / Recycle, or on unsubscribe. Closed Lost is left out because old Closed Lost opps would exit live deals.
+- **D0:** `lc_stage` = SQL and the stall reason is cleared. Campaign status is skipped until the `LC27 Lifecycle` campaign exists.
+- **W0 vs Direct:** decided by "enrolled in W0 in the last 30 days".
+  - W0 path: recap task (High, due in 8h), then a 2-day wait.
+  - Direct path: 1-day wait, intro + call task (High), then a 1-day wait.
+- **D2 segment mapping differs from the spec.** The spec put Papa Murphy's on Mid-Market, but Papa Murphy's has 1,000+ locations. The build uses:
+  - SMB: Condado Tacos.
+  - Mid-Market: Just Salad.
+  - Enterprise and Mega Enterprise: Papa Murphy's.
+  - Everyone else: a roundup that links to the case-study hub. This covers "To be Classified", which is 8,678 contacts.
+- **Condado Tacos has no published numbers.** The SMB email talks about complaint tagging and channels instead of stats.
+- **D4:** the LinkedIn + teardown task goes to the Direct path only, as specced.
+- **D7 S2:** there's no 60-second video yet, so the button links to momos.com/alfie.
+- **D10, D12, D14:** as specced.
+- **D21:** `lc_stall_reason` = "No next step by D21", `lc_stage` = Stalled, Slack 🟠 in `C041HCUBV3K`. **Start W8 is not wired** (W8 isn't built).
+- **Send window:** Mon–Thu 9–11am recipient time before S1, S2 and S3. Because of the window, real send days can slip a day or two later than D2/D7/D12.
+
+### Before go-live
+
+1. Review and publish the six emails in Conversion (a person publishes).
+2. Check that `momos.com/sales/sql-d1` (the call script in the D1 Direct task) exists, or change the task text.
+3. Confirm the Slack channel and the exit stage list.
+4. Activate the workflow.
+
+Rebuild sources: `build/gen_w1_emails.py` (email JSON) and `build/build_w1_workflow.py` (workflow graph).
