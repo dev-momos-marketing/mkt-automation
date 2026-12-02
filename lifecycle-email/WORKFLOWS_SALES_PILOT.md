@@ -350,3 +350,52 @@ Photos come from the momos.com case-study pages. They're re-hosted on Conversion
 - **Image ids:** `PHOTO` (full width) and `PHOTO_SQ` (pre-cropped 4:3 for rows) in `build/gen_v2.py`. Photos in rows are pre-cropped because the editor ignores `aspectRatio`.
 - **Photos taken from the case-study hub card:** Potbelly and Condado. Their own pages have no unique photo.
 - **No photo needed:** S2, S3 and A2 aren't customer-story emails, so they're unchanged.
+
+## Build log: W3 (built 2026-12-02, PAUSED, emails are unpublished drafts)
+
+Same folder: **[Lifecycle 2027]** (`3a1e96a1-027a-483d-b50e-e827eaa7b247`).
+
+| Item | ID | Notes |
+|---|---|---|
+| Workflow `[LC27] W3 · SQO` | `10b0dd7e-e4ce-4369-be00-b2388d1236fd` | Status PAUSED, never activated. 48 nodes |
+| D2 Q-Ops-1 `What your managers stop doing with Momos` | `acdb35d5-273a-45db-bc7b-fbc8cc51d966` | Draft |
+| D9 Q-Ops-2 | `79a3b789-953e-4969-ac8a-78a56d157a34` | Draft |
+| D2 Q-CX-1 `Every guest answered in minutes` | `c0522323-8635-4104-ac43-2f274b6e8dd8` | Draft |
+| D9 Q-CX-2 | `4d57c23b-2f75-4cd6-a702-f24c6e46dc14` | Draft |
+| D2 Q-Exec-1 | `c1b7e561-c97b-43c8-bb9f-67b7f3119b40` | Draft. Cites Luca, HBS working paper 12-016 (2011): one Yelp star = 5–9% revenue |
+| D9 Q-Exec-2 `Papa Murphy's first year on Momos` | `b6ba4d93-1079-4eca-9001-650ec3869f74` | Draft. Setup steps are generic Momos setup, not Papa Murphy's own |
+| D2 Q-Mkt-1 | `8a1434c2-7b0b-433d-8cfd-fc61130b2646` | Draft |
+| D9 Q-Mkt-2 `Turn guest feedback into campaigns` | `5a6ef34c-ec39-42f4-b5e2-7997f41f217f` | Draft |
+| D2 Q-Gen-1 `Every guest conversation in one inbox` | `fcf3c27b-27b6-491a-ab11-9a3c18fac67e` | Draft |
+| D9 Q-Gen-2 `See which location needs attention` | `d5eacbfd-f650-44f9-9962-bd7acf3695c2` | Draft |
+| D16 Q-Ref `Hear it from a customer` | `2b0cc478-02f8-48c7-9b02-e538cee2b7f2` | Draft, 3 customer quotes |
+
+Sender, Reply-To, topic and sign-off are the same as W1. Case-study numbers and quotes come from `blog-migration/tools/momos.json` and the momos.com case-study pages (Just Salad, Condado Tacos, Caribou Coffee / FoodVest, Papa Murphy's, Lee's).
+
+### What was built vs the spec above
+
+- **Trigger:** an opportunity at SQO or Value Identified whose Date Reached SQO (`60ba09d2…`) is in the last 3 days. Both conditions sit on the same opportunity. Re-enrol Always.
+- **Exit:** any opportunity on the company at Trial, Proposal, Negotiation, Billing or Closed Won, or unsubscribe. Closed Lost doesn't exit; the end of the workflow catches it.
+- **D0:** `lc_stage` = SQO, stall reason cleared. Campaign status is skipped, as in W1.
+- **D1, D3, D7 tasks:** persona kits, the Security + POS one-pager to IT, and sandbox access for the champion.
+- **D2 / D9 persona split** on contact `persona`, with five tracks: Operations, Customer Service, C-Level, Marketing, and everyone else (Gen).
+  - **Q-IT-1 and Q-Fin-1 aren't built:** the persona field has no IT or Finance value. The IT one-pager stays a task.
+  - **No persona kits or ops/exec assets exist yet,** so buttons go to case studies and product pages.
+  - **Q-CX-1 subject** is `Every guest answered in minutes`; "around the clock" had no source.
+- **D16 Q-Ref is a quotes email.** There's no customer reference video, so it shows three customer quotes (Condado Tacos, Just Salad, Caribou Coffee) and offers a reference call.
+- **D16 → D45 wait for condition:** the opportunity is Closed Lost with a Closed Lost Date in the last 46 days, OR it is still at SQO / Value Identified and Date Reached SQO is more than 45 days ago. There's no timeout setting, so the second clause stands in for the 45-day timeout.
+- **If/else on the outcome:**
+  - **Closed Lost:** `lc_stall_reason` = "Closed Lost".
+  - **Otherwise:** "No stage move in 45 days", `lc_stage` = Stalled, Slack 🟠.
+  - **Start W8 is not wired** on either branch; W8 isn't built.
+- **Send window:** Mon–Thu 9–11am recipient time before D2, D9 and D16.
+- **Footer:** the "Product education" link (product-education-hub, which returns 404) is now "Product" → `/product/unified-inbox`, for W3 emails onward. W0–W2 drafts still carry the old link.
+- **Validation:** the editor flags the 11 send nodes as "subject/sender not set" until each email is published. That is expected for drafts.
+
+### Before go-live
+
+1. Review and publish the 11 emails (a person publishes).
+2. Make sure committee members are contact roles on the opportunity with a persona set, or they get the Gen track.
+3. Activate the workflow.
+
+Rebuild sources: `build/gen_w3_emails.py` (email JSON) and `build/build_w3_workflow.py` (workflow graph, reuses W1's helpers).

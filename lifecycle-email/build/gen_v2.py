@@ -107,6 +107,10 @@ class Email:
                   "styles": {"scale": "100%", "justify": "center", "padding": P(0, 0, 0, 0), "aspectRatio": "auto", "border": False, "borderRadius": "999px"}}, av["children"])
         self.add({"type": "text", "data": {"value": doc(para(t(title, 1, f"color: {INK};")), para(*body))},
                   "styles": {**TEXT, "fontSize": "15px", "lineHeight": 1.5, "padding": P(0, 8, 0, 8)}}, tx["children"])
+    def quote(self, text, who, pad=P(16, 32, 8, 32)):
+        (col,) = self.section(BLUSH, [100], pad=P(20, 24, 20, 24))
+        self.add({"type": "text", "data": {"value": doc(para(t("“" + text + "”", 2, f"color: {INK};")), para(t(who, 0, f"color: {MUTED};")))},
+                  "styles": {**TEXT, "fontSize": "17px", "lineHeight": 1.5, "padding": P(0, 8, 0, 8)}}, col["children"])
     def signoff(self, line1, name, title):
         lines = [para(t(line1)), para(t(name, 1, f"color: {INK};"))] + ([para(t(title, 0, f"color: {MUTED};"))] if title else [])
         self.text(doc(*lines), pad=P(16, 32, 32, 32))
@@ -116,7 +120,7 @@ class Email:
         r = f"color: {BODY};"
         links = {"id": uid(), "type": "text", "data": {"value": doc(para(
                     link("https://www.momos.com/case-studies?" + U + "footer", t("Case studies", 0, r)), t("   ·   ", 0, r),
-                    link("https://www.momos.com/product-education-hub?" + U + "footer", t("Product education", 0, r)), t("   ·   ", 0, r),
+                    link("https://www.momos.com/product/unified-inbox?" + U + "footer", t("Product", 0, r)), t("   ·   ", 0, r),
                     link("https://webmomos.freshdesk.com/support/home", t("Help center", 0, r)), t("   ·   ", 0, r),
                     link("https://www.linkedin.com/company/momos-com/", t("LinkedIn", 0, r))))},
                  "styles": {**TEXT, "fontSize": "13px", "textAlign": "center", "color": BODY, "linkColor": BODY, "padding": P(8, 24, 8, 24)}}
