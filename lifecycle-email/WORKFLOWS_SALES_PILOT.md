@@ -16,6 +16,11 @@ Read from Conversion on 2026-12-02.
 
 Lead Status runs `Engaged → Demo Scheduled → Sales Accepted (SQL)`. So the order is: **demo booked (W0) → demo held → SQL (W1) → SAL (W2) → SQO (W3) → Trial (W4)**.
 
+**Every step here is set by hand.** Demos are booked in Google Calendar, which writes nothing to Salesforce. W0 starts when the SDR or AE sets Lead Status to `Demo Scheduled`, which stamps the date. W1 starts only when the AE sets an opportunity to SQL. So:
+- A demo the rep never logs gets no W0 emails.
+- A demo held but not moved to SQL stays in W0 until the D10 check-in task.
+- There's no booking link. Rescheduling goes through a reply to the email or the Google Calendar invite.
+
 ## Shared settings
 
 | Setting | Value |
@@ -54,14 +59,14 @@ OR (Lead Status = `Demo Scheduled` AND `Date_Reached_Demo_Scheduled__c` is empty
 | 6 | D0 | Slack | "📅 Demo booked: {{first name}} {{last name}}, {{company}} ({{segment}}). Owner {{owner}}." |
 | 7 | D0 | If/else | Contact role on an opportunity with `Product Demo Date` in the future? |
 | 7a | Yes | Wait for condition (max 21 days) | `Product Demo Date` is tomorrow, then wait for 9:00 recipient time |
-| 7b | | Send email | **D2 · See you tomorrow**. Subject `See you tomorrow, {{first name}}`. Preview `The agenda, and a link if you need to move it`. Short agenda plus reschedule link `[ASSET: booking link]`. |
+| 7b | | Send email | **D2 · See you tomorrow**. Subject `See you tomorrow, {{first name}}`. Preview `The agenda, and how to move it if you need to`. Short agenda. "Need another time? Reply here or propose a new time on the calendar invite." |
 | 7c | No | | Skip. The calendar invite sends the reminder. |
 | 8 | D0 → D10 | Wait for condition (max 10 days) | Lead Status = `Sales Accepted (SQL)` OR contact role on an opportunity with Stage SQL or later → **end** (W1 picks them up) |
-| 9 | D10, timed out | Task (High) | "Demo status: did {{first name}} show? Update the lead status or rebook." |
+| 9 | D10, timed out | Task (High) | "Demo status: did {{first name}} show?" Description: "Held: set Lead Status to Sales Accepted (SQL), or create the opportunity at SQL. No-show: send a new Google Calendar invite or reply to their email. Not a fit: set Disqualified." |
 | 10 | D12 | If/else | Lead Status still `Demo Scheduled`? |
-| 10a | Yes | Send email | **D3 · Sorry we missed you**. Subject `Want to find another time?`. Preview `Pick a slot that works this week`. Two lines, no blame, rebook link `[ASSET]`. |
+| 10a | Yes | Send email | **D3 · Sorry we missed you** (from the owner). Subject `Want to find another time?`. Preview `Send me two times that work this week`. Two lines, no blame: "Reply with two times that suit you and I'll send a new invite." |
 | 10b | No | End | |
-| 11 | D21 | If/else | Still `Demo Scheduled` → `LC_Stall_Reason` = "No-show, not rebooked", Slack "🟠 Demo no-show: …", Start W8 Nurture. Otherwise end. |
+| 11 | D21 | If/else | Still `Demo Scheduled`, and **no** opportunity on the contact or the account → `LC_Stall_Reason` = "No-show, not rebooked", Slack "🟠 Demo no-show: …", Start W8 Nurture. Still `Demo Scheduled` **with** an opportunity → Slack "⚠️ {{company}} has an opportunity but the lead is still Demo Scheduled. Set the stage.", no nurture (it was probably held and not logged). Otherwise end. |
 
 **Measure:** demo show rate (Sales Accepted within 10 days ÷ enrolled), D1 open rate, rebook rate after D3.
 
@@ -71,7 +76,7 @@ OR (Lead Status = `Demo Scheduled` AND `Date_Reached_Demo_Scheduled__c` is empty
 
 **Goal:** turn the demo into an accepted opportunity (SAL) within 21 days.
 
-**Trigger:** Contact meets criteria. Contact → opportunity contact role → Opportunity where Stage (`22cd35c3…`) = SQL AND Date Reached SQL (`5e512100…`) is in the last 3 days.
+**Trigger:** Contact meets criteria. Contact → opportunity contact role → Opportunity where Stage (`22cd35c3…`) = SQL AND Date Reached SQL (`5e512100…`) is in the last 3 days. SQL is set by hand by the AE, so W1 starts on the day the AE sets it, not on the demo date.
 Backup when there's no contact role: Contact `Date_Reached_Sales_Accepted_SQL__c` (`aeab9d8e…`) is in the last 3 days.
 
 **Re-enrol:** Always.
@@ -187,8 +192,11 @@ Backup when there's no contact role: Contact `Date_Reached_Sales_Accepted_SQL__c
 
 ---
 
+## Decided
+- **Calendar:** Google Calendar only, no booking link. Reschedule and rebook go through a reply or the calendar invite (D2, D3).
+- **SQL:** set by hand by the AE (to be confirmed with sales ops). W1's Direct path covers SQLs set without a logged demo.
+
 ## Still to decide before building
-1. **Booking link and calendar tool:** which link goes in D2/D3 (Chili Piper, Calendly, HubSpot meetings)?
-2. **Who should own the D1 "Before your demo" email?** It goes to the contact owner. Does the owner on a Demo Scheduled lead stay the SDR, or switch to the AE?
-3. **Is SQL always after the demo?** This spec assumes Demo Scheduled → demo held → SQL. If some SQLs are created before a demo, those contacts take W1's Direct path, which is built for that.
-4. **The two stale demo fields** on Opportunity: retire them, or fix the Salesforce flow that stamps them?
+1. **Who should own the D1 "Before your demo" email?** It goes to the contact owner. Does the owner on a Demo Scheduled lead stay the SDR, or switch to the AE?
+2. **Do reps set `Demo Scheduled` every time they send a Google Calendar demo invite?** W0 only works if they do. If not, the fallback is a daily Slack list of new opportunities with a `Product Demo Date` but no Demo Scheduled lead.
+3. **The two stale demo fields** on Opportunity: retire them, or fix the Salesforce flow that stamps them?
