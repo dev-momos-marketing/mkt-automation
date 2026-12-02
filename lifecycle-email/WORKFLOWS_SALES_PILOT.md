@@ -1,0 +1,194 @@
+# LC27 sales and pilot workflows: detailed build spec
+
+Covers W0 (new: demo booked), W1 SQL, W2 SAL, W3 SQO, W4 Pilot, W4b Weekly scorecard and W4c Lost after pilot. This file is the build sheet: every workflow is built **paused** in the Conversion folder `[Lifecycle 2027]` and turned on only after the tests in `BUILD_PLAN.md` section 7.
+
+Read from Conversion on 2026-12-02.
+
+## How a demo booking shows up in the data
+
+| Field | Object | State | Use |
+| --- | --- | --- | --- |
+| `Date_Reached_Demo_Scheduled__c` (`3b744ae5…`) | Contact | Current (latest value 2026-11-26) | **W0 trigger** |
+| Lead Status = `Demo Scheduled` (`fe7e3044-1383…`) | Contact | 46 contacts now | Backup trigger and W0's exit check |
+| `Product Demo Date` `DemoDate__c` (`82535cf0…`) | Opportunity | Current, holds future dates (to 2026-12-31) | Reminder the day before the demo, when the demo sits on an opportunity |
+| `[Workflow] Date Reached Demo Booked` / `Demo Completed` | Opportunity | **Stale**: last values Dec 2025 / Jan 2026 | Not used. Ask Salesforce admin whether to retire them. |
+| Form `Book a demo_test 0224` | Form | 82 submissions, last 2026-10-08 | A demo *request*, not a booked meeting. Stays with the inbound lead routing. |
+
+Lead Status runs `Engaged → Demo Scheduled → Sales Accepted (SQL)`. So the order is: **demo booked (W0) → demo held → SQL (W1) → SAL (W2) → SQO (W3) → Trial (W4)**.
+
+## Shared settings
+
+| Setting | Value |
+| --- | --- |
+| Sender | Contact owner (Salesforce user) as From and Reply-To, fallback `marketing@momos.com`. Pilot emails: "Momos Guest AI" from `marketing@`. |
+| Topic | Sales emails: Default. Pilot emails: `Customer onboarding` (new topic, F1). |
+| Send window | Mon–Thu 9:00–11:00 recipient time, except W0's confirmation email, which goes straight away. |
+| Limits | Workspace limit of 2 emails per contact per day, plus the LC27 weekly cap of 3 (F5). |
+| Tasks | `CREATE_SALESFORCE_TASK`, assigned to the contact owner, reminder 9:00. |
+| Slack | `#lifecycle-alerts`, owner @-mentioned. |
+| Campaign | `LC27 Lifecycle`, a status per stage (F4). New status for W0: `Enrolled - Demo booked`. |
+| Global exits | Unsubscribed, or in audience `LC27 · Live customer`. |
+| Templates | Personal note `2ccb50e1…`, Content drop `7eb04d20…`, Onboarding step `d4d75b25…`, Scorecard `01922538…`. |
+
+---
+
+## W0 `LC27 · Demo · Booked` (new)
+
+**Goal:** the prospect turns up to the demo, prepared, and the AE walks in knowing their reviews.
+
+**Trigger:** Contact meets criteria:
+`Date_Reached_Demo_Scheduled__c` is in the last 3 days
+OR (Lead Status = `Demo Scheduled` AND `Date_Reached_Demo_Scheduled__c` is empty), as a backup for leads the date stamp missed.
+
+**Re-enrol:** Always, with the guard in step 1.
+**Exit:** Lead Status is `Disqualified` or `Not Interested`, or any global exit.
+**Hand-off:** ends once the contact reaches SQL; W1 takes over.
+
+| # | When | Node | Detail |
+| --- | --- | --- | --- |
+| 1 | D0 | If/else | Enrolled in W0 in the last 30 days → end (no double confirmations when a demo is rebooked) |
+| 2 | D0 | Update field | `LC_Stage` = Demo booked |
+| 3 | D0 | Campaign member | `LC27 Lifecycle` → `Enrolled - Demo booked` |
+| 4 | D0, straight away | Send email | **D1 · Before your demo** (Personal note template, from the owner). Subject `Before we meet: 3 quick things`. Preview `So we spend the 30 minutes on what matters to you`. Body: what the demo covers, three questions to think about (number of locations, where guests leave reviews and messages, the tools in use today), and a 2-minute Alfie + Rockie video `[ASSET]`. |
+| 5 | D0 | Task (High, due today) | "Pre-demo prep: {{company}}". Description: "Before the demo: pull Google rating, review count and reply rate for 3 of their locations. Note one unanswered review to show live. Add to the opportunity notes." |
+| 6 | D0 | Slack | "📅 Demo booked: {{first name}} {{last name}}, {{company}} ({{segment}}). Owner {{owner}}." |
+| 7 | D0 | If/else | Contact role on an opportunity with `Product Demo Date` in the future? |
+| 7a | Yes | Wait for condition (max 21 days) | `Product Demo Date` is tomorrow, then wait for 9:00 recipient time |
+| 7b | | Send email | **D2 · See you tomorrow**. Subject `See you tomorrow, {{first name}}`. Preview `The agenda, and a link if you need to move it`. Short agenda plus reschedule link `[ASSET: booking link]`. |
+| 7c | No | | Skip. The calendar invite sends the reminder. |
+| 8 | D0 → D10 | Wait for condition (max 10 days) | Lead Status = `Sales Accepted (SQL)` OR contact role on an opportunity with Stage SQL or later → **end** (W1 picks them up) |
+| 9 | D10, timed out | Task (High) | "Demo status: did {{first name}} show? Update the lead status or rebook." |
+| 10 | D12 | If/else | Lead Status still `Demo Scheduled`? |
+| 10a | Yes | Send email | **D3 · Sorry we missed you**. Subject `Want to find another time?`. Preview `Pick a slot that works this week`. Two lines, no blame, rebook link `[ASSET]`. |
+| 10b | No | End | |
+| 11 | D21 | If/else | Still `Demo Scheduled` → `LC_Stall_Reason` = "No-show, not rebooked", Slack "🟠 Demo no-show: …", Start W8 Nurture. Otherwise end. |
+
+**Measure:** demo show rate (Sales Accepted within 10 days ÷ enrolled), D1 open rate, rebook rate after D3.
+
+---
+
+## W1 `LC27 · SQL · Sequence`
+
+**Goal:** turn the demo into an accepted opportunity (SAL) within 21 days.
+
+**Trigger:** Contact meets criteria. Contact → opportunity contact role → Opportunity where Stage (`22cd35c3…`) = SQL AND Date Reached SQL (`5e512100…`) is in the last 3 days.
+Backup when there's no contact role: Contact `Date_Reached_Sales_Accepted_SQL__c` (`aeab9d8e…`) is in the last 3 days.
+
+**Re-enrol:** Always.
+**Exit:** no contact role on an opportunity at Stage SQL (the deal moved on, so W2 or a later workflow takes over), or any global exit.
+
+| # | Day | Node | Detail |
+| --- | --- | --- | --- |
+| 1 | D0 | Update field, campaign member | `LC_Stage` = SQL. Status `Enrolled - SQL`. |
+| 2 | D0 | If/else | **Came through W0** (enrolled in W0 in the last 30 days) vs **Direct** (the AE created the opportunity without a booked demo, e.g. an event or outbound) |
+| 3a | D0 · W0 path | Task (High, due today) | "Post-demo recap to {{first name}} within 24h". Description: "From your inbox: their 3 problems in their words, what you showed, the next step with a date. Attach the review teardown from your prep." |
+| 3b | D1 · Direct path | Task (High) | "Personal intro + call". Description: "Why you, why now, one question. Then call. Script: momos.com/sales/sql-d1." |
+| 4 | D1 | Join | |
+| 5 | D2 | If/else on company Merchant Segment (`bf7037a3…`) | SMB · Mid-Market · Enterprise + Mega Enterprise · All others (incl. "To be Classified") |
+| 6 | D2, send window | Send email (Content drop template) | **S1 · Case study by segment**, 4 variants. Subject `How {{peer brand}} runs guest experience`. Preview `What changed across their locations, in their words`. Variants: SMB `[ASSET]`; Mid-Market Papa Murphy's; Enterprise/Mega Potbelly or Caribou `[ASSET]`; Others: case study hub. |
+| 7 | D2 | Join | |
+| 8 | D4 | Task | "LinkedIn connect + review teardown" (Direct path only; the W0 path already did the teardown) |
+| 9 | D7, send window | Send email (Content drop) | **S2 · Alfie + Rockie in 60 seconds**. Subject `Two agents, 60 seconds`. |
+| 10 | D10 | Task | "Follow-up call: confirm next step and who else should be involved" |
+| 11 | D12, send window | Send email (Personal note) | **S3 · Peer brand proof**. Subject `Who else is running Momos`. |
+| 12 | D14 | Task | "Close-the-loop email". Description: "Short and honest: we'll stop following up, here's the one link to come back to." |
+| 13 | D21 | Wait | Anyone still here hasn't left SQL (the exit removes anyone who did) |
+| 14 | D21 | Update field, Slack, Start workflow | `LC_Stall_Reason` = "No next step by D21". Slack "🟠 SQL stalled 21 days: … Moved to nurture." Start W8. |
+
+**Emails:** 3 (S1 ×4 variants, S2, S3). **Tasks:** 4–5.
+**Measure:** SQL → SAL rate within 21 days, and days from SQL to SAL.
+
+---
+
+## W2 `LC27 · SAL · Sequence`
+
+**Goal:** get the buying committee mapped and the deal to SQO within 30 days.
+
+**Trigger:** opportunity Stage = SAL AND Date Reached SAL (`114cee58…`) is in the last 3 days.
+**Re-enrol:** Always.
+**Exit:** no contact role on an opportunity at Stage SAL, or any global exit.
+
+| # | Day | Node | Detail |
+| --- | --- | --- | --- |
+| 1 | D0 | Update field, campaign member | `LC_Stage` = SAL. Status `Enrolled - SAL`. |
+| 2 | D0 | Task (High) | "Meeting recap + ROI snapshot to {{first name}}". Description: "Recap in their words: problems named, locations, current tools. Attach ROI snapshot (template in Drive `[ASSET]`)." |
+| 3 | D3, send window | Send email (Content drop) | **A1 · Switching story**. Subject `Why brands moved off their survey tool`. |
+| 4 | D5 | Task | "Map champion + buying committee". Description: "Add every person as a contact role with a role: Ops, CX, IT, Finance, exec. They get the SQO persona emails." |
+| 5 | D8 | If/else | Opportunity has fewer than 2 contact roles → Slack "ℹ️ {{company}} has one contact on the deal. Add the committee before SQO." |
+| 6 | D10, send window | Send email (Content drop) | **A2 · Product tour**. Subject `A 5-minute tour of Momos`. |
+| 7 | D12 | Task | "Conference dinner invite (if an event is within 60 days in their region)" |
+| 8 | D17 | If/else on segment, send email | **A3 · Segment benchmark**. Subject `How {{segment}} brands compare on reviews`. Same 4 branches as W1. |
+| 9 | D30 | Update field, Slack, Start workflow | Stall reason "No next step in 30 days". Start W8. |
+
+**Measure:** SAL → SQO rate, and contact roles per opportunity at SQO.
+
+---
+
+## W3 `LC27 · SQO · Committee drip`
+
+**Goal:** every person on the committee gets the case for their role, and the deal moves to Trial.
+
+**Trigger:** opportunity Stage = SQO or Value Identified AND Date Reached SQO (`60ba09d2…`) is in the last 3 days.
+**Re-enrol:** Always.
+**Exit:** opportunity moves to Trial or Closed Won, or any global exit. Closed Lost doesn't exit here; step 9 catches it.
+
+| # | Day | Node | Detail |
+| --- | --- | --- | --- |
+| 1 | D0 | Update field, campaign member | `LC_Stage` = SQO. Status `Enrolled - SQO`. |
+| 2 | D1 | Task | "Send persona kits to the committee: Ops, CX, IT, Finance" |
+| 3 | D2 | If/else on contact persona (`476a8d9d…`) | Operations · Customer Service · C-Level · Marketing · IT* · Finance* · All others (*once enrichment adds these values) |
+| 4 | D2 / D9 | Send email in each branch, send window | 2 per persona: Q-Ops-1/2, Q-CX-1/2, Q-Exec-1/2, Q-Mkt-1/2, Q-IT-1, Q-Fin-1, Q-Gen-1/2. Subjects are in `BUILD_PLAN.md` section 6. |
+| 5 | D3 | Task | "Security + POS one-pager to the IT contact" |
+| 6 | D7 | Task | "Share Momos Demo sandbox access with the champion" |
+| 7 | D16, send window | Send email (everyone) | **Q-Ref · Customer reference video**. Subject `Hear it from a customer`. |
+| 8 | D16 → D45 | Wait for condition (max 45 days from entry) | Stage = Closed Lost |
+| 9 | | If/else | **Closed Lost:** stall reason "Closed Lost", Start W8. **Timed out at D45:** stall reason "No stage move in 45 days", Slack, Start W8. |
+
+**Measure:** SQO → Trial rate, and opens by persona.
+
+---
+
+## W4 `LC27 · Pilot · Program`
+
+**Goal:** the pilot proves 3 agreed success criteria and is read out before it ends.
+
+**Trigger:** opportunity Stage = Trial AND Date Reached Trial (`f9b92d17…`) is in the last 3 days.
+**Re-enrol:** Always.
+**Exit:** Closed Won (W5 takes over), or any global exit.
+**Needs:** `Days_To_Trial_End__c` formula field on Opportunity (F7) = Trial End (`0bb6c6c3…`) − TODAY().
+
+| # | When | Node | Detail |
+| --- | --- | --- | --- |
+| 1 | D0 | Update field, campaign member | `LC_Stage` = Pilot. Status `Enrolled - Pilot`. |
+| 2 | D0 | Task (High) | "Pilot kickoff: write down 3 success criteria with {{company}} and put them in the opportunity's Decision Criteria" |
+| 3 | D1, send window | Send email (Onboarding step template, topic Customer onboarding) | **P1 · Your pilot starts here**. Subject `Your Momos pilot starts here`. |
+| 4 | D5, send window | Send email (Onboarding step) | **P2 · Tips for your pilot locations**. Subject `What the best pilot locations do`. |
+| 5 | D7 | Start workflow | W4b Weekly scorecard |
+| 6 | Mid-pilot | Wait for condition: `Days_To_Trial_End__c` ≤ 15 | Task: "Mid-pilot win: send one result from their own locations" |
+| 7 | 14 days before end | Wait for condition: ≤ 14 | Task (High): "Book the results readout before {{Trial End}}". Slack "⏳ {{company}} pilot ends in 14 days." |
+| 8 | Pilot end | Wait for condition: ≤ 0 | Task (High): "Pilot ended: send the results summary and the proposal" |
+| 9 | End + 30 | Wait for condition: ≤ −30 | Still Trial, Proposal, Negotiation or Billing → stall reason "No decision 30 days after pilot end", Slack, Start W8 |
+
+### W4b `LC27 · Pilot · Weekly scorecard`
+- **Trigger:** started by W4. **Exit:** Stage is no longer Trial.
+- **Loop, up to 6 times:** wait until Monday 9:00 recipient time → send **P3 · Your week in the pilot** (Scorecard template, subject `Your pilot, week {{week}}`) → wait 7 days.
+- **Before product data is connected:** the email links to the pilot dashboard, and the numbers are left out.
+- **After:** it shows reviews replied, issues resolved and guests won back from the `pilot_week` event (section 5).
+
+### W4c `LC27 · Pilot · Lost after pilot`
+- **Trigger:** opportunity Stage = Closed Lost AND Closed Lost Date (`f317117e…`) is in the last 3 days AND Date Reached Trial is set.
+- **Steps:**
+  1. `LC_Stall_Reason` = "Lost after pilot".
+  2. Campaign status `Lost`.
+  3. Slack "🔴 Lost after pilot: {{company}}. Reason: {{Closed Lost reason}}".
+  4. Start W8 (nurture, with a 90-day pause before the first nurture email).
+
+**Measure:** Trial → Closed Won rate, readouts booked before trial end, P3 opens.
+
+---
+
+## Still to decide before building
+1. **Booking link and calendar tool:** which link goes in D2/D3 (Chili Piper, Calendly, HubSpot meetings)?
+2. **Who should own the D1 "Before your demo" email?** It goes to the contact owner. Does the owner on a Demo Scheduled lead stay the SDR, or switch to the AE?
+3. **Is SQL always after the demo?** This spec assumes Demo Scheduled → demo held → SQL. If some SQLs are created before a demo, those contacts take W1's Direct path, which is built for that.
+4. **The two stale demo fields** on Opportunity: retire them, or fix the Salesforce flow that stamps them?

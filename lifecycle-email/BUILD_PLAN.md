@@ -118,6 +118,8 @@ Add exit condition "in `LC27 · Open deal` OR in `LC27 · Live customer`" to:
 
 ## 2. Account lifecycle workflows
 
+> W0 (demo booked) and the step-by-step build sheet for W1–W4c are in `WORKFLOWS_SALES_PILOT.md`. Where the two differ, that file wins.
+
 Common pieces:
 - **Send window** (`WAIT_FOR_WINDOW`): Mon–Thu, 9:00–11:00, recipient's timezone.
 - **Task** (`CREATE_SALESFORCE_TASK`): assigned to the contact owner. Due the same day, reminder at 9:00, priority Normal unless noted.
