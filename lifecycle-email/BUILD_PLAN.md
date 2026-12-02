@@ -349,15 +349,25 @@ This matches the September lifecycle emails (`[Lifecycle] Momos 2.0 …`, `[Life
 
 ### Templates built in Conversion (2026-12-02)
 
-Every LC27 email starts from one of these. All five share the Momos logo, the #FBF8F1 page background, Helvetica, the red #D73E33 button, the footer links, the address and unsubscribe. The first name and company name are live fields. `[Brackets]` mark the text to swap.
+Every LC27 email starts from one of these. They follow the Marketing Brand Design System:
+- Cream #FBF8F4 page with a white card (24px corners).
+- Poppins, falling back to Arial in Gmail and Outlook, which don't load web fonts.
+- Ink #15181E headings and #4D4D4D body text.
+- Sentence-case eyebrows.
+- One verb-first button with 12px corners: red, or Rockie olive #5F7536 on the scorecard.
+- Footer links, the address and unsubscribe.
 
-| Template | Conversion id | Use for |
-| --- | --- | --- |
-| `LC27 · Template · Personal note (sales)` | `2ccb50e1-6786-4b24-9b97-6ce59fc04c0c` | S3, breakup-style notes, nurture notes. No button, an inline link only, so it reads like a 1:1 email. |
-| `LC27 · Template · Content drop (case study / video)` | `7eb04d20-232b-4b3a-a5a6-9d894fa92f88` | S1, S2, A1–A3, SQO persona emails, Q-Ref, N1–N2 |
-| `LC27 · Template · Onboarding step` | `d4d75b25-1f65-49aa-b0f8-f50a004e7d23` | P1, P2, O-A1–A6, O-U1–U5 |
-| `LC27 · Template · Scorecard / report` | `01922538-6f62-4256-a6db-9c92f855eef2` | P3 weekly scorecard, O-H1 monthly health, R1 renewal |
-| `LC27 · Template · Event invite` | `b48ff2e0-5dbf-4255-b4cc-543e6f5a31a8` | N3, conference dinner invites |
+The first name and company name are live fields. `[Brackets]` mark the text to swap.
+
+| Template | Conversion id | Images | Use for |
+| --- | --- | --- | --- |
+| `LC27 · Template · Personal note (sales)` | `2ccb50e1-6786-4b24-9b97-6ce59fc04c0c` | Logo, plus a strip of customer logos under the signature (Potbelly, Caribou Coffee, Hopdoddy, Papa Murphy's) | S3, breakup-style notes, nurture notes. No button, an inline link only, so it reads like a 1:1 email. |
+| `LC27 · Template · Content drop (case study / video)` | `7eb04d20-232b-4b3a-a5a6-9d894fa92f88` | Header 01: Rockie studying the data, line graph, coral-blush panel. Blush band with 3 result numbers and a pull quote. | S1, S2, A1–A3, SQO persona emails, Q-Ref, N1–N2 |
+| `LC27 · Template · Onboarding step` | `d4d75b25-1f65-49aa-b0f8-f50a004e7d23` | Header 02: red announcement with the agents cheering. One row per agent with the Alfie, Rockie and Rosie avatars. | P1, P2, O-A1–A6, O-U1–U5 |
+| `LC27 · Template · Scorecard / report` | `01922538-6f62-4256-a6db-9c92f855eef2` | Rockie layout: Rockie with the magnifier, olive line graph. Olive band with 3 numbers, plus a "Rockie's note" row. | P3 weekly scorecard, O-H1 monthly health, R1 renewal |
+| `LC27 · Template · Event invite` | `b48ff2e0-5dbf-4255-b4cc-543e6f5a31a8` | Header 04: Alfie with a peace sign, blush panel, bar graph. Blush card for When / Where / Who. | N3, conference dinner invites |
+
+The header images are rendered from `email-images/build_headers.py` (HTML) with `email-images/render.js` (Playwright), at 1200×400. They use the brand system's mascots, logo, sparkles, charts and dot ground. To change a headline, edit the HTML, re-render, and upload the PNG to Conversion again. The template JSON comes from `gen_templates.py`. The brand assets aren't committed: copy them from the brand system artifact into `email-images/a/` before re-rendering.
 
 ### W1 SQL
 
