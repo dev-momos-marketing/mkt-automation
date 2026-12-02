@@ -1,0 +1,81 @@
+"""W2 (SAL) emails: A1 feedback story, A2 product tour, A3 x4 segment peer stories.
+Numbers come from blog-migration/tools/momos.json (case-study sources)."""
+import json, os, sys
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen_v2.py")).read().split("out = {}")[0])
+H_PERSONAL = IMG("0c245b79-6447-412c-9c86-8868ee79cba9")
+CS = "https://www.momos.com/case-studies"
+HUB = "https://www.momos.com/product-education-hub"
+def lq(v): return {"type": "liquid", "value": v, "version": 1}
+SENDER = "{{ sender.Name | default: 'The Momos team' }}"
+def sign(e, line="Best,"):
+    e.text(doc(para(t(line)), para(lq(SENDER)), para(t("Momos", 0, f"color: {MUTED};"))), pad=P(16, 32, 32, 32))
+def b(x): return t(x, 1, f"color: {INK};")
+out = {}
+
+# A1 · Surveys, reviews and recovery in one place
+PM = CS + "/papa-murphys-turns-guest-feedback-into-2m-in-recovered-revenue"
+LEE = CS + "/how-lees-famous-recipe-chicken-boosted-review-response-rates-by-24-driving-faster-recovery-and-smarter-guest-feedback"
+e = Email(); e.hero(H_CONTENT, "Stories from teams like yours", f"{PM}?{U}sal-a1-hero")
+e.eyebrow("Customer stories · Guest feedback"); e.heading(t("Surveys, reviews and recovery in one place"))
+e.text(spaced(hi(),
+    para(t("One question that comes up after a first meeting: where does survey feedback live today, and who acts on it? Here's how two brands run it on Momos.")),
+    para(b("Papa Murphy's"), t(" (1,000+ locations) collected 571,946 survey submissions in its first year on Momos. Unhappy guests got recovery offers from the same place, and CSAT went from 73.7% to 93.7%.")),
+    para(b("Lee's Famous Recipe Chicken"), t(" (130 locations) gets an 86% survey response rate and answers 85% of its reviews automatically."))))
+e.spacer(8); e.stats([("571,946", "survey submissions in year one"), ("93.7%", "CSAT, up from 73.7%"), ("45%", "drop in incident rate")], RED, BLUSH)
+e.button("Read the Papa Murphy's story", f"{PM}?{U}sal-a1")
+e.text(doc(para(t("If it helps, reply with the survey tool you use today and I'll show you how the move would look for "), co(), t("."))), pad=P(0, 32, 0, 32))
+sign(e); out["a1"] = e.data()
+
+# A2 · A quick tour
+e = Email(); e.hero(H_PERSONAL, "Guest experience for every location", f"{HUB}?{U}sal-a2-hero")
+e.eyebrow("Product tour"); e.heading(t("A quick tour of Momos"))
+e.text(spaced(hi(), para(t("Here's Momos in four parts, so your team can see what they'd use day to day."))))
+e.text(doc(
+    para(b("1. The Unified Inbox. "), t("Google reviews, App Store feedback, social DMs, delivery apps, website chat and surveys land in one place, with AI tagging, real-time alerts and summaries of long threads.")),
+), pad=P(8, 32, 8, 32))
+e.spacer(8)
+e.agent_row("alfie", "2. Alfie, the Experience Agent", [t("Replies to reviews and guest messages in your brand voice, issues points, coupons and offers from your loyalty platform, and hands a case to your team with the history when it needs a person.")])
+e.spacer(8)
+e.agent_row("rockie", "3. Rockie, the Intelligence Agent", [t("Finds incidents, root causes and risks across your locations, ranks them, and sends each operator a report on their phone.")])
+e.spacer(8)
+e.text(doc(
+    para(b("4. Surveys and recovery. "), t("Post-visit surveys, customer recovery, direct email and SMS, listings management, and integrations including Paytronix, Square and Otter.")),
+), pad=P(16, 32, 8, 32))
+e.button("Take the tour", f"{HUB}?{U}sal-a2")
+sign(e); out["a2"] = e.data()
+
+# A3 · one more peer story per segment
+CAR = CS + "/caribou-coffee-achieves-61-more-google-reviews-and-boosts-revenue-across-57-locations"
+POT = CS + "/potbelly"
+A3 = {
+ "smb": dict(url=CAR, eyebrow="Customer story · Caribou Coffee", head="How Caribou Coffee went from 19-day replies to 1 hour",
+   body=[para(t("FoodVest Group runs Caribou Coffee in Bahrain and Saudi Arabia. Across 57 locations on Momos, replies to guests went from 19 days to 1 hour, and Google reviews went up 61%."))],
+   stats=[("1 hour", "to reply, down from 19 days"), ("61%", "more Google reviews"), ("94%", "CSAT")]),
+ "mid": dict(url=LEE, eyebrow="Customer story · Lee's Famous Recipe Chicken", head="How Lee's Famous Recipe Chicken answers 96.5% of reviews",
+   body=[para(t("Lee's runs 130 locations and has been on Momos since early 2025. Its review response rate went from 77.8% to 96.5%, and 85% of reviews are now answered automatically."))],
+   stats=[("96.5%", "review response rate, up from 77.8%"), ("85%", "of reviews answered automatically"), ("86%", "survey response rate")]),
+ "ent": dict(url=POT, eyebrow="Customer story · Potbelly", head="How Potbelly brings 472 locations into one view",
+   body=[para(t("Potbelly partnered with Momos in 2025. Reviews, cases and guest messages for all 472 locations now sit in one view.")),
+         para(t("The Guest Care team recovers loyalty guests with loyalty actions right in the Unified Inbox, with the guest's full history beside the conversation."))],
+   stats=None),
+ "other": dict(url=CS, eyebrow="Customer stories", head="Three more restaurant brands on Momos",
+   body=[para(b("Caribou Coffee, 57 locations: "), t("replies went from 19 days to 1 hour, with 61% more Google reviews.")),
+         para(b("Lee's Famous Recipe Chicken, 130 locations: "), t("review response rate up from 77.8% to 96.5%.")),
+         para(b("Potbelly, 472 locations: "), t("reviews, cases and guest messages in one view, with loyalty recovery from the Unified Inbox."))],
+   stats=None),
+}
+for k, c in A3.items():
+    e = Email(); e.hero(H_CONTENT, "Stories from teams like yours", f"{c['url']}?{U}sal-a3-{k}-hero")
+    e.eyebrow(c["eyebrow"]); e.heading(t(c["head"]))
+    intro = para(t("One more brand close to "), co(), t(" in size, and what changed for them on Momos.")) if k != "other" else \
+            para(t("Three more restaurant brands running guest experience on Momos, and what changed for them."))
+    e.text(spaced(hi(), intro, *c["body"]))
+    if c["stats"]:
+        e.spacer(8); e.stats(c["stats"], RED, BLUSH)
+    e.button("Read the full story" if k != "other" else "See all customer stories", f"{c['url']}?{U}sal-a3-{k}")
+    e.text(doc(para(t("Happy to walk you through how they set it up. Just reply here."))), pad=P(0, 32, 0, 32))
+    sign(e); out[f"a3_{k}"] = e.data()
+
+d = sys.argv[1]; os.makedirs(d, exist_ok=True)
+for k, v in out.items():
+    json.dump(v, open(os.path.join(d, k + ".json"), "w"), separators=(",", ":")); print(k, len(json.dumps(v, separators=(",", ":"))))

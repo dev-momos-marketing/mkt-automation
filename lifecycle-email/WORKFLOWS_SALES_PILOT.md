@@ -287,3 +287,46 @@ Every number comes from a case study listed in `blog-migration/tools/momos.json`
 4. Activate the workflow.
 
 Rebuild sources: `build/gen_w1_emails.py` (email JSON) and `build/build_w1_workflow.py` (workflow graph).
+
+## Build log: W2 (built 2026-12-02, PAUSED, emails are unpublished drafts)
+
+Same folder: **[Lifecycle 2027]** (`3a1e96a1-027a-483d-b50e-e827eaa7b247`).
+
+| Item | ID | Notes |
+|---|---|---|
+| Workflow `[LC27] W2 · SAL` | `b8a527f1-9f84-4cb5-aad0-dc19ddbfbdea` | Status PAUSED, never activated. 32 nodes |
+| A1 `Survey feedback and reviews, in one place` | `6d2b9c59-6e30-45af-a3a6-c7b36f48571c` | Draft |
+| A2 `A quick tour of Momos` | `6510a7f3-1bab-41d0-854e-913ef9aedbd6` | Draft |
+| A3 SMB `How Caribou Coffee handles reviews across 57 locations` | `c7d1b055-6af8-4301-86c4-94c1aeed2198` | Draft |
+| A3 Mid-Market `How Lee's Famous Recipe Chicken handles reviews` | `8e2a4419-9f57-4350-ad86-fc8ebb4cf10f` | Draft |
+| A3 Enterprise + Mega `How Potbelly runs guest experience across 472 locations` | `b315f706-d5ec-4306-a073-4353afcae111` | Draft, no stats |
+| A3 To be Classified `Three more restaurant brands on Momos` | `f01d9f31-b122-4ac3-94d1-85be7500e764` | Draft, 3-brand roundup |
+
+Sender, Reply-To, topic and sign-off are the same as W1. Every number comes from the case studies in `blog-migration/tools/momos.json` (Papa Murphy's, Lee's, Caribou Coffee, Potbelly). The A2 product copy comes from the same file.
+
+### What was built vs the spec above
+
+- **Trigger:** opportunity Stage = SAL AND opportunity Date Reached SAL (`Date_Reached_SAL__c`) in the last 3 days. Re-enrol Always.
+- **Exit:** any opportunity on the company at SQO, Trial, Value Identified, Proposal, Negotiation, Billing or Closed Won. Also exits on Lead Status Disqualified or Nurture / Recycle, or on unsubscribe. The spec's "no contact role on an opp at SAL" exit isn't possible: Conversion can't filter on opportunity contact roles.
+- **D0:** `lc_stage` = SAL, stall reason cleared, recap + ROI task (High, due in 8h). The task says "template in Drive" because the `[ASSET]` link doesn't exist yet. Campaign status is skipped, as in W1.
+- **D3 A1 is reframed.** The sources have no switching story, so A1 covers surveys, reviews and recovery in one place: Papa Murphy's (571,946 survey submissions in year one, CSAT up to 93.7%, incident rate down 45%) and Lee's (86% survey response rate, 85% of reviews answered automatically).
+- **D5:** map-committee task, as specced.
+- **D8: a task instead of the Slack check.** Conversion has no contact-role count, so the owner gets a task to confirm 2+ contact roles.
+- **D10 A2:** subject `A quick tour of Momos`. There's no 5-minute video, so the subject drops "5-minute". It covers the Unified Inbox, Alfie, Rockie, surveys and recovery, and the button goes to the product education hub.
+- **D12:** dinner-invite task. The owner checks the 60-day / region condition, since there's no events field.
+- **D17 A3 is a second peer story per segment.** There's no sourced segment benchmark, so A3 doesn't use `How {{segment}} brands compare on reviews`. Each segment gets a peer story it hasn't seen in W1:
+  - SMB: Caribou Coffee.
+  - Mid-Market: Lee's.
+  - Enterprise and Mega: Potbelly.
+  - Everyone else: a roundup.
+- **D30:** `lc_stall_reason` = "No next step in 30 days", `lc_stage` = Stalled, Slack 🟠. **Start W8 is not wired.**
+- **Send window:** Mon–Thu 9–11am recipient time before A1, A2 and A3.
+
+### Before go-live
+
+1. Review and publish the six emails (a person publishes).
+2. Add the ROI snapshot template to Drive and put its link in the D0 task.
+3. Confirm the exit stage list (is SAL → SQO the only forward move?).
+4. Activate the workflow.
+
+Rebuild sources: `build/gen_w2_emails.py` (email JSON) and `build/build_w2_workflow.py` (workflow graph, reuses W1's helpers).
