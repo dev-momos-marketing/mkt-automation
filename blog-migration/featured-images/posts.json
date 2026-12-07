@@ -1,0 +1,22 @@
+[
+  { "slug": "podium-alternatives", "tool": "podium", "alt": "Podium alternatives" },
+  { "slug": "reputation-alternatives", "tool": "reputation", "alt": "Reputation alternatives" },
+  { "slug": "gatherup-alternatives", "tool": "gatherup", "alt": "GatherUp alternatives" },
+  { "slug": "trustpilot-alternatives", "tool": "trustpilot", "alt": "Trustpilot alternatives" },
+  { "slug": "yotpo-reviews-alternatives", "tool": "yotpo", "alt": "Yotpo Reviews alternatives" },
+  { "slug": "bazaarvoice-alternatives", "tool": "bazaarvoice", "alt": "Bazaarvoice alternatives" },
+  { "slug": "gradeus-alternatives", "tool": "gradeus", "alt": "Grade.us alternatives" },
+  { "slug": "nicejob-alternatives", "tool": "nicejob", "alt": "NiceJob alternatives" },
+  { "slug": "broadly-alternatives", "tool": "broadly", "alt": "Broadly alternatives" },
+  { "slug": "swell-alternatives", "tool": "swell", "alt": "Swell alternatives" },
+  { "slug": "repugen-alternatives", "tool": "repugen", "alt": "Repugen alternatives" },
+  { "slug": "feefo-alternatives", "tool": "feefo", "alt": "Feefo alternatives" },
+  { "slug": "reviewsio-alternatives", "tool": "reviewsio", "alt": "Reviews.io alternatives" },
+  { "slug": "trustyou-alternatives", "tool": "trustyou", "alt": "TrustYou alternatives" },
+  { "slug": "weave-reviews-alternatives", "tool": "weave", "alt": "Weave Reviews alternatives" },
+  { "slug": "birdeye-alternatives-for-healthcare", "tool": "birdeye", "industry": "healthcare", "alt": "Birdeye alternatives for healthcare" },
+  { "slug": "birdeye-alternatives-for-retail", "tool": "birdeye", "industry": "retail", "alt": "Birdeye alternatives for retail" },
+  { "slug": "birdeye-alternatives-for-hotels", "tool": "birdeye", "industry": "hotels", "alt": "Birdeye alternatives for hotels" },
+  { "slug": "birdeye-alternatives-for-auto-dealerships", "tool": "birdeye", "industry": "auto", "alt": "Birdeye alternatives for auto dealerships" },
+  { "slug": "birdeye-alternatives-for-franchises", "tool": "birdeye", "industry": "franchises", "alt": "Birdeye alternatives for franchises" }
+]
