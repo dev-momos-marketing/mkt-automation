@@ -33,19 +33,13 @@ sign(e); out["a1"] = e.data()
 # A2 · A quick tour
 e = Email(); e.hero(HERO, HERO_ALT, f"{HUB}?{U}sal-a2-hero")
 e.eyebrow("Product tour"); e.heading(t("A quick tour of Momos"))
-e.text(spaced(hi(), para(t("Here's Momos in four parts, so your team can see what they'd use day to day."))))
-e.text(doc(
-    para(b("1. The Unified Inbox. "), t("Google reviews, App Store feedback, social DMs, delivery apps, website chat and surveys land in one place, with AI tagging, real-time alerts and summaries of long threads.")),
-), pad=P(8, 32, 8, 32))
+e.text(spaced(hi(), para(t("Here are the two agents your team would work with day to day."))))
 e.spacer(8)
-e.agent_row("alfie", "2. Alfie, the Experience Agent", [t("Replies to reviews and guest messages in your brand voice, issues points, coupons and offers from your loyalty platform, and hands a case to your team with the history when it needs a person.")])
+e.agent_row("alfie", "Alfie, the Experience Agent", [t("Replies to reviews and guest messages in your brand voice, issues points, coupons and offers from your loyalty platform, and hands a case to your team with the history when it needs a person.")])
 e.spacer(8)
-e.agent_row("rockie", "3. Rockie, the Intelligence Agent", [t("Finds incidents, root causes and risks across your locations, ranks them, and sends each operator a report on their phone.")])
+e.agent_row("rockie", "Rockie, the Intelligence Agent", [t("Finds incidents, root causes and risks across your locations, ranks them, and sends each operator a report on their phone.")])
 e.spacer(8)
-e.text(doc(
-    para(b("4. Surveys and recovery. "), t("Post-visit surveys, customer recovery, direct email and SMS, listings management, and integrations including Paytronix, Square and Otter.")),
-), pad=P(16, 32, 8, 32))
-e.text(doc(para(t("Going live takes about a week with our team: you share brand guidelines on day 1, we train Alfie on your voice, menu and recovery playbooks on days 2 to 5, and you approve its replies before it goes live."))), pad=P(8, 32, 8, 32))
+e.text(doc(para(t("Going live takes about a week with our team: you share brand guidelines on day 1, we train Alfie on your voice, menu and recovery playbooks on days 2 to 5, and you approve its replies before it goes live."))), pad=P(16, 32, 8, 32))
 e.button("Take the tour", f"{HUB}?{U}sal-a2")
 sign(e); out["a2"] = e.data()
 

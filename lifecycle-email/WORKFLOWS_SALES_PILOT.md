@@ -455,7 +455,7 @@ SQL → SQO went from 9 emails to 6, and from 3 customer stories to 2. All workf
 | Stage | Job | Emails now |
 |---|---|---|
 | SQL (W1) | Proof | S1 customer story by size |
-| SAL (W2) | How it works | A1 surveys, reviews and recovery · A2 tour (now ends with the "live in about a week" line from S2) |
+| SAL (W2) | How it works | A1 surveys, reviews and recovery · A2 tour, trimmed to the two agents + the "live in about a week" line from S2 (inbox and surveys parts removed, A1 covers them) |
 | SQO (W3) | Buying team | 2 role emails · day-16 customer story |
 
 - **Cut from the flows** (emails kept as drafts, not deleted): W1 S2 `Two agents, 60 seconds` (repeated the A2 tour), W1 S3 `Who else is running Momos` (repeated the W0 logo strip), W2 A3 by size (third customer story).
