@@ -48,4 +48,11 @@ page("b_w3_sqo", "The case for your<br>whole <em>team</em>",
      '<img class=snip src="a/sn_bar.svg" style="left:300px;top:44px;width:172px">'
      '<img class=abs src="a/rockie_study.png" style="left:64px;top:56px;width:228px">'
      + star(28, 56, 32) + star(300, 220, 40) + star(420, 196, 24))
+# W2 A2 tour: Alfie answering on a tablet, chat + rating snippets on a coral halo (links to the Alfie page)
+page("b_w2_agents", "Agents that do<br>the <em>work</em>",
+     '<img class=abs src="a/halo_coral.svg" style="left:48px;top:44px;width:288px;opacity:.9">'
+     '<img class=snip src="a/sn_chat.svg" style="left:316px;top:48px;width:176px">'
+     '<img class=snip src="a/sn_rating.svg" style="left:332px;top:196px;width:160px">'
+     '<img class=abs src="a/alfie_tablet.png" style="left:52px;top:84px;width:280px">'
+     + star(20, 40, 40, "star4_solid") + star(264, 20, 24, "star4_solid") + star(24, 228, 32, "star4_solid"), "blush")
 print("ok")

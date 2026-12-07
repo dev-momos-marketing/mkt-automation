@@ -31,7 +31,7 @@ e.text(doc(para(t("If it helps, reply with the survey tool you use today and I'l
 sign(e); out["a1"] = e.data()
 
 # A2 · A quick tour
-e = Email(); e.hero(HERO, HERO_ALT, f"https://www.momos.com/alfie?{U}sal-a2-hero")
+e = Email(); e.hero(IMG("7587e36b-b6fb-4cf0-ab76-de1460ca0ab1"), "Agents that do the work", f"https://www.momos.com/alfie?{U}sal-a2-hero")  # b_w2_agents banner
 e.eyebrow("Product tour"); e.heading(t("A quick tour of Momos"))
 e.text(spaced(hi(), para(t("Here are the two agents your team would work with day to day."))))
 e.spacer(8)
