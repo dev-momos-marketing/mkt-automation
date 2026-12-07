@@ -92,5 +92,10 @@ export async function openBlogSession() {
         return retrying("checking the fields", async () => (await collection()).getFields())
     }
 
-    return { read, save, readBack, removeFields, disconnect: () => framer.disconnect().catch(() => {}) }
+    // Uploads an image to the project (a fresh connection is used if Framer's session closed).
+    async function uploadImage(image) {
+        return retrying("uploading an image", () => framer.uploadImage(image))
+    }
+
+    return { read, save, readBack, removeFields, uploadImage, disconnect: () => framer.disconnect().catch(() => {}) }
 }

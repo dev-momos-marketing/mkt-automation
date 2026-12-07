@@ -21,7 +21,8 @@
     "remove-old-fields": "node scripts/remove-old-fields.mjs",
     "reviews": "node scripts/update-reviews.mjs",
     "test": "node --test test/*.test.mjs",
-    "banners": "node scripts/add-banners.mjs"
+    "banners": "node scripts/add-banners.mjs",
+    "featured-images": "node scripts/add-featured-images.mjs"
   },
   "dependencies": {
     "acorn": "^8.14.0",

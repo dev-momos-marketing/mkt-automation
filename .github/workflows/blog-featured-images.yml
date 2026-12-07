@@ -1,0 +1,59 @@
+# Blog featured images: sets the Banner of each draft post listed in blog-migration/featured-images/posts.json
+# to its PNG in featured-images/images/, only where the Banner is empty. A dry run unless "apply" is ticked.
+# Never publishes. See blog-migration/README.md.
+name: Blog featured images
+
+on:
+  workflow_dispatch:
+    inputs:
+      posts:
+        description: Post slugs, separated by commas, or "all" for every post in blog-migration/featured-images/posts.json
+        type: string
+        default: all
+        required: true
+      apply:
+        description: Upload the images and set the Banners (leave unticked for a dry run)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blog-framer-writes
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: blog-migration
+
+jobs:
+  featured-images:
+    runs-on: ubuntu-latest
+    env:
+      FRAMER_PROJECT_URL: ${{ vars.FRAMER_PROJECT_URL || secrets.FRAMER_PROJECT_URL || 'https://framer.com/projects/Momos-Website-2025--g23b4Eds5wkUvpvpnYbL-8Quzu' }}
+      FRAMER_API_KEY: ${{ secrets.FRAMER_API_KEY }}
+      BLOG_COLLECTION: ${{ vars.BLOG_COLLECTION }}
+      BLOG_BANNER_FIELD: ${{ vars.BLOG_BANNER_FIELD }}
+      POSTS: ${{ inputs.posts }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: blog-migration/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Set the featured images
+        run: |
+          set -o pipefail
+          if [ -z "$FRAMER_API_KEY" ]; then
+            echo "::error::Add the FRAMER_API_KEY repository secret. See blog-migration/README.md."
+            exit 1
+          fi
+          status=0
+          if [ "$(echo "$POSTS" | tr -d ' ')" = "all" ]; then target=(--all); else target=(--posts "$(echo "$POSTS" | tr -d ' ')"); fi
+          npm run -s featured-images -- "${target[@]}" ${{ inputs.apply && '--apply' || '' }} 2>&1 | tee featured-images.log || status=$?
+          { echo "## Blog featured images (${{ inputs.apply && 'applied' || 'dry run' }})"; echo; sed 's/^/- /' featured-images.log; } >> "$GITHUB_STEP_SUMMARY"
+          exit $status

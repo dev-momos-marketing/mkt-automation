@@ -227,6 +227,14 @@ A post saved this way is overwritten from the file the next time it's written, s
 - A post written from `posts/<slug>.html` is skipped: `npm run banners -- --files` puts its banners in the file and `posts/<slug>.embeds/`, and Blog write saves them.
 - Translations are kept and marked **needs review**; translated pages show banners once their Content gets the lines. It never publishes.
 
+## Featured images for the alternatives posts
+
+`featured-images/images/<slug>.png` holds a 1200×628 featured image (exported at 2×) for each "alternatives" draft, in the Momos blog banner style: hand-drawn arrows, a review bubble and the competitor's logo in an ink circle. `featured-images/posts.json` lists each post with its tool, an optional industry (the Birdeye posts swap the red gear for an industry icon) and its alt text.
+
+**Actions → Blog featured images → Run workflow**, with the post slugs or `all`. Leave **apply** unticked first: the run page lists which posts would get their image and which are skipped. Tick **apply** to upload the images and set each post's **Banner**. Only drafts with an empty Banner are changed, so a banner someone already chose, or a published post, is never touched. It never publishes.
+
+To add or redo one, put the competitor's logo as a white `featured-images/logos/<tool>.mark.svg` (or `.mark.png`), add the post to `posts.json`, and render it: `node featured-images/render.cjs <slug>:<tool>[:<industry>]` (needs Python 3 with Pillow and Playwright's Chromium). Industries are the `assets/icon-<industry>.inner` files.
+
 ## Replacing embeds with text
 
 Some older posts draw plain content, such as a numbered list, inside an embed. That's heavier than text, and the list's headings and words sit outside the post's own text. `replacements/<slug>/<ID>.html` holds the native HTML that takes the place of the post's `⟦embed:ID⟧` line, and `replacements/<slug>/embeds/<NEW>.html` any smaller embed it still needs, such as the table that followed a list. **Actions → Blog replace embeds** (posts `all`, or slugs) makes the swap.
