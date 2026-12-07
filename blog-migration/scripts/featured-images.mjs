@@ -25,9 +25,17 @@ export function plan(list, items, bannerFieldId) {
         const item = items.find(i => i.slug === entry.slug)
         if (!item) { problems.push(`${entry.slug}: no post with this slug`); continue }
         if (!item.draft) { skips.push(`${entry.slug}: it's published, so it's left alone`); continue }
-        const current = item.fieldData?.[bannerFieldId]?.value
-        if (current) { skips.push(`${entry.slug}: its Banner is already set`); continue }
+        const current = bannerUrl(item.fieldData?.[bannerFieldId]?.value)
+        if (current) { skips.push(`${entry.slug}: its Banner is already set (${current})`); continue }
         writes.push({ id: item.id, ...entry })
     }
     return { writes, skips, problems }
+}
+
+// The image's URL, or "" when the field is empty. Framer can return an empty image as an object
+// with no URL, so only a URL counts as set.
+export function bannerUrl(value) {
+    if (!value) return ""
+    if (typeof value === "string") return value.trim()
+    return String(value.url ?? "").trim()
 }
