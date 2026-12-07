@@ -2,12 +2,13 @@ import json, os, sys, re
 src = open(os.path.join(os.path.dirname(__file__), "gen_v2.py")).read()
 exec(src.split("out = {}")[0])
 H_PERSONAL = IMG("0c245b79-6447-412c-9c86-8868ee79cba9")
+HERO, HERO_ALT = IMG("7f07c6b7-41a5-43bc-b511-9aeeaa1cf879"), "Let's make your demo count"  # W0 banner, email-images/build_lc27_banners.py
 D = "demo-w0"
 def num(n, *kids): return para(t(f"{n}.  ", 1, f"color: {RED};"), *kids)
 out = {}
 
 # D1 Before your demo
-e = Email(); e.hero(H_PERSONAL, "Guest experience for every location", f"https://www.momos.com/?{U}{D}-d1-hero")
+e = Email(); e.hero(HERO, HERO_ALT, f"https://www.momos.com/?{U}{D}-d1-hero")
 e.eyebrow("Your demo is booked")
 e.heading(t("Before we meet: 3 quick things"))
 e.text(spaced(hi(),
@@ -19,14 +20,14 @@ e.text(doc(
     num(2, t("Where do guests leave most reviews and messages? Google, Yelp, Instagram, delivery apps?")),
     num(3, t("What do you use today to keep up with them?")),
 ), pad=P(0, 32, 8, 48))
-e.text(doc(para(t("Short on time? This 2-minute video shows Alfie and Rockie, two of our agents, at work."))), pad=P(8, 32, 0, 32))
-e.button("Watch the 2-minute intro", f"https://www.momos.com/product-education-hub?{U}{D}-d1-video")
+e.text(doc(para(t("Want a head start? See how Alfie and Rockie, two of our agents, work for restaurant teams."))), pad=P(8, 32, 0, 32))
+e.button("See how Momos works", f"https://www.momos.com/product/unified-inbox?{U}{D}-d1-product")
 e.signoff("See you soon,", "The Momos team", "Reply here and it goes straight to the person running your demo.")
 e.image(STRIP, "Potbelly, Caribou Coffee, Hopdoddy and Papa Murphy's run guest experience on Momos", f"https://www.momos.com/case-studies?{U}{D}-d1-logos", pad=P(0, 0, 16, 0))
 out["d1"] = e.data()
 
 # D2 Day-before reminder
-e = Email(); e.hero(H_PERSONAL, "Guest experience for every location", f"https://www.momos.com/?{U}{D}-d2-hero")
+e = Email(); e.hero(HERO, HERO_ALT, f"https://www.momos.com/?{U}{D}-d2-hero")
 e.eyebrow("Tomorrow")
 e.heading(t("Here's the plan for our 30 minutes"))
 e.text(spaced(hi(), para(t("Looking forward to tomorrow. Here's how we'll use the time:"))))
@@ -40,7 +41,7 @@ e.signoff("See you tomorrow,", "The Momos team", "")
 out["d2"] = e.data()
 
 # D3 No-show rebook
-e = Email(); e.hero(H_PERSONAL, "Guest experience for every location", f"https://www.momos.com/?{U}{D}-d3-hero")
+e = Email(); e.hero(HERO, HERO_ALT, f"https://www.momos.com/?{U}{D}-d3-hero")
 e.eyebrow("Let's reschedule")
 e.heading(t("Want to find another time?"))
 e.text(spaced(hi(),

@@ -5,6 +5,7 @@ Usage: python3 gen_w3_emails.py <out_dir>"""
 import json, os, sys
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen_v2.py")).read().split("out = {}")[0])
 H_PERSONAL = IMG("0c245b79-6447-412c-9c86-8868ee79cba9")
+HERO, HERO_ALT = IMG("2e214c3e-fceb-44ae-95f8-1a879fb3fc36"), "The case for your whole team"  # W3 banner, email-images/build_lc27_banners.py
 M = "https://www.momos.com"
 CS = M + "/case-studies"
 PM = CS + "/papa-murphys-turns-guest-feedback-into-2m-in-recovered-revenue"
@@ -31,7 +32,7 @@ out = {}
 
 # --- Inbox story (Ops-1 and Gen-1) -------------------------------------------------
 def inbox(key, eyebrow, head, intro):
-    e = Email(); e.hero(H_CONTENT, "Stories from teams like yours", f"{JS}?{U}sqo-{key}-hero")
+    e = Email(); e.hero(HERO, HERO_ALT, f"{JS}?{U}sqo-{key}-hero")
     e.eyebrow(eyebrow); e.heading(t(head))
     e.photo(PHOTO["justsalad"], "Just Salad", f"{JS}?{U}sqo-{key}-photo")
     e.text(spaced(hi(), para(t(intro)),
@@ -50,7 +51,7 @@ out["gen1"] = inbox("gen1", "One place for guest feedback", "Every guest convers
 
 # --- Rockie (Ops-2 and Gen-2) --------------------------------------------------------
 def rockie(key, eyebrow, head, intro):
-    e = Email(); e.hero(H_PERSONAL, "Guest experience for every location", f"{M}/rockie?{U}sqo-{key}-hero")
+    e = Email(); e.hero(HERO, HERO_ALT, f"{M}/rockie?{U}sqo-{key}-hero")
     e.eyebrow(eyebrow); e.heading(t(head))
     e.text(spaced(hi(), para(t(intro))))
     e.spacer(8)
@@ -68,7 +69,7 @@ out["gen2"] = rockie("gen2", "Insights across locations", "See which location ne
     "Reviews and surveys tell you a lot, once someone reads them across every location. Rockie does that reading for you.")
 
 # --- CX-1 · Alfie ----------------------------------------------------------------------
-e = Email(); e.hero(H_PERSONAL, "Guest experience for every location", f"{M}/alfie?{U}sqo-cx1-hero")
+e = Email(); e.hero(HERO, HERO_ALT, f"{M}/alfie?{U}sqo-cx1-hero")
 e.eyebrow("For guest care"); e.heading(t("Every guest answered in minutes"))
 e.text(spaced(hi(), para(t("Here's how Alfie handles guest messages for teams like yours."))))
 e.spacer(8)
@@ -85,7 +86,7 @@ close(e, t("Happy to show you Alfie on a few of "), co(), t("'s real reviews. Ju
 sign(e); out["cx1"] = e.data()
 
 # --- CX-2 · Recovery -------------------------------------------------------------------
-e = Email(); e.hero(H_CONTENT, "Stories from teams like yours", f"{PM}?{U}sqo-cx2-hero")
+e = Email(); e.hero(HERO, HERO_ALT, f"{PM}?{U}sqo-cx2-hero")
 e.eyebrow("For guest care"); e.heading(t("Win back the guest who left a 2-star"))
 e.photo(PHOTO["papa"], "Papa Murphy's", f"{PM}?{U}sqo-cx2-photo")
 e.text(spaced(hi(),
@@ -99,7 +100,7 @@ close(e, t("Reply with the loyalty or POS platform you use, and I'll show you ho
 sign(e); out["cx2"] = e.data()
 
 # --- Exec-1 · Ratings and revenue ------------------------------------------------------
-e = Email(); e.hero(H_CONTENT, "Stories from teams like yours", f"{PM}?{U}sqo-exec1-hero")
+e = Email(); e.hero(HERO, HERO_ALT, f"{PM}?{U}sqo-exec1-hero")
 e.eyebrow("For leadership"); e.heading(t("What a star is worth"))
 e.text(spaced(hi(),
     para(t("A Harvard Business School study by Michael Luca found that one more star on Yelp brought independent restaurants 5–9% more revenue.")),
@@ -113,7 +114,7 @@ close(e, t("If a one-page summary for your leadership team would help, reply and
 sign(e); out["exec1"] = e.data()
 
 # --- Exec-2 · Rollout -------------------------------------------------------------------
-e = Email(); e.hero(H_CONTENT, "Stories from teams like yours", f"{PM}?{U}sqo-exec2-hero")
+e = Email(); e.hero(HERO, HERO_ALT, f"{PM}?{U}sqo-exec2-hero")
 e.eyebrow("For leadership"); e.heading(t("Papa Murphy's first year on Momos, across 1,000+ locations"))
 e.photo(PHOTO["papa"], "Papa Murphy's", f"{PM}?{U}sqo-exec2-photo")
 e.text(spaced(hi(),
@@ -129,7 +130,7 @@ close(e, t("Want the same plan sketched for "), co(), t("? Reply and I'll send i
 sign(e); out["exec2"] = e.data()
 
 # --- Mkt-1 · Reviews are marketing -----------------------------------------------------
-e = Email(); e.hero(H_CONTENT, "Stories from teams like yours", f"{CAR}?{U}sqo-mkt1-hero")
+e = Email(); e.hero(HERO, HERO_ALT, f"{CAR}?{U}sqo-mkt1-hero")
 e.eyebrow("For marketing"); e.heading(t("Your reviews are marketing"))
 e.photo(PHOTO["caribou"], "Caribou Coffee", f"{CAR}?{U}sqo-mkt1-photo")
 e.text(spaced(hi(),
@@ -143,12 +144,12 @@ close(e, t("Reply and I'll pull a quick read of "), co(), t("'s reviews and repl
 sign(e); out["mkt1"] = e.data()
 
 # --- Mkt-2 · Feedback into campaigns ---------------------------------------------------
-e = Email(); e.hero(H_PERSONAL, "Guest experience for every location", f"{M}/product/direct-marketing?{U}sqo-mkt2-hero")
+e = Email(); e.hero(HERO, HERO_ALT, f"{M}/product/direct-marketing?{U}sqo-mkt2-hero")
 e.eyebrow("For marketing"); e.heading(t("Turn guest feedback into campaigns"))
 e.photo_row([(PHOTO_SQ["lees"], "Lee's Famous Recipe Chicken", f"{LEE}?{U}sqo-mkt2-photo"), (PHOTO_SQ["papa"], "Papa Murphy's", f"{PM}?{U}sqo-mkt2-photo")])
 e.text(spaced(hi(),
     para(t("Momos includes post-visit surveys, a customer data platform, and direct email and SMS, so the guests who tell you about a visit can hear from you next.")),
-    para(b("Lee's Famous Recipe Chicken"), t(" gets an 86% survey response rate. ")),
+    para(b("Lee's Famous Recipe Chicken"), t(" gets an 86% survey response rate.")),
     para(b("Papa Murphy's"), t(" collected 571,946 survey submissions in its first year on Momos.")),
     para(t("Momos connects with Paytronix, Square and Otter."))))
 e.spacer(8)
@@ -158,7 +159,7 @@ close(e, t("Reply with the email or SMS tool you use today, and I'll show you ho
 sign(e); out["mkt2"] = e.data()
 
 # --- Q-Ref · Hear it from a customer ---------------------------------------------------
-e = Email(); e.hero(H_CONTENT, "Stories from teams like yours", f"{CS}?{U}sqo-ref-hero")
+e = Email(); e.hero(HERO, HERO_ALT, f"{CS}?{U}sqo-ref-hero")
 e.eyebrow("Customer stories"); e.heading(t("Hear it from a customer"))
 e.text(spaced(hi(), para(t("You've heard from us. Here's what three operators who run Momos say, in their own words."))))
 e.quote(*Q_CON); e.spacer(8)

@@ -3,8 +3,9 @@ Numbers come from blog-migration/tools/momos.json (case-study sources)."""
 import json, os, sys
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen_v2.py")).read().split("out = {}")[0])
 H_PERSONAL = IMG("0c245b79-6447-412c-9c86-8868ee79cba9")
+HERO, HERO_ALT = IMG("a07eecaa-0c7c-486b-befb-620c02404c80"), "Every review in one place"  # W2 banner, email-images/build_lc27_banners.py
 CS = "https://www.momos.com/case-studies"
-HUB = "https://www.momos.com/product-education-hub"
+HUB = "https://www.momos.com/product/unified-inbox"
 def lq(v): return {"type": "liquid", "value": v, "version": 1}
 SENDER = "{{ sender.Name | default: 'The Momos team' }}"
 def sign(e, line="Best,"):
@@ -15,7 +16,7 @@ out = {}
 # A1 · Surveys, reviews and recovery in one place
 PM = CS + "/papa-murphys-turns-guest-feedback-into-2m-in-recovered-revenue"
 LEE = CS + "/how-lees-famous-recipe-chicken-boosted-review-response-rates-by-24-driving-faster-recovery-and-smarter-guest-feedback"
-e = Email(); e.hero(H_CONTENT, "Stories from teams like yours", f"{PM}?{U}sal-a1-hero")
+e = Email(); e.hero(HERO, HERO_ALT, f"{PM}?{U}sal-a1-hero")
 e.eyebrow("Customer stories · Guest feedback"); e.heading(t("Surveys, reviews and recovery in one place"))
 e.photo_row([(PHOTO_SQ["papa"], "Papa Murphy's", f"{PM}?{U}sal-a1-photo"), (PHOTO_SQ["lees"], "Lee's Famous Recipe Chicken", f"{LEE}?{U}sal-a1-photo")])
 e.text(spaced(hi(),
@@ -28,7 +29,7 @@ e.text(doc(para(t("If it helps, reply with the survey tool you use today and I'l
 sign(e); out["a1"] = e.data()
 
 # A2 · A quick tour
-e = Email(); e.hero(H_PERSONAL, "Guest experience for every location", f"{HUB}?{U}sal-a2-hero")
+e = Email(); e.hero(HERO, HERO_ALT, f"{HUB}?{U}sal-a2-hero")
 e.eyebrow("Product tour"); e.heading(t("A quick tour of Momos"))
 e.text(spaced(hi(), para(t("Here's Momos in four parts, so your team can see what they'd use day to day."))))
 e.text(doc(
@@ -66,7 +67,7 @@ A3 = {
    stats=None),
 }
 for k, c in A3.items():
-    e = Email(); e.hero(H_CONTENT, "Stories from teams like yours", f"{c['url']}?{U}sal-a3-{k}-hero")
+    e = Email(); e.hero(HERO, HERO_ALT, f"{c['url']}?{U}sal-a3-{k}-hero")
     e.eyebrow(c["eyebrow"]); e.heading(t(c["head"]))
     ph = {"smb": ("caribou", "Caribou Coffee"), "mid": ("lees", "Lee's Famous Recipe Chicken"), "ent": ("potbelly", "Potbelly")}
     if k in ph:

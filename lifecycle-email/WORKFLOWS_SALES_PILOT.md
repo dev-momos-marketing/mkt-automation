@@ -399,3 +399,26 @@ Sender, Reply-To, topic and sign-off are the same as W1. Case-study numbers and 
 3. Activate the workflow.
 
 Rebuild sources: `build/gen_w3_emails.py` (email JSON) and `build/build_w3_workflow.py` (workflow graph, reuses W1's helpers).
+
+## Update 2026-12-07: one banner per workflow (Momos Marketing Design System)
+
+The two shared banners are replaced by one banner per workflow. Built with `email-images/build_lc27_banners.py` from design-system assets; renders are in `email-images/b_*.png`.
+
+| Workflow | Headline | Art | Asset id |
+|---|---|---|---|
+| W0 | Let's make your demo **count** | Alfie taking a call, chat and info snippets | `7f07c6b7-41a5-43bc-b511-9aeeaa1cf879` |
+| W1 | One platform for every **location** | Alfie, Rockie and Rosie | `7c3c751c-4dbe-4f25-9bc3-fec2d621d61f` |
+| W2 | Every review in **one place** | Alfie holding a star on a coral halo, rating and donut snippets | `a07eecaa-0c7c-486b-befb-620c02404c80` |
+| W3 | The case for your whole **team** | Rockie with a tablet, bar-chart snippet | `2e214c3e-fceb-44ae-95f8-1a879fb3fc36` |
+
+- **Guideline fixes:**
+  - Headline only, at 56/64 with letter-spacing 0. The subline is gone because it shrank to about 12px in a 600px email.
+  - The dots fade in toward the panel, so there are no dots under the copy.
+  - Three stars per banner, at clearly different sizes.
+  - Mascots are cut above the feet, and no faces are cropped.
+- **Same pass, W0–W2:**
+  - The footer link that returned 404 (product-education-hub) now goes to `/product/unified-inbox`.
+  - W2 A2's button and banner link go to the same page.
+  - W0 D1's "2-minute video" line and button now point to the product page, since there's no video.
+- **Swapped in so far (drafts):** W0 D1, D2, D3; W1 S1 SMB, S1 Mid-Market.
+- **Still on the old banner:** the other 21 emails. The generators already use the new banners, so re-uploading each from `build/gen_w*_emails.py` finishes the swap.

@@ -2,6 +2,7 @@
 import json, os, sys
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen_v2.py")).read().split("out = {}")[0])
 H_PERSONAL = IMG("0c245b79-6447-412c-9c86-8868ee79cba9")
+HERO, HERO_ALT = IMG("7c3c751c-4dbe-4f25-9bc3-fec2d621d61f"), "One platform for every location"  # W1 banner, email-images/build_lc27_banners.py
 CS = "https://www.momos.com/case-studies/"
 def lq(v): return {"type": "liquid", "value": v, "version": 1}
 SENDER = "{{ sender.Name | default: 'The Momos team' }}"
@@ -31,7 +32,7 @@ CASES = {
    stats=None),
 }
 for k, c in CASES.items():
-    e = Email(); e.hero(H_CONTENT, "Stories from teams like yours", f"{c['url']}?{U}sql-s1-{k}-hero")
+    e = Email(); e.hero(HERO, HERO_ALT, f"{c['url']}?{U}sql-s1-{k}-hero")
     e.eyebrow(c["eyebrow"]); e.heading(t(c["head"]))
     if k != "other":
         e.photo(PHOTO[c["photo"]], c["brand"], f"{c['url']}?{U}sql-s1-{k}-photo")
@@ -51,7 +52,7 @@ for k, c in CASES.items():
     out[f"s1_{k}"] = e.data()
 
 # S2 Alfie + Rockie in 60 seconds
-e = Email(); e.hero(H_PERSONAL, "Guest experience for every location", f"https://www.momos.com/alfie?{U}sql-s2-hero")
+e = Email(); e.hero(HERO, HERO_ALT, f"https://www.momos.com/alfie?{U}sql-s2-hero")
 e.eyebrow("60-second read"); e.heading(t("Two agents, 60 seconds"))
 e.text(spaced(hi(), para(t("A quick recap of the two agents we talked about, and what each would do for "), co(), t("."))))
 e.spacer(8)
