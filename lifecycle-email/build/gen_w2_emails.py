@@ -13,18 +13,20 @@ def sign(e, line="Best,"):
 def b(x): return t(x, 1, f"color: {INK};")
 out = {}
 
-# A1 · Surveys, reviews and recovery in one place
-PM = CS + "/papa-murphys-turns-guest-feedback-into-2m-in-recovered-revenue"
 LEE = CS + "/how-lees-famous-recipe-chicken-boosted-review-response-rates-by-24-driving-faster-recovery-and-smarter-guest-feedback"
-e = Email(); e.hero(HERO, HERO_ALT, f"{PM}?{U}sal-a1-hero")
-e.eyebrow("Customer stories · Guest feedback"); e.heading(t("Surveys, reviews and recovery in one place"))
-e.photo_row([(PHOTO_SQ["papa"], "Papa Murphy's", f"{PM}?{U}sal-a1-photo"), (PHOTO_SQ["lees"], "Lee's Famous Recipe Chicken", f"{LEE}?{U}sal-a1-photo")])
+
+# A1 · Surveys, reviews and recovery in one place (no customer story: every SAL contact gets it)
+e = Email(); e.hero(HERO, HERO_ALT, f"{HUB}?{U}sal-a1-hero")
+e.eyebrow("Guest feedback"); e.heading(t("Surveys, reviews and recovery in one place"))
 e.text(spaced(hi(),
-    para(t("One question that comes up after a first meeting: where does survey feedback live today, and who acts on it? Here's how two brands run it on Momos.")),
-    para(b("Papa Murphy's"), t(" (1,000+ locations) collected 571,946 survey submissions in its first year on Momos. Unhappy guests got recovery offers from the same place, and CSAT went from 73.7% to 93.7%.")),
-    para(b("Lee's Famous Recipe Chicken"), t(" (130 locations) gets an 86% survey response rate and answers 85% of its reviews automatically."))))
-e.spacer(8); e.stats([("571,946", "survey submissions in year one"), ("93.7%", "CSAT, up from 73.7%"), ("45%", "drop in incident rate")], RED, BLUSH)
-e.button("Read the Papa Murphy's story", f"{PM}?{U}sal-a1")
+    para(t("One question that comes up after a first meeting: where does survey feedback live today, and who acts on it?")),
+    para(t("On Momos it all sits together:"))))
+e.text(doc(
+    para(b("Post-visit surveys "), t("go out after each visit, and the answers land next to that guest's reviews and messages.")),
+    para(b("Reviews and messages "), t("from Google, Yelp, delivery apps and social DMs arrive in the same Unified Inbox.")),
+    para(b("Recovery "), t("happens in the same place: Alfie can apologize and issue points, a coupon or an offer from your loyalty platform.")),
+), pad=P(0, 32, 8, 32), lineHeight=1.8)
+e.button("See how it fits together", f"{HUB}?{U}sal-a1")
 e.text(doc(para(t("If it helps, reply with the survey tool you use today and I'll show you how the move would look for "), co(), t("."))), pad=P(0, 32, 0, 32))
 sign(e); out["a1"] = e.data()
 

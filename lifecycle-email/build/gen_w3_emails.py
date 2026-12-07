@@ -30,26 +30,34 @@ Q_CAR_FB = ("Thanks to direct feedback and analytical reports, we immediately id
             "Ebrahim Alhajiri, Marketing Executive, FoodVest Holdings (Caribou Coffee)")
 out = {}
 
-# --- Inbox story (Ops-1 and Gen-1) -------------------------------------------------
-def inbox(key, eyebrow, head, intro):
-    e = Email(); e.hero(HERO, HERO_ALT, f"{JS}?{U}sqo-{key}-hero")
+# Story plan (lifecycle-email/build/story_plan.py): the D2/D9 role emails carry no customer
+# story; D16 carries the one W3 story for the contact's size (SMB Lee's, Mid Caribou,
+# Enterprise Just Salad, unknown size: customer quotes only).
+HUB = M + "/product/unified-inbox"
+def bullets(e, *rows): e.text(doc(*[para(b(h), t(x)) for h, x in rows]), pad=P(0, 32, 8, 32), lineHeight=1.8)
+
+# --- Inbox (Ops-1 and Gen-1) ------------------------------------------------------------
+def inbox(key, eyebrow, head, intro, rows):
+    e = Email(); e.hero(HERO, HERO_ALT, f"{HUB}?{U}sqo-{key}-hero")
     e.eyebrow(eyebrow); e.heading(t(head))
-    e.photo(PHOTO["justsalad"], "Just Salad", f"{JS}?{U}sqo-{key}-photo")
     e.text(spaced(hi(), para(t(intro)),
-        para(t("Momos puts Google reviews, App Store feedback, social DMs and delivery-app messages in one Unified Inbox. Alfie, the Experience Agent, replies in your brand voice and hands a case to a person when it needs one.")),
-        para(b("Just Salad"), t(" runs 120+ locations on Momos and consolidates 1,000+ guest interactions a month in that one inbox."))))
-    e.spacer(8)
-    e.stats([("1,200+", "hours saved a month"), ("95%", "review response rate, up from 75%"), ("99%", "faster response time")], RED, BLUSH)
-    e.spacer(8); e.quote(*Q_JS)
-    e.button("Read the Just Salad story", f"{JS}?{U}sqo-{key}")
+        para(t("Momos puts Google reviews, App Store feedback, social DMs and delivery-app messages in one Unified Inbox. Alfie, the Experience Agent, replies in your brand voice and hands a case to a person when it needs one."))))
+    bullets(e, *rows)
+    e.button("See the Unified Inbox", f"{HUB}?{U}sqo-{key}")
     close(e, t("Want to see it with "), co(), t("'s own locations? Reply and I'll set it up."))
     sign(e); return e.data()
 out["ops1"] = inbox("ops1", "For operations", "Less time in review apps, more time on the floor",
-    "Most managers check reviews and guest messages one app at a time: Google, Yelp, delivery apps, social. That's time away from the floor.")
+    "Most managers check reviews and guest messages one app at a time: Google, Yelp, delivery apps, social. That's time away from the floor.",
+    [("One place to look: ", "every location's reviews and messages in one inbox."),
+     ("Fewer replies to write: ", "Alfie answers the routine ones in your voice."),
+     ("Real-time alerts: ", "the cases that need a manager reach the right one.")])
 out["gen1"] = inbox("gen1", "One place for guest feedback", "Every guest conversation in one inbox",
-    "Guest feedback usually arrives in a dozen places: review sites, delivery apps, social DMs, website chat. Here's how teams bring it together.")
+    "Guest feedback usually arrives in a dozen places: review sites, delivery apps, social DMs, website chat. Here's how teams bring it together.",
+    [("Every channel: ", "reviews, DMs, delivery apps, website chat and surveys."),
+     ("AI tagging: ", "each message is sorted by topic, so patterns stand out."),
+     ("Summaries: ", "long threads come with a short summary.")])
 
-# --- Rockie (Ops-2 and Gen-2) --------------------------------------------------------
+# --- Rockie (Ops-2 and Gen-2) --------------------------------------------------------------
 def rockie(key, eyebrow, head, intro):
     e = Email(); e.hero(HERO, HERO_ALT, f"{M}/rockie?{U}sqo-{key}-hero")
     e.eyebrow(eyebrow); e.heading(t(head))
@@ -57,9 +65,6 @@ def rockie(key, eyebrow, head, intro):
     e.spacer(8)
     e.agent_row("rockie", "Rockie, the Intelligence Agent", [t("Finds incidents, root causes and risks across your locations, ranks them, and sends each operator a report on their phone. It plugs into POS, CDP, loyalty and review data, and answers questions in chat.")])
     e.spacer(8)
-    e.photo(PHOTO["condado"], "Condado Tacos", f"{CON}?{U}sqo-{key}-photo")
-    e.text(doc(para(b("Condado Tacos"), t(" (30+ locations) uses AI tagging to sort every complaint by type: order accuracy, wait time, service quality. Patterns that repeat across the chain show up without anyone reading every review."))))
-    e.quote(*Q_CON)
     e.button("Meet Rockie", f"{M}/rockie?{U}sqo-{key}")
     close(e, t("Reply with the location you'd most like to understand, and I'll show you what Rockie would say about it."))
     sign(e); return e.data()
@@ -68,7 +73,7 @@ out["ops2"] = rockie("ops2", "For operations", "Find the location that needs you
 out["gen2"] = rockie("gen2", "Insights across locations", "See which location needs attention",
     "Reviews and surveys tell you a lot, once someone reads them across every location. Rockie does that reading for you.")
 
-# --- CX-1 · Alfie ----------------------------------------------------------------------
+# --- CX-1 · Alfie ------------------------------------------------------------------------------
 e = Email(); e.hero(HERO, HERO_ALT, f"{M}/alfie?{U}sqo-cx1-hero")
 e.eyebrow("For guest care"); e.heading(t("Every guest answered in minutes"))
 e.text(spaced(hi(), para(t("Here's how Alfie handles guest messages for teams like yours."))))
@@ -77,88 +82,94 @@ e.agent_row("alfie", "Alfie, the Experience Agent", [t("Replies to guests in min
 e.spacer(8)
 e.text(spaced(
     para(b("Where it works: "), t("Google, Yelp, OpenTable and TripAdvisor reviews; Instagram DMs, SMS, WhatsApp, Facebook and X; Uber, DoorDash and Grubhub; website chat, your app, surveys, email and phone.")),
-    para(b("When a person is needed: "), t("Alfie hands the case to your team with the conversation history and a suggested next step. Replies can go out in the guest's language.")),
-    para(b("Caribou Coffee"), t(" (57 locations) went from replying in 19 days to 1 hour."))))
-e.spacer(8)
-e.stats([("1 hour", "to reply, down from 19 days"), ("61%", "more Google reviews"), ("94%", "CSAT")], RED, BLUSH)
+    para(b("When a person is needed: "), t("Alfie hands the case to your team with the conversation history and a suggested next step. Replies can go out in the guest's language."))))
 e.button("Meet Alfie", f"{M}/alfie?{U}sqo-cx1")
 close(e, t("Happy to show you Alfie on a few of "), co(), t("'s real reviews. Just reply."))
 sign(e); out["cx1"] = e.data()
 
-# --- CX-2 · Recovery -------------------------------------------------------------------
-e = Email(); e.hero(HERO, HERO_ALT, f"{PM}?{U}sqo-cx2-hero")
-e.eyebrow("For guest care"); e.heading(t("Win back the guest who left a 2-star"))
-e.photo(PHOTO["papa"], "Papa Murphy's", f"{PM}?{U}sqo-cx2-photo")
-e.text(spaced(hi(),
-    para(t("When a guest has a bad visit, Alfie can apologize and issue points, a coupon or an offer straight from your loyalty platform. Momos then tracks whether that guest comes back.")),
-    para(b("Papa Murphy's"), t(" (1,000+ locations) recovered $2M+ in revenue through offers in its first year on Momos.")),
-    para(b("Just Salad"), t(" sends winback offers from the Momos Inbox. When a guest redeems one, they're prompted to update their review."))))
-e.spacer(8)
-e.stats([("$2M+", "recovered through offers"), ("93.7%", "CSAT, up from 73.7%"), ("45%", "drop in incident rate")], RED, BLUSH)
+# --- CX-2 · Recovery ---------------------------------------------------------------------------
+e = Email(); e.hero(HERO, HERO_ALT, f"{M}/product/customer-recovery?{U}sqo-cx2-hero")
+e.eyebrow("For guest care"); e.heading(t("Win back the guest who had a bad visit"))
+e.text(spaced(hi(), para(t("A bad visit doesn't have to be the last one. Here's how recovery works on Momos."))))
+bullets(e,
+    ("1. Apologize fast: ", "Alfie replies in your brand voice, in minutes."),
+    ("2. Make it right: ", "it issues points, a coupon or an offer straight from your loyalty platform."),
+    ("3. See if it worked: ", "Momos tracks whether that guest comes back, and can ask them to update their review."))
 e.button("See customer recovery", f"{M}/product/customer-recovery?{U}sqo-cx2")
 close(e, t("Reply with the loyalty or POS platform you use, and I'll show you how recovery would work with it."))
 sign(e); out["cx2"] = e.data()
 
-# --- Exec-1 · Ratings and revenue ------------------------------------------------------
-e = Email(); e.hero(HERO, HERO_ALT, f"{PM}?{U}sqo-exec1-hero")
+# --- Exec-1 · Ratings and revenue --------------------------------------------------------------
+e = Email(); e.hero(HERO, HERO_ALT, f"{HUB}?{U}sqo-exec1-hero")
 e.eyebrow("For leadership"); e.heading(t("What a star is worth"))
 e.text(spaced(hi(),
     para(t("A Harvard Business School study by Michael Luca found that one more star on Yelp brought independent restaurants 5–9% more revenue.")),
-    para(t("Ratings slip on small things: reviews nobody answered, the same complaint at the same location, a guest who never heard back. Momos gives one team the view across every location, and acts on it.")),
-    para(b("Papa Murphy's"), t(" (1,000+ locations) took its average rating from 3.96 to 4.72 in its first year on Momos."))))
-e.spacer(8)
-e.stats([("4.72", "average rating, up from 3.96"), ("$2M+", "recovered through offers"), ("97.7%", "of review replies automated")], RED, BLUSH)
-src(e, "Sources: Michael Luca, “Reviews, Reputation, and Revenue: The Case of Yelp.com”, Harvard Business School working paper, 2011. Papa Murphy's case study, momos.com.")
-e.button("Read the Papa Murphy's story", f"{PM}?{U}sqo-exec1")
+    para(t("Ratings slip on small things: reviews nobody answered, the same complaint at the same location, a guest who never heard back. Momos gives one team the view across every location, and acts on it."))))
+src(e, "Source: Michael Luca, “Reviews, Reputation, and Revenue: The Case of Yelp.com”, Harvard Business School working paper, 2011.")
+e.button("See how Momos works", f"{HUB}?{U}sqo-exec1")
 close(e, t("If a one-page summary for your leadership team would help, reply and I'll put one together for "), co(), t("."))
 sign(e); out["exec1"] = e.data()
 
-# --- Exec-2 · Rollout -------------------------------------------------------------------
-e = Email(); e.hero(HERO, HERO_ALT, f"{PM}?{U}sqo-exec2-hero")
-e.eyebrow("For leadership"); e.heading(t("Papa Murphy's first year on Momos, across 1,000+ locations"))
-e.photo(PHOTO["papa"], "Papa Murphy's", f"{PM}?{U}sqo-exec2-photo")
-e.text(spaced(hi(),
-    para(t("Papa Murphy's partnered with Momos in July 2024. Here's how setup with Momos works, and what changed for Papa Murphy's in its first year.")),
-    para(b("Day 1: "), t("you share your brand guidelines.")),
-    para(b("Days 2–5: "), t("Momos trains Alfie on your brand voice, menu, FAQs and recovery playbooks.")),
-    para(b("Week 1: "), t("your team reviews and approves Alfie's replies before going live. An onboarding specialist works with you, and customer success stays on after.")),
-    para(b("One year in at Papa Murphy's: "), t("571,946 survey submissions, CSAT from 73.7% to 93.7%, and a 45% drop in incident rate."))))
-e.spacer(8)
-e.stats([("4.72", "average rating, up from 3.96"), ("571,946", "survey submissions"), ("45%", "drop in incident rate")], RED, BLUSH)
-e.button("Read the Papa Murphy's story", f"{PM}?{U}sqo-exec2")
+# --- Exec-2 · Rollout ----------------------------------------------------------------------------
+e = Email(); e.hero(HERO, HERO_ALT, f"{HUB}?{U}sqo-exec2-hero")
+e.eyebrow("For leadership"); e.heading(t("What rolling out Momos takes"))
+e.text(spaced(hi(), para(t("The question leaders ask most: how much of my team's time does this take? Here's the rollout, start to finish."))))
+bullets(e,
+    ("Day 1: ", "you share your brand guidelines."),
+    ("Days 2–5: ", "Momos trains Alfie on your brand voice, menu, FAQs and recovery playbooks."),
+    ("Week 1: ", "your team reviews and approves Alfie's replies before going live."),
+    ("After launch: ", "an onboarding specialist works with you, and customer success stays on."))
+e.button("See how Momos works", f"{HUB}?{U}sqo-exec2")
 close(e, t("Want the same plan sketched for "), co(), t("? Reply and I'll send it."))
 sign(e); out["exec2"] = e.data()
 
-# --- Mkt-1 · Reviews are marketing -----------------------------------------------------
-e = Email(); e.hero(HERO, HERO_ALT, f"{CAR}?{U}sqo-mkt1-hero")
+# --- Mkt-1 · Reviews are marketing --------------------------------------------------------------
+e = Email(); e.hero(HERO, HERO_ALT, f"{M}/product/listings-management?{U}sqo-mkt1-hero")
 e.eyebrow("For marketing"); e.heading(t("Your reviews are marketing"))
-e.photo(PHOTO["caribou"], "Caribou Coffee", f"{CAR}?{U}sqo-mkt1-photo")
 e.text(spaced(hi(),
-    para(t("Guests read your replies as well as your ratings. Momos handles both in one place: Alfie replies in your brand voice, and listings management keeps every location's details right.")),
-    para(t("Three brands on Momos:"))))
-e.spacer(8)
-e.stats([("61%", "more Google reviews at Caribou Coffee"), ("4.72", "Papa Murphy's rating, up from 3.96"), ("96.5%", "of reviews answered at Lee's")], RED, BLUSH)
-e.spacer(8); e.quote(*Q_CAR_FB)
+    para(t("Guests read your replies as well as your ratings. Momos handles both in one place."))))
+bullets(e,
+    ("Replies in your voice: ", "Alfie answers reviews the way your brand talks."),
+    ("Listings kept right: ", "hours, menus and details stay correct at every location."),
+    ("What guests say: ", "AI tagging shows the topics guests mention most."))
 e.button("See listings management", f"{M}/product/listings-management?{U}sqo-mkt1")
 close(e, t("Reply and I'll pull a quick read of "), co(), t("'s reviews and replies across a few locations."))
 sign(e); out["mkt1"] = e.data()
 
-# --- Mkt-2 · Feedback into campaigns ---------------------------------------------------
+# --- Mkt-2 · Feedback into campaigns -------------------------------------------------------------
 e = Email(); e.hero(HERO, HERO_ALT, f"{M}/product/direct-marketing?{U}sqo-mkt2-hero")
 e.eyebrow("For marketing"); e.heading(t("Turn guest feedback into campaigns"))
-e.photo_row([(PHOTO_SQ["lees"], "Lee's Famous Recipe Chicken", f"{LEE}?{U}sqo-mkt2-photo"), (PHOTO_SQ["papa"], "Papa Murphy's", f"{PM}?{U}sqo-mkt2-photo")])
 e.text(spaced(hi(),
     para(t("Momos includes post-visit surveys, a customer data platform, and direct email and SMS, so the guests who tell you about a visit can hear from you next.")),
-    para(b("Lee's Famous Recipe Chicken"), t(" gets an 86% survey response rate.")),
-    para(b("Papa Murphy's"), t(" collected 571,946 survey submissions in its first year on Momos.")),
     para(t("Momos connects with Paytronix, Square and Otter."))))
-e.spacer(8)
-e.stats([("86%", "survey response rate at Lee's"), ("571,946", "survey submissions at Papa Murphy's, year one")], RED, BLUSH)
 e.button("See direct marketing", f"{M}/product/direct-marketing?{U}sqo-mkt2")
 close(e, t("Reply with the email or SMS tool you use today, and I'll show you how it would fit."))
 sign(e); out["mkt2"] = e.data()
 
-# --- Q-Ref · Hear it from a customer ---------------------------------------------------
+# --- D16 · Hear it from a customer: one story per size --------------------------------------------
+REF = {
+ "smb": dict(url=LEE, photo="lees", brand="Lee's Famous Recipe Chicken",
+   body="Lee's runs 130 locations and has been on Momos since early 2025. Its review response rate went from 77.8% to 96.5%, and 85% of reviews are now answered automatically.",
+   stats=[("96.5%", "review response rate, up from 77.8%"), ("85%", "of reviews answered automatically"), ("86%", "survey response rate")], quote=None),
+ "mid": dict(url=CAR, photo="caribou", brand="Caribou Coffee",
+   body="FoodVest Group runs Caribou Coffee in Bahrain and Saudi Arabia. Across 57 locations on Momos, replies to guests went from 19 days to 1 hour, and Google reviews went up 61%.",
+   stats=[("1 hour", "to reply, down from 19 days"), ("61%", "more Google reviews"), ("94%", "CSAT")], quote=Q_CAR_WORK),
+ "ent": dict(url=JS, photo="justsalad", brand="Just Salad",
+   body="Just Salad runs 120+ locations on Momos and brought 1,000+ guest interactions a month into one inbox. Recovery offers go out from the same place.",
+   stats=[("1,200+", "hours saved a month"), ("95%", "review response rate, up from 75%"), ("99%", "faster response time")], quote=Q_JS),
+}
+for k, c in REF.items():
+    e = Email(); e.hero(HERO, HERO_ALT, f"{c['url']}?{U}sqo-ref-{k}-hero")
+    e.eyebrow("Customer story"); e.heading(t(f"Hear it from {c['brand']}"))
+    e.photo(PHOTO[c["photo"]], c["brand"], f"{c['url']}?{U}sqo-ref-{k}-photo")
+    e.text(spaced(hi(), para(t("You've heard from us. Here's one brand close to "), co(), t(" in size, and what changed for them.")), para(t(c["body"]))))
+    e.spacer(8); e.stats(c["stats"], RED, BLUSH)
+    if c["quote"]: e.spacer(8); e.quote(*c["quote"])
+    e.button(f"Read the {c['brand'].split(' Famous')[0]} story", f"{c['url']}?{U}sqo-ref-{k}")
+    close(e, t("If a call with a Momos customer would help "), co(), t(" decide, reply and I'll set one up."))
+    sign(e); out[f"ref_{k}"] = e.data()
+
+# Unknown size: quotes only
 e = Email(); e.hero(HERO, HERO_ALT, f"{CS}?{U}sqo-ref-hero")
 e.eyebrow("Customer stories"); e.heading(t("Hear it from a customer"))
 e.text(spaced(hi(), para(t("You've heard from us. Here's what three operators who run Momos say, in their own words."))))

@@ -28,7 +28,7 @@ CASES = {
    head="What changed for three restaurant brands on Momos",
    body=[para(t("Papa Murphy's, 1,000+ locations: ", 1, f"color: {INK};"), t("$2M+ in recovered revenue and 97.7% of review replies automated in the first year.")),
          para(t("Just Salad, 120+ locations: ", 1, f"color: {INK};"), t("review response rate up from 75% to 95%, and 1,200+ hours saved a month.")),
-         para(t("Lee's Famous Recipe Chicken, 130 locations: ", 1, f"color: {INK};"), t("review response rate up from 77.8% to 96.5%, with 85% of reviews answered automatically."))],
+         para(t("Condado Tacos, 30+ locations: ", 1, f"color: {INK};"), t("every complaint tagged by type, so the same problem repeating across the chain shows up fast."))],
    stats=None),
 }
 for k, c in CASES.items():
@@ -38,8 +38,7 @@ for k, c in CASES.items():
         e.photo(PHOTO[c["photo"]], c["brand"], f"{c['url']}?{U}sql-s1-{k}-photo")
     else:
         e.photo_row([(PHOTO_SQ["papa"], "Papa Murphy's", f"{CS}papa-murphys-turns-guest-feedback-into-2m-in-recovered-revenue?{U}sql-s1-other-photo"),
-                     (PHOTO_SQ["justsalad"], "Just Salad", f"{CS}just-salad-consolidated-1000-monthly-customer-interactions-with-momos?{U}sql-s1-other-photo"),
-                     (PHOTO_SQ["lees"], "Lee's Famous Recipe Chicken", f"{CS}how-lees-famous-recipe-chicken-boosted-review-response-rates-by-24-driving-faster-recovery-and-smarter-guest-feedback?{U}sql-s1-other-photo")])
+                     (PHOTO_SQ["justsalad"], "Just Salad", f"{CS}just-salad-consolidated-1000-monthly-customer-interactions-with-momos?{U}sql-s1-other-photo")])
     intro = para(t("Following up on our conversation: here's how a brand close to "), co(), t(" in size runs guest experience on Momos.")) if k != "other" else \
             para(t("Following up on our conversation: here's what a few brands changed after moving guest experience to Momos."))
     body = [hi(), intro] + c["body"]
@@ -71,10 +70,10 @@ e.text(spaced(hi(),
     para(t("A quick one while you weigh things up for "), co(), t(". These are a few of the restaurant brands running guest experience on Momos today:")),
 ), pad=P(16, 32, 8, 32))
 e.text(doc(
-    para(t("Potbelly", 1, f"color: {INK};"), t(": reviews, cases and guest messages for 472 locations in one view.")),
-    para(t("Papa Murphy's", 1, f"color: {INK};"), t(": $2M+ in recovered revenue across 1,000+ locations.")),
-    para(t("Caribou Coffee", 1, f"color: {INK};"), t(" (FoodVest Group, 57 locations): replies went from 19 days to 1 hour, with 61% more Google reviews.")),
-    para(t("Lee's Famous Recipe Chicken", 1, f"color: {INK};"), t(" (130 locations): review response rate from 77.8% to 96.5%.")),
+    para(t("Potbelly", 1, f"color: {INK};"), t(": reviews, cases and guest messages in one view.")),
+    para(t("Papa Murphy's", 1, f"color: {INK};"), t(": guest feedback and recovery offers across every location.")),
+    para(t("Caribou Coffee", 1, f"color: {INK};"), t(": guest replies in their brand voice, in Bahrain and Saudi Arabia.")),
+    para(t("Lee's Famous Recipe Chicken", 1, f"color: {INK};"), t(": reviews and post-visit surveys in one place.")),
 ), pad=P(0, 32, 8, 32), lineHeight=1.8)
 e.text(spaced(para(t("If one of them looks like "), co(), t(", reply and I can walk you through how they set it up. "),
                    link(f"https://www.momos.com/case-studies?{U}sql-s3", t("Their stories are here")), t("."))), pad=P(8, 32, 8, 32))

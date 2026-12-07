@@ -12,7 +12,8 @@ E3 = {"ops1": "acdb35d5-273a-45db-bc7b-fbc8cc51d966", "ops2": "79a3b789-953e-496
       "exec1": "c1b7e561-c97b-43c8-bb9f-67b7f3119b40", "exec2": "b6ba4d93-1079-4eca-9001-650ec3869f74",
       "mkt1": "8a1434c2-7b0b-433d-8cfd-fc61130b2646", "mkt2": "5a6ef34c-ec39-42f4-b5e2-7997f41f217f",
       "gen1": "fcf3c27b-27b6-491a-ab11-9a3c18fac67e", "gen2": "d5eacbfd-f650-44f9-9962-bd7acf3695c2",
-      "ref": "2b0cc478-02f8-48c7-9b02-e538cee2b7f2"}
+      "ref": "2b0cc478-02f8-48c7-9b02-e538cee2b7f2",
+      "ref_smb": "TBD", "ref_mid": "TBD", "ref_ent": "TBD"}  # filled in when the D16 size emails are created
 LATER = ["Trial", "Proposal", "Negotiation", "Billing", "Closed Won"]
 OPEN = ("SQO", "Value Identified")
 
@@ -67,10 +68,42 @@ wait("wait-9", 2)
 chain(j1, "wait-3", "task-it", "wait-7", "task-sandbox", "wait-9")
 j2 = persona_split("d9", 2, "wait-9")
 
-# D16 reference email to everyone
+# D16 "Hear it from a customer": one story per size (story_plan in story_check.py).
+# If the contact already got that brand's story (their size changed mid-journey), they get
+# the quotes-only version instead, so no story repeats.
+SEEN = {  # brand story in ref_<size> -> earlier LC27 emails that already featured it
+ "smb": ["8e2a4419-9f57-4350-ad86-fc8ebb4cf10f", "f01d9f31-b122-4ac3-94d1-85be7500e764"],  # Lee's: W2 A3 Mid, A3 To be Classified
+ "mid": ["c7d1b055-6af8-4301-86c4-94c1aeed2198", "f01d9f31-b122-4ac3-94d1-85be7500e764"],  # Caribou: W2 A3 SMB, A3 To be Classified
+ "ent": ["8f188266-26c0-4912-a3d2-d7bdc6065614", "96d60c77-9a3b-4e9b-9750-c80cd8f402d3"],  # Just Salad: W1 S1 Mid, S1 To be Classified
+}
+BRAND = {"smb": "Lee's", "mid": "Caribou", "ent": "Just Salad"}
+def got_email(ids):
+    return {"version": V, "type": "ENGAGEMENT", "engagement": {"type": "EMAIL", "where": L("AND",
+            L("EQUALS", A("data.eventType"), C("EMAIL_SEND")), L("ANY_OF", A("data.sentEmail.emailId"), *[C(i) for i in ids]))}}
 wait("wait-16", 7); window("win-ref")
-n("ref", "SEND_EMAIL", {"emailId": E3["ref"]}, "Q-Ref · Hear it from a customer")
-chain(j2, "wait-16", "win-ref", "ref")
+chain(j2, "wait-16", "win-ref")
+n("if-seg-ref", "IF_ELSE", {"defaultNodeId": "b-ref-other", "branches": [
+    {"nodeId": "b-ref-smb", "statement": stmt([comp(SEG, eq("SMB"))])},
+    {"nodeId": "b-ref-mid", "statement": stmt([comp(SEG, eq("Mid-Market"))])},
+    {"nodeId": "b-ref-ent", "statement": stmt([comp(SEG, anyof("Enterprise", "Mega Enterprise"))])}]}, "Merchant segment")
+n("b-ref-smb", "BRANCH", {}, "SMB"); n("b-ref-mid", "BRANCH", {}, "Mid-Market"); n("b-ref-ent", "BRANCH", {}, "Enterprise + Mega")
+n("b-ref-other", "BRANCH", {})
+n("join-ref", "JOIN", {"conditionNodeId": "if-seg-ref"})
+e("win-ref", "if-seg-ref")
+for k in ("smb", "mid", "ent"):
+    e("if-seg-ref", f"b-ref-{k}")
+    n(f"if-seen-{k}", "IF_ELSE", {"defaultNodeId": f"b-new-{k}", "branches": [
+        {"nodeId": f"b-seen-{k}", "statement": stmt([got_email(SEEN[k])])}]}, f"Already got {BRAND[k]} story?")
+    n(f"b-seen-{k}", "BRANCH", {}, f"Got {BRAND[k]} story"); n(f"b-new-{k}", "BRANCH", {})
+    n(f"ref-{k}", "SEND_EMAIL", {"emailId": E3[f"ref_{k}"]}, f"Q-Ref · {BRAND[k]} story")
+    n(f"ref-q-{k}", "SEND_EMAIL", {"emailId": E3["ref"]}, "Q-Ref · customer quotes")
+    n(f"join-seen-{k}", "JOIN", {"conditionNodeId": f"if-seen-{k}"})
+    chain(f"b-ref-{k}", f"if-seen-{k}"); e(f"if-seen-{k}", f"b-seen-{k}"); e(f"if-seen-{k}", f"b-new-{k}")
+    chain(f"b-seen-{k}", f"ref-q-{k}", f"join-seen-{k}"); chain(f"b-new-{k}", f"ref-{k}", f"join-seen-{k}")
+    e(f"join-seen-{k}", "join-ref")
+e("if-seg-ref", "b-ref-other")
+n("ref", "SEND_EMAIL", {"emailId": E3["ref"]}, "Q-Ref · customer quotes")
+chain("b-ref-other", "ref", "join-ref")
 
 # D16 -> D45: Closed Lost, or 45 days since SQO with no stage move (exit catches moves forward)
 lost = same_opp(var(OPP_STAGE, eq("Closed Lost")), var(OPP_LOST_DATE, L("GREATER_THAN", A("value"), T("DAY", 46))))
@@ -82,7 +115,7 @@ n("stall-lost", "UPDATE_VARIABLE", {"updateVariableSchemaId": LC_STALL, "overwri
 n("stall-stale", "UPDATE_VARIABLE", {"updateVariableSchemaId": LC_STALL, "overwriteVariable": True, "value": "No stage move in 45 days"}, "Stall = No stage move in 45 days")
 n("set-stage-stall", "UPDATE_VARIABLE", {"updateVariableSchemaId": LC_STAGE, "overwriteVariable": True, "value": "Stalled"}, "LC Stage = Stalled")
 n("slack-stale", "SEND_SLACK_MESSAGE", {**SLACK, "message": liq("🟠 SQO stalled 45 days: ", "{{ contact.first_name }} {{ contact.last_name }}", ", ", "{{ company.company_name | default: 'no company' }}", ". Owner ", OWNER, ". No move to Trial.")}, "Slack: SQO stalled")
-chain("ref", "wfc-outcome", "if-lost")
+chain("join-ref", "wfc-outcome", "if-lost")
 e("if-lost", "b-lost"); e("if-lost", "b-stale")
 chain("b-lost", "stall-lost")
 chain("b-stale", "stall-stale", "set-stage-stall", "slack-stale")
