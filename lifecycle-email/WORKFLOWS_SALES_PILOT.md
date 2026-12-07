@@ -461,3 +461,11 @@ SQL → SQO went from 9 emails to 6, and from 3 customer stories to 2. All workf
 - **Cut from the flows** (emails kept as drafts, not deleted): W1 S2 `Two agents, 60 seconds` (repeated the A2 tour), W1 S3 `Who else is running Momos` (repeated the W0 logo strip), W2 A3 by size (third customer story).
 - Rep tasks and timings unchanged. W1 now 39 nodes, W2 21 nodes.
 - `story_check.py` still PASS.
+
+## Update 2026-12-07: Phase 2 (spacing + no-repeat)
+
+- **3-day gap:** before every send window in W1, W2 and W3 there is a `Wait: no LC27 email in last 3 days` step. It holds the contact until no LC27 email (any of the 24 in W0–W3) was sent in the last 3 days. W0 is exempt because its emails are tied to the demo date.
+- **90-day no-repeat:** right after the trigger, each workflow checks `Got Wn email in last 90 days?`. If the contact got one of that workflow's own emails in the last 90 days, they exit. The check uses email sends, so the run that is starting never counts itself.
+- **Rebuild order:** build scripts (`build_w*_workflow.py`) first, then `python3 build/phase2.py <plan dir>`. It reads `w0..w3_graph.json` and writes `w0..w3_p2.json`, which get pushed.
+- Nodes after Phase 2: W0 44, W1 43, W2 26, W3 78. All four are still paused, all emails are drafts.
+- Slack alerts still go to `C041HCUBV3K`; waiting on the name of the new channel.
