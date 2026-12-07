@@ -7,38 +7,35 @@ D = "demo-w0"
 def num(n, *kids): return para(t(f"{n}.  ", 1, f"color: {RED};"), *kids)
 out = {}
 
-# D1 Before your demo
+# D1 Thanks for booking (straight away)
 e = Email(); e.hero(HERO, HERO_ALT, f"https://www.momos.com/?{U}{D}-d1-hero")
 e.eyebrow("Your demo is booked")
-e.heading(t("Before we meet: 3 quick things"))
+e.heading(t("Thanks for booking a call with us"))
 e.text(spaced(hi(),
-    para(t("Thanks for booking time with us. In the demo we'll show how Momos handles reviews, guest messages and insights across "), co(), t("'s locations, using your own locations where we can.")),
-    para(t("So we spend the 30 minutes on what matters to you, reply with quick answers to these:")),
+    para(t("Thanks for booking time with us. On the call we'll show you how Momos answers every guest review and message, and spots problems across "), co(), t("'s locations.")),
+    para(t("Nothing to prepare. Just bring your questions.")),
 ))
-e.text(doc(
-    num(1, t("How many locations do you run?")),
-    num(2, t("Where do guests leave most reviews and messages? Google, Yelp, Instagram, delivery apps?")),
-    num(3, t("What do you use today to keep up with them?")),
-), pad=P(0, 32, 8, 48))
-e.text(doc(para(t("Want a head start? See how Alfie and Rockie, two of our agents, work for restaurant teams."))), pad=P(8, 32, 0, 32))
-e.button("See how Momos works", f"https://www.momos.com/product/unified-inbox?{U}{D}-d1-product")
 e.signoff("See you soon,", "The Momos team", "Reply here and it goes straight to the person running your demo.")
-e.image(STRIP, "Potbelly, Caribou Coffee, Hopdoddy and Papa Murphy's run guest experience on Momos", f"https://www.momos.com/case-studies?{U}{D}-d1-logos", pad=P(0, 0, 16, 0))
 out["d1"] = e.data()
 
-# D2 Day-before reminder
-e = Email(); e.hero(HERO, HERO_ALT, f"https://www.momos.com/?{U}{D}-d2-hero")
-e.eyebrow("Tomorrow")
-e.heading(t("Here's the plan for our 30 minutes"))
-e.text(spaced(hi(), para(t("Looking forward to tomorrow. Here's how we'll use the time:"))))
-e.text(doc(
-    num(1, t("Your locations today", 1, f"color: {INK};"), t(" (5 min): how "), co(), t(" handles reviews and guest messages now.")),
-    num(2, t("Momos on your data", 1, f"color: {INK};"), t(" (20 min): reviews, messages and agents, live on your locations.")),
-    num(3, t("Questions and next steps", 1, f"color: {INK};"), t(" (5 min).")),
-), pad=P(0, 32, 8, 48))
-e.text(doc(para(t("Need another time? Reply here or propose a new time on the calendar invite."))), pad=P(8, 32, 8, 32))
-e.signoff("See you tomorrow,", "The Momos team", "")
-out["d2"] = e.data()
+# D2 Day-before reminder + a quick look at Momos (demo date known)
+# D2b same email for contacts with no demo date in Salesforce, sent 1 day after booking
+for key, eyebrow, heading, opener, close in [
+    ("d2", "Tomorrow", "See you tomorrow", "Looking forward to tomorrow.", "See you tomorrow,"),
+    ("d2b", "Before our call", "Before our call", "Looking forward to our call.", "See you soon,"),
+]:
+    e = Email(); e.hero(HERO, HERO_ALT, f"https://www.momos.com/?{U}{D}-{key}-hero")
+    e.eyebrow(eyebrow)
+    e.heading(t(heading))
+    e.text(spaced(hi(),
+        para(t(opener + " We'll show you how Momos answers every guest review and message, and spots problems across your locations.")),
+        para(t("Teams like Potbelly and Papa Murphy's already run on it.")),
+    ))
+    e.button("See how Momos works", f"https://www.momos.com/product/unified-inbox?{U}{D}-{key}-product")
+    e.text(doc(para(t("Need another time? Just reply."))), pad=P(0, 32, 0, 32))
+    e.signoff(close, "The Momos team", "")
+    e.image(STRIP, "Potbelly, Caribou Coffee, Hopdoddy and Papa Murphy's run guest experience on Momos", f"https://www.momos.com/case-studies?{U}{D}-{key}-logos", pad=P(0, 0, 16, 0))
+    out[key] = e.data()
 
 # D3 No-show rebook
 e = Email(); e.hero(HERO, HERO_ALT, f"https://www.momos.com/?{U}{D}-d3-hero")

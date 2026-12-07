@@ -54,16 +54,16 @@ OR (Lead Status = `Demo Scheduled` AND `Date_Reached_Demo_Scheduled__c` is empty
 | 1 | D0 | If/else | Enrolled in W0 in the last 30 days → end (no double confirmations when a demo is rebooked) |
 | 2 | D0 | Update field | `LC_Stage` = Demo booked |
 | 3 | D0 | Campaign member | `LC27 Lifecycle` → `Enrolled - Demo booked` |
-| 4 | D0, straight away | Send email | **D1 · Before your demo** (Personal note template with banner). From `marketing@momos.com` as "Momos", Reply-To = contact owner, so questions and reschedules reach the rep. Subject `Before we meet: 3 quick things`. Preview `So we spend the 30 minutes on what matters to you`. Body: what the demo covers, three questions to think about (number of locations, where guests leave reviews and messages, the tools in use today), and a 2-minute Alfie + Rockie video `[ASSET]`. |
+| 4 | D0, straight away | Send email | **D1 · Thanks for booking** (redesigned 2026-12-07). From `marketing@momos.com` as "Momos", Reply-To = contact owner. Subject `Thanks for booking a call with us`. Preview `Here's what we'll cover. Nothing to prepare.` Body: thank you, what the call covers, "Nothing to prepare. Just bring your questions." No questions, no homework. |
 | 5 | D0 | Task (High, due today) | "Pre-demo prep: {{company}}". Description: "Before the demo: pull Google rating, review count and reply rate for 3 of their locations. Note one unanswered review to show live. Add to the opportunity notes." |
 | 6 | D0 | Slack | "📅 Demo booked: {{first name}} {{last name}}, {{company}} ({{segment}}). Owner {{owner}}." |
 | 7 | D0 | If/else | Contact role on an opportunity with `Product Demo Date` in the future? |
 | 7a | Yes | Wait for condition (max 21 days) | `Product Demo Date` is tomorrow, then wait for 9:00 recipient time |
-| 7b | | Send email | **D2 · See you tomorrow** (from marketing, Reply-To owner). Subject `See you tomorrow, {{first name}}`. Preview `The agenda, and how to move it if you need to`. Short agenda. "Need another time? Reply here or propose a new time on the calendar invite." |
-| 7c | No | | Skip. The calendar invite sends the reminder. |
+| 7b | | Send email | **D2 · See you tomorrow** (from marketing, Reply-To owner). Subject `See you tomorrow, {{first name}}`. Preview `The agenda, and how to move it if you need to`. Reminder + light content in one email: what we'll show, "Teams like Potbelly and Papa Murphy's already run on it." (no numbers, no quotes), button `See how Momos works`, "Need another time? Just reply.", logo strip. Preview `A quick look at what we'll show you.` |
+| 7c | No | Wait 1 day, send email | **D2b · Before our call**: same as D2 without "tomorrow", sent 1 day after booking (9am–12pm recipient time). |
 | 8 | D0 → D10 | Wait for condition (max 10 days) | Lead Status = `Sales Accepted (SQL)` OR contact role on an opportunity with Stage SQL or later → **end** (W1 picks them up) |
 | 9 | D10, timed out | Task (High) | "Demo status: did {{first name}} show?" Description: "Held: set Lead Status to Sales Accepted (SQL), or create the opportunity at SQL. No-show: send a new Google Calendar invite or reply to their email. Not a fit: set Disqualified." |
-| 10 | D12 | If/else | Lead Status still `Demo Scheduled`? |
+| 10 | D12 | If/else | **Likely no-show?** Lead Status still `Demo Scheduled` AND no open opp (SQL/SAL/SQO/Trial) AND no future demo date (not rebooked). Any sign it happened or was rebooked → skip D3. |
 | 10a | Yes | Send email | **D3 · Sorry we missed you** (from marketing, Reply-To owner). Subject `Want to find another time?`. Preview `Send me two times that work this week`. Two lines, no blame: "Reply with two times that suit you and I'll send a new invite." |
 | 10b | No | End | |
 | 11 | D21 | If/else | Still `Demo Scheduled`, and **no** opportunity on the contact or the account → `LC_Stall_Reason` = "No-show, not rebooked", Slack "🟠 Demo no-show: …", Start W8 Nurture. Still `Demo Scheduled` **with** an opportunity → Slack "⚠️ {{company}} has an opportunity but the lead is still Demo Scheduled. Set the stage.", no nurture (it was probably held and not logged). Otherwise end. |
@@ -211,8 +211,9 @@ Everything lives in the Conversion folder **[Lifecycle 2027]** (`3a1e96a1-027a-4
 | Item | ID | Notes |
 |---|---|---|
 | Workflow `[LC27] W0 · Demo booked` | `f344f967-8d8e-46b2-a103-d349ebb64efb` | Status PAUSED, never activated |
-| D1 `Before we meet: 3 quick things` | `1f709071-a066-4ba4-93cd-6d4eec9398b1` | Draft |
+| D1 `Thanks for booking a call with us` | `1f709071-a066-4ba4-93cd-6d4eec9398b1` | Draft |
 | D2 `See you tomorrow, {first name}` | `767478a6-e1d9-499d-91e5-5eb66f09877a` | Draft |
+| D2b `Before our call, {first name}` (no demo date) | `fac19a13-2b72-4660-bd71-060cbe84fa5f` | Draft |
 | D3 `Want to find another time?` | `cdb53350-cb27-42f2-a9f9-16c10d2350a3` | Draft |
 | Contact field `lc_stage` | `2dd0e91a-8b5a-45d1-ab10-e7f1ebe6474b` | STRING |
 | Contact field `lc_stall_reason` | `3af78b0c-4011-49be-ab3f-6554203c0cd5` | STRING |
@@ -227,14 +228,14 @@ All three emails: From `marketing@momos.com` as "Momos", Reply-To = contact owne
 - **Steps 2, 4, 5, 6:** as specced. Step 3 (campaign status) is skipped until the `LC27 Lifecycle` campaign exists.
 - **Step 7 (D2):** Conversion can't put two date checks on one opportunity field, so a Liquid step writes the earliest future `DemoDate__c` minus 1 day into `lc_demo_reminder_date`. The workflow then waits for that date (max ~14 days after the contact's demo-scheduled date), checks the demo is still ahead, and sends D2 between 9am and 12pm recipient time. The Liquid only runs live, so test it on one contact before go-live.
 - **Step 9 timing:** no demo date → task on day 10. Demo date known → task 2 days after the D2 step.
-- **Step 10:** D3 two days after the task, only if still Demo Scheduled.
+- **Step 10:** D3 two days after the task, only if still Demo Scheduled, no open opp and no future demo date. Replies can't be checked (Conversion has no reply event), so the rep task stays the main check.
 - **Step 11:** nine days later. Still Demo Scheduled with an open opp (SQL/SAL/SQO/Trial) → Slack ⚠️. Still Demo Scheduled without one → `lc_stall_reason` = "No-show, not rebooked", `lc_stage` = Stalled, Slack 🟠. **Start W8 is not wired** (W8 isn't built yet).
 - **Slack:** posts to the channel used by `[Lifecycle] Slack automation (SDR leads - hot leads)` (`C041HCUBV3K`). Swap it if W0 should post elsewhere.
-- **D1 video button:** links to the product education hub until the 2-min Alfie + Rockie video exists.
+- **Redesign 2026-12-07:** D1 is now a thank-you (no questions). D2 carries the reminder plus a light brand mention and a product button. New D2b for contacts with no demo date (day 1, then wait 9 days to the task). D3 only on a likely no-show.
 
 ### Before go-live
 
-1. Review and publish D1–D3 in Conversion (a person publishes).
+1. Review and publish D1, D2, D2b and D3 in Conversion (a person publishes).
 2. Test the reminder-date Liquid on one contact with a future `DemoDate__c`.
 3. Confirm the Slack channel and that reps set Lead Status = Demo Scheduled.
 4. Activate the workflow.

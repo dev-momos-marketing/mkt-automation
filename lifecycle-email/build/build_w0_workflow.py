@@ -5,6 +5,7 @@ OPP_STAGE="22cd35c3-b030-4e22-94c3-6a637609722b"; OPP_DEMO="82535cf0-0889-4d31-b
 LC_STAGE="2dd0e91a-8b5a-45d1-ab10-e7f1ebe6474b"; LC_STALL="3af78b0c-4011-49be-ab3f-6554203c0cd5"
 FIRST="64a3ce3b-d6b3-4c5e-98f3-e92604d83547"; LAST="05c95b84-1027-4aeb-8238-4ec06694da2f"; COMPANY="5f7e0ba6-7a4e-483b-b619-75675b06ec48"
 D1,D2,D3="1f709071-a066-4ba4-93cd-6d4eec9398b1","767478a6-e1d9-499d-91e5-5eb66f09877a","cdb53350-cb27-42f2-a9f9-16c10d2350a3"
+D2B="fac19a13-2b72-4660-bd71-060cbe84fa5f"
 SLACK={"workspaceId":"T01EKU6SKT9","channelId":"C041HCUBV3K"}
 DAY=86400000000000; HOUR=3600000000000
 SELF = sys.argv[1] if len(sys.argv)>1 else None
@@ -64,9 +65,9 @@ if SELF:
     prev="b-fresh"
 n("set-stage","UPDATE_VARIABLE",{"updateVariableSchemaId":LC_STAGE,"overwriteVariable":True,"value":"Demo booked"},"LC Stage = Demo booked")
 n("clear-stall","UPDATE_VARIABLE",{"updateVariableSchemaId":LC_STALL,"overwriteVariable":True,"clear":True},"Clear stall reason")
-n("d1","SEND_EMAIL",{"emailId":D1},"D1 · Before your demo")
+n("d1","SEND_EMAIL",{"emailId":D1},"D1 · Thanks for booking")
 n("task-prep","CREATE_SALESFORCE_TASK",{"subject":lex("Pre-demo prep: ",CO),
-   "description":lex("Before the demo with ",NAME," ",LNAME,": pull Google rating, review count and reply rate for 3 of their locations, pick one unanswered review to show live, and add it to the opportunity notes. They got the 'Before your demo' email asking about locations, channels and current tools, so check for a reply."),
+   "description":lex("Before the demo with ",NAME," ",LNAME,": pull Google rating, review count and reply rate for 3 of their locations, pick one unanswered review to show live, and add it to the opportunity notes. They got a thank-you email (no questions asked)."),
    "priority":"High","status":"Not Started","dueIn":4*HOUR,"remind":False,"assignToContactOwner":True},"Task: pre-demo prep")
 n("slack-booked","SEND_SLACK_MESSAGE",{**SLACK,"message":liq("📅 Demo booked: ","{{ contact.first_name }} {{ contact.last_name }}",", ","{{ company.company_name | default: 'no company' }}"," (","{{ company.Merchant_Segment__c | default: 'no segment' }}","). Owner ",OWNER,".")},"Slack: demo booked")
 chain(prev,"set-stage","clear-stall","d1","task-prep","slack-booked")
@@ -85,21 +86,24 @@ n("win-9am","WAIT_FOR_WINDOW",{"days":{str(i):True for i in range(7)},"start":9*
 n("d2","SEND_EMAIL",{"emailId":D2},"D2 · See you tomorrow")
 n("join-still","JOIN",{"conditionNodeId":"if-still"})
 n("wait-post","WAIT",{"duration":2*DAY},"Wait 2 days after demo")
-n("wait-10","WAIT",{"duration":10*DAY},"Wait 10 days")
+n("wait-1","WAIT",{"duration":1*DAY},"Wait 1 day")
+n("win-9am-b","WAIT_FOR_WINDOW",{"days":{str(i):True for i in range(7)},"start":9*HOUR,"end":12*HOUR,"timeZoneType":"RECIPIENT","timeZone":"America/Los_Angeles"},"Window 9am-12pm recipient time")
+n("d2b","SEND_EMAIL",{"emailId":D2B},"D2b · Before our call (no date)")
+n("wait-9b","WAIT",{"duration":9*DAY},"Wait 9 days")
 n("join-date","JOIN",{"conditionNodeId":"if-date"})
 e("slack-booked","if-date"); e("if-date","b-date"); e("if-date","b-nodate")
 chain("b-date","set-rem","wfc-tomorrow","if-still"); e("if-still","b-upcoming"); e("if-still","b-passed")
 chain("b-upcoming","win-9am","d2","join-still"); e("b-passed","join-still")
-chain("join-still","wait-post","join-date"); chain("b-nodate","wait-10","join-date")
+chain("join-still","wait-post","join-date"); chain("b-nodate","wait-1","win-9am-b","d2b","wait-9b","join-date")
 
 # Show check
 n("task-status","CREATE_SALESFORCE_TASK",{"subject":lex("Demo status: did ",NAME," show?"),
    "description":lex(NAME," ",LNAME," (",CO,") is still Demo Scheduled.","\n","Held: set Lead Status to Sales Accepted (SQL) / create the opportunity at SQL.","\n","No-show: send a new Google Calendar invite or reply to their email.","\n","Not a fit: set Lead Status to Disqualified."),
    "priority":"High","status":"Not Started","dueIn":1*DAY,"remind":False,"assignToContactOwner":True},"Task: did they show?")
 n("wait-2","WAIT",{"duration":2*DAY},"Wait 2 days")
-n("if-d3","IF_ELSE",{"defaultNodeId":"b-moved","branches":[{"nodeId":"b-stuck","statement":stmt([status_demo])}]},"Still Demo Scheduled?")
-n("b-stuck","BRANCH",{},"Still Demo Scheduled"); n("b-moved","BRANCH",{})
-n("d3","SEND_EMAIL",{"emailId":D3},"D3 · Find another time")
+n("if-d3","IF_ELSE",{"defaultNodeId":"b-moved","branches":[{"nodeId":"b-stuck","statement":stmt([status_demo, NOT(open_opp), NOT(future)])}]},"Likely no-show?")
+n("b-stuck","BRANCH",{},"Likely no-show"); n("b-moved","BRANCH",{})
+n("d3","SEND_EMAIL",{"emailId":D3},"D3 · Find another time (no-show)")
 n("join-d3","JOIN",{"conditionNodeId":"if-d3"})
 n("wait-9","WAIT",{"duration":9*DAY},"Wait 9 days")
 chain("join-date","task-status","wait-2","if-d3"); e("if-d3","b-stuck"); e("if-d3","b-moved")
