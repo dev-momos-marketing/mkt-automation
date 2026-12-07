@@ -18,5 +18,10 @@
   { "slug": "birdeye-alternatives-for-retail", "tool": "birdeye", "industry": "retail", "alt": "Birdeye alternatives for retail" },
   { "slug": "birdeye-alternatives-for-hotels", "tool": "birdeye", "industry": "hotels", "alt": "Birdeye alternatives for hotels" },
   { "slug": "birdeye-alternatives-for-auto-dealerships", "tool": "birdeye", "industry": "auto", "alt": "Birdeye alternatives for auto dealerships" },
-  { "slug": "birdeye-alternatives-for-franchises", "tool": "birdeye", "industry": "franchises", "alt": "Birdeye alternatives for franchises" }
+  { "slug": "birdeye-alternatives-for-franchises", "tool": "birdeye", "industry": "franchises", "alt": "Birdeye alternatives for franchises" },
+  { "slug": "reviewtrackers-alternatives", "tool": "reviewtrackers", "alt": "ReviewTrackers alternatives" },
+  { "slug": "dealerrater-alternatives", "tool": "dealerrater", "alt": "DealerRater alternatives" },
+  { "slug": "chatmeter-alternatives", "tool": "chatmeter", "alt": "Chatmeter alternatives" },
+  { "slug": "revinate-alternatives", "tool": "revinate", "alt": "Revinate alternatives" },
+  { "slug": "reviewpro-alternatives", "tool": "reviewpro", "alt": "ReviewPro alternatives" }
 ]
