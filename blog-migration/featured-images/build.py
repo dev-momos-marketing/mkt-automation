@@ -13,7 +13,8 @@ def mark_svg():
         from PIL import Image
         png = S/f"logos/{name}.mark.png"; w,h = Image.open(png).size; ratio = w/h
         inner = None
-    scale = 1.22 if name == 'repugen' else 1.0
+    # per-logo size tweaks so each reads at about the same weight in the circle
+    scale = {'repugen': 1.22, 'dealerrater': 1.3, 'chatmeter': 1.2, 'reviewtrackers': 1.2}.get(name, 1.0)
     bw, bh = (124, 124/ratio) if ratio > 1.8 else ((72*ratio, 72) if ratio < 1 else (72, 72/ratio))
     bw, bh = bw*scale, bh*scale
     x, y = 600 - bw/2, 324 - bh/2
