@@ -1,7 +1,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { readFile, readdir } from "node:fs/promises"
-import { checkList, plan } from "../scripts/featured-images.mjs"
+import { bannerUrl, checkList, plan } from "../scripts/featured-images.mjs"
 
 const dir = new URL("../featured-images/", import.meta.url)
 
@@ -26,9 +26,18 @@ test("only drafts with an empty Banner are written", () => {
         { id: "1", slug: "empty", draft: true, fieldData: {} },
         { id: "2", slug: "set", draft: true, fieldData: { B: { type: "image", value: { url: "x" } } } },
         { id: "3", slug: "live", draft: false, fieldData: {} },
+        { id: "4", slug: "blank", draft: true, fieldData: { B: { type: "image", value: { url: "" } } } },
     ]
+    list.push({ slug: "blank", alt: "blank" })
     const { writes, skips, problems } = plan(list, items, "B")
-    assert.deepEqual(writes.map(w => [w.id, w.slug]), [["1", "empty"]])
+    assert.deepEqual(writes.map(w => [w.id, w.slug]), [["1", "empty"], ["4", "blank"]])
     assert.equal(skips.length, 2)
     assert.deepEqual(problems, ["gone: no post with this slug"])
+})
+
+test("bannerUrl treats an image without a URL as empty", () => {
+    assert.equal(bannerUrl(undefined), "")
+    assert.equal(bannerUrl({ url: "" }), "")
+    assert.equal(bannerUrl({}), "")
+    assert.equal(bannerUrl({ url: "https://framerusercontent.com/a.png" }), "https://framerusercontent.com/a.png")
 })

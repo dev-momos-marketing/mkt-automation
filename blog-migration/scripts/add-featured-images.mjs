@@ -6,7 +6,7 @@
 //        npm run featured-images -- --posts slug-a,slug-b [--apply]
 import { readFile, readdir } from "node:fs/promises"
 import { COLLECTION } from "./lib.mjs"
-import { checkList, plan } from "./featured-images.mjs"
+import { bannerUrl, checkList, plan } from "./featured-images.mjs"
 import { openBlogSession } from "./session.mjs"
 
 const BANNER_FIELD = process.env.BLOG_BANNER_FIELD || "Banner"
@@ -48,7 +48,7 @@ try {
     if (updates.length) {
         await session.save(updates.map(({ id, fieldData }) => ({ id, fieldData })))
         const after = await session.readBack()
-        const wrong = updates.filter(u => !after.get(u.id)?.fieldData?.[banner.id]?.value)
+        const wrong = updates.filter(u => !bannerUrl(after.get(u.id)?.fieldData?.[banner.id]?.value))
         if (wrong.length) throw new Error(`Saved, but the Banner is still empty on ${wrong.map(u => u.slug).join(", ")}. Check those posts.`)
         console.log("Checked: every post has its Banner.")
     }
