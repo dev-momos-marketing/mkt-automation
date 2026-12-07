@@ -420,5 +420,4 @@ The two shared banners are replaced by one banner per workflow. Built with `emai
   - The footer link that returned 404 (product-education-hub) now goes to `/product/unified-inbox`.
   - W2 A2's button and banner link go to the same page.
   - W0 D1's "2-minute video" line and button now point to the product page, since there's no video.
-- **Swapped in so far (drafts):** W0 D1, D2, D3; W1 S1 SMB, S1 Mid-Market.
-- **Still on the old banner:** the other 21 emails. The generators already use the new banners, so re-uploading each from `build/gen_w*_emails.py` finishes the swap.
+- **Swapped in (drafts):** all 26 emails across W0–W3 now carry their workflow's banner and the footer "Product" link to `/product/unified-inbox`. Checked as rendered images in Conversion.
