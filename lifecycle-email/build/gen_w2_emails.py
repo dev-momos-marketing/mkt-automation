@@ -31,7 +31,7 @@ e.text(doc(para(t("If it helps, reply with the survey tool you use today and I'l
 sign(e); out["a1"] = e.data()
 
 # A2 · A quick tour
-e = Email(); e.hero(HERO, HERO_ALT, f"{HUB}?{U}sal-a2-hero")
+e = Email(); e.hero(HERO, HERO_ALT, f"https://www.momos.com/alfie?{U}sal-a2-hero")
 e.eyebrow("Product tour"); e.heading(t("A quick tour of Momos"))
 e.text(spaced(hi(), para(t("Here are the two agents your team would work with day to day."))))
 e.spacer(8)
@@ -40,7 +40,7 @@ e.spacer(8)
 e.agent_row("rockie", "Rockie, the Intelligence Agent", [t("Finds incidents, root causes and risks across your locations, ranks them, and sends each operator a report on their phone.")])
 e.spacer(8)
 e.text(doc(para(t("Going live takes about a week with our team: you share brand guidelines on day 1, we train Alfie on your voice, menu and recovery playbooks on days 2 to 5, and you approve its replies before it goes live."))), pad=P(16, 32, 8, 32))
-e.button("Take the tour", f"{HUB}?{U}sal-a2")
+e.button("See Alfie at work", f"https://www.momos.com/alfie?{U}sal-a2")
 sign(e); out["a2"] = e.data()
 
 # A3 · one more peer story per segment
