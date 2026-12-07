@@ -421,3 +421,28 @@ The two shared banners are replaced by one banner per workflow. Built with `emai
   - W2 A2's button and banner link go to the same page.
   - W0 D1's "2-minute video" line and button now point to the product page, since there's no video.
 - **Swapped in (drafts):** all 26 emails across W0–W3 now carry their workflow's banner and the footer "Product" link to `/product/unified-inbox`. Checked as rendered images in Conversion.
+
+## Update 2026-12-07: no customer story twice (story plan)
+
+Goal: a contact who goes SQL → SAL → SQO never sees the same customer story (brand photo, outcome number or quote) twice. `build/story_check.py` walks every path (company size × persona, plus a size change before SQO) and prints PASS.
+
+| Size (company Segment) | SQL (W1) | SAL (W2) | SQO (W3 reference) |
+|---|---|---|---|
+| SMB | Condado Tacos | Caribou Coffee | Lee's Famous Recipe |
+| Mid-Market | Just Salad | Lee's Famous Recipe | Caribou Coffee |
+| Enterprise / Mega | Papa Murphy's | Potbelly | Just Salad |
+| Unknown | roundup: Papa Murphy's, Just Salad, Condado | roundup: Caribou, Lee's, Potbelly | customer quotes only |
+
+What changed in Conversion (all drafts, all workflows still PAUSED):
+- W1 S1 (unknown size) roundup: Condado replaces Lee's; photo row is Papa Murphy's + Just Salad. W1 S3 lists brands with no outcome numbers.
+- W2 A1: no brand story. Now "Surveys, reviews and recovery in one place" (subject and preview changed too).
+- W3 role emails (Ops, CX, Exec, Marketing, General × 2): no customer stories. CX-2 subject "Win back the guest who had a bad visit"; Exec-2 subject "What rolling out Momos takes" (previews changed too). Exec-1 keeps the Luca/HBS study with its source line.
+- W3 day-16 reference email is now split by size, with 3 new emails:
+  - SMB, Lee's story `e3fdbf18-3038-45ab-918c-70add5616377`
+  - Mid-Market, Caribou story `f0c17b2f-efa0-4a42-a46c-db5b9aeb1c9e`
+  - Enterprise + Mega, Just Salad story `a2f5fa7a-f7c2-45ec-8cb4-626579b3baa0`
+  - Unknown size, customer quotes only `2b0cc478-02f8-48c7-9b02-e538cee2b7f2` (unchanged)
+- Fallback: if the company's size changed and the contact already got that brand's email earlier (checked by email-sent events), W3 sends the quotes-only email instead.
+- W3 graph pushed with `update_workflow` (72 nodes, 85 edges), built by `build/build_w3_workflow.py`.
+
+Still to do before go-live: publish the changed emails in Conversion (a person does this), then the phase 2 to 4 items (3-day gap, 90-day no-repeat guard, own Slack channel, exclusion on live flows, test contact).

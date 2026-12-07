@@ -13,7 +13,8 @@ E3 = {"ops1": "acdb35d5-273a-45db-bc7b-fbc8cc51d966", "ops2": "79a3b789-953e-496
       "mkt1": "8a1434c2-7b0b-433d-8cfd-fc61130b2646", "mkt2": "5a6ef34c-ec39-42f4-b5e2-7997f41f217f",
       "gen1": "fcf3c27b-27b6-491a-ab11-9a3c18fac67e", "gen2": "d5eacbfd-f650-44f9-9962-bd7acf3695c2",
       "ref": "2b0cc478-02f8-48c7-9b02-e538cee2b7f2",
-      "ref_smb": "TBD", "ref_mid": "TBD", "ref_ent": "TBD"}  # filled in when the D16 size emails are created
+      "ref_smb": "e3fdbf18-3038-45ab-918c-70add5616377", "ref_mid": "f0c17b2f-efa0-4a42-a46c-db5b9aeb1c9e",
+      "ref_ent": "a2f5fa7a-f7c2-45ec-8cb4-626579b3baa0"}
 LATER = ["Trial", "Proposal", "Negotiation", "Billing", "Closed Won"]
 OPEN = ("SQO", "Value Identified")
 
