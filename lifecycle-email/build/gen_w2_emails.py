@@ -45,6 +45,7 @@ e.spacer(8)
 e.text(doc(
     para(b("4. Surveys and recovery. "), t("Post-visit surveys, customer recovery, direct email and SMS, listings management, and integrations including Paytronix, Square and Otter.")),
 ), pad=P(16, 32, 8, 32))
+e.text(doc(para(t("Going live takes about a week with our team: you share brand guidelines on day 1, we train Alfie on your voice, menu and recovery playbooks on days 2 to 5, and you approve its replies before it goes live."))), pad=P(8, 32, 8, 32))
 e.button("Take the tour", f"{HUB}?{U}sal-a2")
 sign(e); out["a2"] = e.data()
 

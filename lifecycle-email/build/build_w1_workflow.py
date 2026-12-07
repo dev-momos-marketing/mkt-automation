@@ -110,11 +110,11 @@ chain("join-seg","wait-4","if-src2"); e("if-src2","b-w02"); e("if-src2","b-direc
 chain("b-direct2","task-li","join-src2"); e("b-w02","join-src2")
 
 # D7-D14
-wait("wait-7",3); window("win-s2"); n("s2","SEND_EMAIL",{"emailId":E["s2"]},"S2 · Two agents, 60 seconds")
+wait("wait-7",3)  # S2 cut 2026-12-07 (repeated W2 A2 tour)
 wait("wait-10",3)
 task("task-fu", lex("Follow-up call: ",NAME," ",LNAME," (",CO,")"),
      lex("Follow-up call: confirm next step and who else should be involved."), "Task: follow-up call")
-wait("wait-12",2); window("win-s3"); n("s3","SEND_EMAIL",{"emailId":E["s3"]},"S3 · Who else is running Momos")
+wait("wait-12",2)  # S3 cut 2026-12-07 (repeated W0 logo strip)
 wait("wait-14",2)
 task("task-close", lex("Close-the-loop email: ",NAME," ",LNAME),
      lex("Short and honest: we'll stop following up, here's the one link to come back to."), "Task: close-the-loop email")
@@ -122,7 +122,7 @@ wait("wait-21",7)
 n("set-stall","UPDATE_VARIABLE",{"updateVariableSchemaId":LC_STALL,"overwriteVariable":True,"value":"No next step by D21"},"Stall = No next step by D21")
 n("set-stage-stall","UPDATE_VARIABLE",{"updateVariableSchemaId":LC_STAGE,"overwriteVariable":True,"value":"Stalled"},"LC Stage = Stalled")
 n("slack-stall","SEND_SLACK_MESSAGE",{**SLACK,"message":liq("🟠 SQL stalled 21 days: ","{{ contact.first_name }} {{ contact.last_name }}",", ","{{ company.company_name | default: 'no company' }}",". Owner ",OWNER,". Moving to nurture (W8).")},"Slack: SQL stalled")
-chain("join-src2","wait-7","win-s2","s2","wait-10","task-fu","wait-12","win-s3","s3","wait-14","task-close","wait-21","set-stall","set-stage-stall","slack-stall")
+chain("join-src2","wait-7","wait-10","task-fu","wait-12","wait-14","task-close","wait-21","set-stall","set-stage-stall","slack-stall")
 
 json.dump({"name":"[LC27] W1 · SQL","nodes":nodes,"edges":edges},open(sys.argv[1],"w"))
 print(len(nodes),"nodes",len(edges),"edges")

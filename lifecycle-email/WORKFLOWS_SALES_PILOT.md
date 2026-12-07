@@ -447,3 +447,17 @@ What changed in Conversion (all drafts, all workflows still PAUSED):
 - W3 graph pushed with `update_workflow` (72 nodes, 85 edges), built by `build/build_w3_workflow.py`.
 
 Still to do before go-live: publish the changed emails in Conversion (a person does this), then the phase 2 to 4 items (3-day gap, 90-day no-repeat guard, own Slack channel, exclusion on live flows, test contact).
+
+## Update 2026-12-07: fewer emails, one job per stage
+
+SQL → SQO went from 9 emails to 6, and from 3 customer stories to 2. All workflows still PAUSED, all emails drafts.
+
+| Stage | Job | Emails now |
+|---|---|---|
+| SQL (W1) | Proof | S1 customer story by size |
+| SAL (W2) | How it works | A1 surveys, reviews and recovery · A2 tour (now ends with the "live in about a week" line from S2) |
+| SQO (W3) | Buying team | 2 role emails · day-16 customer story |
+
+- **Cut from the flows** (emails kept as drafts, not deleted): W1 S2 `Two agents, 60 seconds` (repeated the A2 tour), W1 S3 `Who else is running Momos` (repeated the W0 logo strip), W2 A3 by size (third customer story).
+- Rep tasks and timings unchanged. W1 now 39 nodes, W2 21 nodes.
+- `story_check.py` still PASS.

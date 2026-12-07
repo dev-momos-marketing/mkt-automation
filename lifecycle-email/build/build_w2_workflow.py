@@ -45,27 +45,14 @@ task("task-dinner", lex("Conference dinner invite: ", NAME, " ", LNAME),
 chain("trigger", "set-stage", "clear-stall", "task-recap", "wait-3", "win-a1", "a1", "wait-5", "task-committee",
       "wait-8", "task-roles", "wait-10", "win-a2", "a2", "wait-12", "task-dinner")
 
-# D17 A3 by segment
-wait("wait-17", 5); window("win-a3")
-n("if-seg", "IF_ELSE", {"defaultNodeId": "b-other", "branches": [
-    {"nodeId": "b-smb", "statement": stmt([comp(SEG, eq("SMB"))])},
-    {"nodeId": "b-mid", "statement": stmt([comp(SEG, eq("Mid-Market"))])},
-    {"nodeId": "b-ent", "statement": stmt([comp(SEG, anyof("Enterprise", "Mega Enterprise"))])}]}, "Merchant segment")
-n("b-smb", "BRANCH", {}, "SMB"); n("b-mid", "BRANCH", {}, "Mid-Market"); n("b-ent", "BRANCH", {}, "Enterprise or Mega"); n("b-other", "BRANCH", {})
-n("a3-smb", "SEND_EMAIL", {"emailId": E2["smb"]}, "A3 · Caribou Coffee (SMB)")
-n("a3-mid", "SEND_EMAIL", {"emailId": E2["mid"]}, "A3 · Lee's (Mid-Market)")
-n("a3-ent", "SEND_EMAIL", {"emailId": E2["ent"]}, "A3 · Potbelly (Enterprise)")
-n("a3-other", "SEND_EMAIL", {"emailId": E2["other"]}, "A3 · Roundup (unclassified)")
-n("join-seg", "JOIN", {"conditionNodeId": "if-seg"})
-chain("task-dinner", "wait-17", "win-a3", "if-seg")
-for k in ("smb", "mid", "ent", "other"): e("if-seg", f"b-{k}"); chain(f"b-{k}", f"a3-{k}", "join-seg")
-
+# D17 A3 cut 2026-12-07 (third customer story; W3 day 16 keeps one)
+wait("wait-17", 5)
 # D30 stall
 wait("wait-30", 13)
 n("set-stall", "UPDATE_VARIABLE", {"updateVariableSchemaId": LC_STALL, "overwriteVariable": True, "value": "No next step in 30 days"}, "Stall = No next step in 30 days")
 n("set-stage-stall", "UPDATE_VARIABLE", {"updateVariableSchemaId": LC_STAGE, "overwriteVariable": True, "value": "Stalled"}, "LC Stage = Stalled")
 n("slack-stall", "SEND_SLACK_MESSAGE", {**SLACK, "message": liq("🟠 SAL stalled 30 days: ", "{{ contact.first_name }} {{ contact.last_name }}", ", ", "{{ company.company_name | default: 'no company' }}", ". Owner ", OWNER, ". No SQO yet.")}, "Slack: SAL stalled")
-chain("join-seg", "wait-30", "set-stall", "set-stage-stall", "slack-stall")
+chain("task-dinner", "wait-17", "wait-30", "set-stall", "set-stage-stall", "slack-stall")
 
 json.dump({"name": "[LC27] W2 · SAL", "nodes": nodes, "edges": edges}, open(sys.argv[1], "w"))
 print(len(nodes), "nodes", len(edges), "edges")
