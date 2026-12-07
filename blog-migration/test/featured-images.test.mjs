@@ -35,9 +35,10 @@ test("only drafts with an empty Banner are written", () => {
     assert.deepEqual(problems, ["gone: no post with this slug"])
 })
 
-test("bannerUrl treats an image without a URL as empty", () => {
+test("bannerUrl treats an image without a URL, or Framer's placeholder, as empty", () => {
     assert.equal(bannerUrl(undefined), "")
     assert.equal(bannerUrl({ url: "" }), "")
     assert.equal(bannerUrl({}), "")
+    assert.equal(bannerUrl({ url: "https://framerusercontent.com/images/rlvUZruim7NVVpw48iYZqrmGbk.jpg" }), "")
     assert.equal(bannerUrl({ url: "https://framerusercontent.com/a.png" }), "https://framerusercontent.com/a.png")
 })
