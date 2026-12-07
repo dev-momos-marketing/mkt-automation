@@ -32,10 +32,13 @@ export function plan(list, items, bannerFieldId) {
     return { writes, skips, problems }
 }
 
-// The image's URL, or "" when the field is empty. Framer can return an empty image as an object
-// with no URL, so only a URL counts as set.
+// Framer's stock placeholder photo (a leaf on blue), which new posts get in their image fields.
+// A Banner holding it counts as empty.
+export const PLACEHOLDER_IMAGES = ["rlvUZruim7NVVpw48iYZqrmGbk"]
+
+// The image's URL, or "" when the field is empty: no URL, or Framer's placeholder photo.
 export function bannerUrl(value) {
     if (!value) return ""
-    if (typeof value === "string") return value.trim()
-    return String(value.url ?? "").trim()
+    const url = (typeof value === "string" ? value : String(value.url ?? "")).trim()
+    return PLACEHOLDER_IMAGES.some(id => url.includes(id)) ? "" : url
 }

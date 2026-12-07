@@ -231,7 +231,7 @@ A post saved this way is overwritten from the file the next time it's written, s
 
 `featured-images/images/<slug>.png` holds a 1200×628 featured image (exported at 2×) for each "alternatives" draft, in the Momos blog banner style: hand-drawn arrows, a review bubble and the competitor's logo in an ink circle. `featured-images/posts.json` lists each post with its tool, an optional industry (the Birdeye posts swap the red gear for an industry icon) and its alt text.
 
-**Actions → Blog featured images → Run workflow**, with the post slugs or `all`. Leave **apply** unticked first: the run page lists which posts would get their image and which are skipped. Tick **apply** to upload the images and set each post's **Banner**. Only drafts with an empty Banner are changed, so a banner someone already chose, or a published post, is never touched. It never publishes.
+**Actions → Blog featured images → Run workflow**, with the post slugs or `all`. Leave **apply** unticked first: the run page lists which posts would get their image and which are skipped. Tick **apply** to upload the images and set each post's **Banner**. Only drafts with an empty Banner (or Framer's stock leaf placeholder) are changed, so a banner someone already chose, or a published post, is never touched. It never publishes.
 
 To add or redo one, put the competitor's logo as a white `featured-images/logos/<tool>.mark.svg` (or `.mark.png`), add the post to `posts.json`, and render it: `node featured-images/render.cjs <slug>:<tool>[:<industry>]` (needs Python 3 with Pillow and Playwright's Chromium). Industries are the `assets/icon-<industry>.inner` files.
 
