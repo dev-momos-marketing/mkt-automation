@@ -189,6 +189,34 @@ Every Monday at 13:00 UTC (8 AM New York, 8 PM Vietnam), Beacon posts last week'
 - Goes to `WEEKLY_REPORT_CHANNEL` in `worker/wrangler.toml` (a channel ID), or the inbound channel if that's empty.
 - Counts start from the day this is deployed. Days before that have no per-AE counts.
 
+## AI email follow-up: Beacon asks, then books
+
+A lead with a personal email (Gmail etc.) and 1-5 locations gets no calendar. Most are small, but some are big brands. So within a minute Beacon emails them one question, reads the answer, and sends the AE's calendar only to real brands. Code: `worker/src/followup.ts`.
+
+1. Beacon emails the lead: *"Could you reply with your restaurant brand's name and how many locations it has in total?"*
+2. The lead replies. Resend gets the reply and sends it to the Worker.
+3. Claude reads it:
+   - **Qualified** (food and drink business, 6+ locations): Beacon replies with the AE's calendar link, and tags the AE in the lead's Slack thread: "✅ … replied: Taco Place, 6-49 locations. Beacon sent them Jill's calendar."
+   - **Not a fit:** a note in the thread. No email, no tag.
+   - **Unclear:** the AE is tagged with what the lead wrote, to have a look.
+4. Every day at 01:00 UTC, Beacon posts "📬 Beacon's email follow-ups, last 24 hours" in the inbound channel: each lead, their AE, and where it stands (no reply yet, calendar sent, not a fit, needs a look).
+
+- Leads that research calls spam get no email. Each address gets the first email once in 14 days.
+- Claude reads at most 3 replies per lead. After it decides, later replies only post a note in the thread.
+- If an email can't be sent, the thread says "⚠️ Beacon couldn't send its email. Email them yourself."
+- Until it's set up, the Slack post says "Email them." like before.
+
+### Setup
+
+1. Make a Resend account for Momos (resend.com) on the marketing-team login.
+2. **Domains → Add domain.** Use a subdomain, for example `reply.momos.com`, so replies don't touch the main inbox. Add the DNS records Resend shows, and turn on **receiving** for the domain (it adds an MX record). Wait until it says Verified.
+3. **API Keys → Create**, full access. In Cloudflare: **Worker → Settings → Variables and Secrets → Add → Secret**, name `RESEND_API_KEY`.
+4. **Webhooks → Add webhook.** URL: `https://momos-lead-routing.marketing-team-a27.workers.dev/email/inbound`. Event: `email.received`. Copy its signing secret (starts with `whsec_`) into a Cloudflare secret named `RESEND_WEBHOOK_SECRET`.
+5. In `worker/wrangler.toml`, set `FOLLOWUP_FROM = "Momos <hello@reply.momos.com>"` (your verified domain) and deploy.
+6. Test: fill in the form with a Gmail address and 1-5 locations. Check the email arrives, reply "Taco Place, 40 locations", and check the Slack thread gets the ✅ note and the calendar email arrives.
+
+If the webhook shows `401` in Resend, the signing secret doesn't match. `503` means `RESEND_WEBHOOK_SECRET` or the other settings aren't set.
+
 ## Booking tracking: did the lead really book?
 
 The Worker only sends a lead to Jill's or James's Google Calendar page. It can't see if they picked a time. So a Zap tells it about every new event on each calendar, and the lead's Slack post changes to match. Code: `worker/src/booking.ts`.

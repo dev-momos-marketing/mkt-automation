@@ -40,6 +40,10 @@ AE_SLACK = ""
 DAILY_REPORT_TO = ""
 # Where the Monday lead split goes (src/weekly.ts): a channel ID (C...). Empty: the inbound channel.
 WEEKLY_REPORT_CHANNEL = ""
+# AI email follow-up (src/followup.ts): who Beacon's emails come from, on a domain verified in
+# Resend, e.g. "Momos <hello@reply.momos.com>". Empty (or no RESEND_API_KEY): no emails, and the
+# Slack post asks the AE to email the lead.
+FOLLOWUP_FROM = ""
 
 # Repeat submissions (7 days) and the daily counts for the health check. Cloudflare creates the
 # store on the first deploy (no id needed here).
@@ -102,6 +106,10 @@ simple = { limit = 5, period = 60 }
 #   BOOKING_HOOK_SECRET booking tracking (src/booking.ts): any long random password. The booking
 #                       Zaps send it as the x-booking-key header to /booked. Without it, posts
 #                       say "Bookings aren't tracked".
+#   RESEND_API_KEY      AI email follow-up (src/followup.ts): a Resend API key with full access
+#                       (it sends the emails and reads the replies).
+#   RESEND_WEBHOOK_SECRET  the signing secret (whsec_...) of the Resend webhook for
+#                       email.received that points to /email/inbound.
 #   SLACK_BOT_TOKEN     lead notifier: Beacon's bot token (xoxb-...). Scopes: chat:write,
 #                       users:read (to find and tag people) and users:read.email (to tag the
 #                       lead owner). Invite Beacon to the channel.

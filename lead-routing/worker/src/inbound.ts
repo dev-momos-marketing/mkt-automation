@@ -75,6 +75,7 @@ export type InboundLead = {
   region: string;
   roundRobin?: boolean; // Jill and James took turns on this lead
   roundRobinReason?: string; // "50+ locations" or "region unclear"
+  aiEmail?: boolean; // no calendar: Beacon emails them a question (followup.ts)
   fit: { icp_fit: string; confidence?: number };
   research: {
     verdict: string; // verified | suspicious | spam | unavailable | pending (being retried)
@@ -161,6 +162,10 @@ function nextStep(l: InboundLead): string {
   const r = l.research;
   if (l.status === "follow_up") {
     const big = r.locations_found && (firstNumber(r.locations_found) ?? 0) >= 6;
+    if (l.aiEmail) {
+      const size = big ? ` The web shows ${clean(r.locations_found)}.` : "";
+      return `No demo booked (personal email, under 6 locations).${size} Beacon emailed them to ask about their brand, and tags you here if they qualify.`;
+    }
     return big
       ? `No demo booked (personal email, under 6 locations), but the brand has ${clean(r.locations_found)}. Email them today.`
       : "No demo booked (personal email, under 6 locations). Email them.";

@@ -14,6 +14,9 @@
 //    says whether they really booked. The 5-minute cron flags leads not booked after 24 hours.
 //    See booking.ts.
 // 8. Mondays: Beacon posts last week's lead split between Jill and James. See weekly.ts.
+// 9. Leads with no calendar (personal email, 1-5 locations): Beacon emails them one question, reads
+//    the reply with Claude, and sends the AE's calendar link if they qualify. POST /email/inbound
+//    takes the replies from Resend. See followup.ts.
 import { biggerBucket, guessRegion, instantRoute, locationBucket, PERSONAL_EMAIL_BOOKS, ROUTES, type FormData, type Instant, type IpLocation } from "./route.ts";
 import { checkFit, FIT_MIN_CONFIDENCE, type Fit, type Timings } from "./fit.ts";
 import { verifyLead, type ResearchModel, type Verification } from "./verify.ts";
@@ -22,6 +25,7 @@ import { inRoundRobin, roundRobinAe } from "./roundrobin.ts";
 import { handleSlackEvents } from "./ask.ts";
 import { checkUnbooked, handleBooking } from "./booking.ts";
 import { weeklyReport } from "./weekly.ts";
+import { claudeReplyClassifier, followUpDigest, followUpOn, handleInboundEmail, readFollowUp, sendFollowUp, type FollowUpEnv } from "./followup.ts";
 import { notifyLeads, type NotifyEnv } from "./notify.ts";
 import { dailyReport, queueResearch, reportInbound, retryResearch, type InboundEnv, type InboundLead } from "./inbound.ts";
 
@@ -31,7 +35,7 @@ export const RETRY_CRON = "*/5 * * * *";
 // Mondays 13:00 UTC: 8 AM in New York, 8 PM in Vietnam. The weekly lead split (weekly.ts).
 export const WEEKLY_CRON = "0 13 * * 1";
 
-export interface Env extends NotifyEnv, InboundEnv {
+export interface Env extends NotifyEnv, InboundEnv, FollowUpEnv {
   ANTHROPIC_API_KEY: string;
   ZAPIER_HOOK_URL?: string; // optional: no Zapier, no background research
   JAMES_URL: string;
@@ -255,10 +259,14 @@ async function afterAnswer(form: FormData, instant: Instant, url: string, fit: F
   // Research failed on a lead that gets posted: post now, marked pending, and retry from the cron.
   const retry = !v && (instant.status === "routed" || instant.status === "follow_up") && !!env.LEADS?.list && !!env.INBOUND_SLACK_CHANNEL;
   if (retry) lead.research = { verdict: "pending", error };
+  // No calendar for this lead: Beacon emails them, unless the research calls it spam or they were
+  // already asked in the last 14 days. Decided before the post, so the post can say so.
+  lead.aiEmail = lead.status === "follow_up" && lead.research.verdict !== "spam" && followUpOn(env) && !(await readFollowUp(env.LEADS, lead.email));
   const posted = await reportInbound(lead, env);
   if (retry && posted.posted === "lead" && posted.ts && posted.channel) {
     await queueResearch(env, { lead, form: form as Record<string, unknown>, instant: instant as unknown as Record<string, unknown>, channel: posted.channel, ts: posted.ts });
   }
+  if (lead.aiEmail) await sendFollowUp(env, lead, { channel: posted.channel, ts: posted.ts });
 }
 
 // One research try for the retry cron, with the full 25 s.
@@ -280,6 +288,8 @@ export default {
     const job: Promise<unknown> =
       event.cron === DAILY_CRON ? dailyReport(when, env) : event.cron === RETRY_CRON ? retryResearch(env, researcher(env), when.getTime()) : notifyLeads(when, env);
     ctx.waitUntil(job.catch((err) => console.error(`${name} failed`, err instanceof Error ? err.message : err)));
+    // The daily list of Beacon's email follow-ups rides on the daily cron.
+    if (event.cron === DAILY_CRON) ctx.waitUntil(followUpDigest(env, when).catch((err) => console.error("follow-up digest failed", err instanceof Error ? err.message : err)));
     // The 24-hour "not booked" check rides on the 5-minute cron.
     if (event.cron === RETRY_CRON) ctx.waitUntil(checkUnbooked(env, when.getTime()).catch((err) => console.error("booking check failed", err instanceof Error ? err.message : err)));
   },
@@ -287,6 +297,8 @@ export default {
   async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
     // Slack events (@Beacon questions) have their own path and their own checks.
     if (new URL(req.url).pathname === "/slack/events" && req.method === "POST") return handleSlackEvents(req, env, ctx, claudeRoute(env));
+    // Replies to Beacon's follow-up emails, from Resend, with their own signature.
+    if (new URL(req.url).pathname === "/email/inbound" && req.method === "POST") return handleInboundEmail(req, env, claudeReplyClassifier(env.ANTHROPIC_API_KEY.trim(), claudeRoute(env)));
     // Bookings from the Zap, with their own secret.
     if (new URL(req.url).pathname === "/booked" && req.method === "POST") return handleBooking(req, env);
     const headers = cors(req, env);
