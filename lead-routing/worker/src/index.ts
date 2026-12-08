@@ -114,10 +114,14 @@ export const leadSize = (form: FormData, fit: FitResult): string =>
   biggerBucket(String(form.locations ?? ""), "brand_locations" in fit ? fit.brand_locations : "unknown");
 
 // A personal-email follow-up whose brand Claude knows is 6+ locations books a demo after all.
-function sizeUp(instant: Instant, form: FormData, size: string): Instant {
+// The reason keeps Claude's doubt about the company (maybe / not_fit), so the Slack post can
+// still ask the AE to check they're a restaurant.
+function sizeUp(instant: Instant, form: FormData, size: string, fit: FitResult): Instant {
   if (instant.status !== "follow_up" || !PERSONAL_EMAIL_BOOKS.includes(size)) return instant;
   const said = locationBucket(form.locations) || "no answer";
-  return { ...instant, status: "routed", reason: `claude: brand has ${size} locations (form said ${said})` };
+  const unsure = "confidence" in fit && (fit.icp_fit !== "fit" || fit.confidence < FIT_MIN_CONFIDENCE);
+  const doubt = unsure ? `; claude ${fit.icp_fit} ${fit.confidence}: ${fit.reason}` : "";
+  return { ...instant, status: "routed", reason: `claude: brand has ${size} locations (form said ${said})${doubt}` };
 }
 
 // True when this IP has sent more than the limit in wrangler.toml. Fails open if the limiter is missing or errors.
@@ -337,7 +341,7 @@ export default {
     // 1b. Size: Claude may know the brand is bigger than the form says. A Gmail lead from a big
     //     brand then books, and a big brand joins the round robin.
     const size = leadSize(form, fit);
-    let instant: Instant = sizeUp(gated.instant, form, size);
+    let instant: Instant = sizeUp(gated.instant, form, size, fit);
     let regionUnclear = false;
     if (instant.status !== "spam" && !instant.regionSure) {
       const region = guessRegion(String(form.country ?? ""), ip);

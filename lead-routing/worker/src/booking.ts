@@ -15,7 +15,7 @@
 //
 // Events with no matching lead (internal meetings, people who booked from another page) are
 // ignored. Off until BOOKING_HOOK_SECRET is set: posts then say "Bookings aren't tracked".
-import { aeSlackId, bookingTracked, inboundMessage, readBooking, saveBooking, slackReply, slackUpdate, type Booking, type BookingRecord, type InboundEnv, type Kv } from "./inbound.ts";
+import { aeSlackId, bookingTracked, inboundMessage, readBooking, slackReply, slackUpdate, updateBooking, type Booking, type BookingRecord, type InboundEnv, type Kv } from "./inbound.ts";
 
 const MINUTES_PER_HOUR = 60;
 const MS_PER_MINUTE = 60_000;
@@ -110,16 +110,21 @@ const sameSecret = (a: string, b: string): boolean =>
 const inOrder = <T, R>(items: T[], step: (item: T) => Promise<R>): Promise<R[]> =>
   items.reduce<Promise<R[]>>(async (done, item) => [...(await done), await step(item)], Promise.resolve([]));
 
-// Redraws the lead's post with the new booking state, saves it, and replies in the thread.
-const apply = async (env: InboundEnv, rec: BookingRecord, booking: Booking, reply: string, tagAe: string): Promise<void> => {
-  await saveBooking(env.LEADS!, { ...rec, booking });
+// Saves the new booking state, redraws the lead's post and replies in the thread. The state is
+// saved on the latest record (updateBooking), and the post is drawn from what was saved, so the
+// research retry and the booking Zap never undo each other. `still` re-checks the latest record
+// first: false leaves everything alone (for example a booking came in while the 24-hour check ran).
+const apply = async (env: InboundEnv, rec: BookingRecord, booking: Booking, reply: string, tagAe: string, still: (latest: BookingRecord) => boolean = () => true): Promise<boolean> => {
+  const saved = await updateBooking(env.LEADS!, rec.lead.email, (latest) => (latest.ts === rec.ts && still(latest) ? { ...latest, booking } : null));
+  if (!saved) return false;
   const token = env.SLACK_BOT_TOKEN;
-  if (!token) return;
-  const text = inboundMessage(rec.lead, await aeSlackId(env, rec.lead.ae), booking);
-  const up = await slackUpdate(token, rec.channel, rec.ts, text);
+  if (!token) return true;
+  const text = inboundMessage(saved.lead, await aeSlackId(env, saved.lead.ae), booking);
+  const up = await slackUpdate(token, saved.channel, saved.ts, text);
   if (!up.ok) console.error(JSON.stringify({ booking: "slack update failed", error: up.error }));
   const tag = await aeSlackId(env, tagAe);
-  await slackReply(token, rec.channel, rec.ts, `${tag ? `<@${tag}> ` : ""}${reply}`);
+  await slackReply(token, saved.channel, saved.ts, `${tag ? `<@${tag}> ` : ""}${reply}`);
+  return true;
 };
 
 type BookingEvent = { ae: string; cancelled: boolean; eventId?: string; when: string };
@@ -195,8 +200,8 @@ export const checkUnbooked = async (env: InboundEnv, now = Date.now()): Promise<
   const due = (await listKeys(kv, "nobook:")).filter((key) => Number(key.split(":")[NOBOOK_DUE_PART]) <= now);
   const flagged = await inOrder(due, async (key) => {
     const rec = await readBooking(kv, key.split(":").slice(NOBOOK_EMAIL_PART).join(":"));
-    const waiting = rec?.booking.state === "waiting";
-    if (waiting) await apply(env, rec, { state: "no_booking" }, `❌ ${who(rec)} hasn't booked a time after 24 hours. Email them.`, rec.lead.ae);
+    const waiting = rec?.booking.state === "waiting"
+      && (await apply(env, rec, { state: "no_booking" }, `❌ ${who(rec)} hasn't booked a time after 24 hours. Email them.`, rec.lead.ae, (latest) => latest.booking.state === "waiting"));
     await kv.delete?.(key);
     return waiting;
   });

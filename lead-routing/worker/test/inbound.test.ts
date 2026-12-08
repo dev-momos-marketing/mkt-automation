@@ -395,3 +395,9 @@ test("a lead the research calls spam isn't posted, but shows in the daily roll-u
     slack.restore();
   }
 });
+
+test("a lead booked on Claude's size asks the AE to check they work there", () => {
+  const sized = (reason: string) => inboundMessage(lead({ email: "ana@gmail.com", locations: "1-5", reason }));
+  assert.match(sized("claude: brand has 250+ locations (form said 1-5)"), /Personal email: the size is Claude's \(250\+\), the form said 1-5\. Confirm they work at this brand\.$/);
+  assert.match(sized("claude: brand has 6-49 locations (form said 1-5); claude not_fit 0.7: Hotel group."), /Confirm they work at this brand and that it's a restaurant\.$/);
+});

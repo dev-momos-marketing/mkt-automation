@@ -161,7 +161,7 @@ After the research, Beacon posts each demo request to the channel in the `INBOUN
 
 - One fact per line, always in this order. A line with nothing to show is left out. Scores, verdicts and the research summary stay in Salesforce.
 - A lead sent to a calendar gets a booking line that only says what the calendar says: ⏳ not booked yet, ✅ booked (with the time), ❌ not booked after 24 hours, or 🚫 cancelled. See **Booking tracking** below.
-- The last line tags the AE, with one plain next step when there is one: "Bigger account than the form says." (the web found at least twice the form's answer, and 10 or more), "Confirm their role early in the call.", "Check they're a restaurant before the call." or "Check the company before the call." (research failed).
+- The last line tags the AE, with one plain next step when there is one: "Bigger account than the form says." (the web found at least twice the form's answer, and 10 or more), "Confirm their role early in the call.", "Check they're a restaurant before the call.", "Check the company before the call." (research failed), or, for a personal-email lead booked only because Claude knows the brand, "Personal email: the size is Claude's (250+), the form said 1-5. Confirm they work at this brand." (plus "and that it's a restaurant" when Claude doubted the company).
 - Spam and confident not-fits aren't posted. Neither is a booked lead the research calls spam: it goes in the daily 🚫 roll-up instead.
 - ⚠️ Not in Salesforce yet: Zapier failed. Add the lead by hand.
 - ↩️ the same email submitted again within 7 days: one short line in place of a new post.
@@ -234,6 +234,8 @@ The Worker only sends a lead to Jill's or James's Google Calendar page. It can't
 - A late booking (after the ❌) still turns the post to ✅. A new time for the same lead says "moved the call to".
 - Events with no matching lead (internal meetings, someone who booked from another page) are ignored.
 - Leads are matched by email for 14 days after their post. The research retry keeps the booking line when it redraws the post.
+- A lead that Beacon's email qualifies (see AI email follow-up) is tracked the same way: once the calendar link goes out, their post shows ⏳, then ✅, ❌ or 🚫, and the weekly split counts it.
+- Each change saves on the latest record, so a booking that lands while the research retry or the 24-hour check runs isn't undone.
 
 ### Setup (about 10 minutes)
 

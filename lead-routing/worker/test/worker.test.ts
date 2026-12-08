@@ -276,6 +276,12 @@ test("a brand Claude knows is bigger than the form says books, and big ones take
   assert.equal(up.sent[0].routing.reason, "claude: brand has 250+ locations (form said 1-5)");
   assert.equal(up.sent[0].routing.round_robin_reason, "50+ locations");
 
+  // Claude knows the size but doubts the company: the reason keeps the doubt for the Slack post.
+  const doubtful = { fit: () => claudeJson("claude-haiku-5-5", { ...fitOk, icp_fit: "maybe", confidence: 0.6, reason: "Might be a hotel group.", brand_locations: "250+" }) };
+  const doubt = await run({ ...form, email: "ana@gmail.com", locations: "1-5" }, claudeOk, { ...doubtful, env: { ...env, LEADS: kv() } as Env });
+  assert.equal(doubt.sent[0].routing.status, "routed");
+  assert.equal(doubt.sent[0].routing.reason, "claude: brand has 250+ locations (form said 1-5); claude maybe 0.6: Might be a hotel group.");
+
   // Gmail, 1-5, Claude knows it's 6-49: books with the region's AE, no turn.
   const mid = await run({ ...form, email: "ana@gmail.com", locations: "1-5" }, claudeOk, { ...knownSize("6-49"), env: { ...env, LEADS: kv() } as Env });
   assert.equal(mid.json.url, env.JAMES_URL);

@@ -19,7 +19,7 @@ import { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { claudeClient, type ClaudeRoute } from "./claude.ts";
 import { emailsIn, listKeys } from "./booking.ts";
-import { aeSlackId, slackPost, slackReply, type InboundEnv, type InboundLead, type Kv } from "./inbound.ts";
+import { aeSlackId, bookingTracked, inboundMessage, slackPost, slackReply, slackUpdate, trackBooking, type Booking, type InboundEnv, type InboundLead, type Kv } from "./inbound.ts";
 
 export interface FollowUpEnv extends InboundEnv {
   ANTHROPIC_API_KEY: string;
@@ -267,12 +267,26 @@ const actOn = async (env: FollowUpEnv, f: FollowUp, v: ReplyVerdict, reply: stri
     const out = await sendEmail(env, f.lead.email, `Re: ${f.subject}`, calendarEmail(f.lead, ae || "our team", url, v.brand), messageId);
     const note = out.ok ? `Beacon sent them ${clean(ae)}'s calendar.` : "⚠️ Beacon couldn't email the calendar link. Send it yourself.";
     await tellSlack(env, f, `${await tagFor(env, ae)} ✅ ${who(f.lead)} replied: ${brand}${sizeText(v.locations)}. ${note}`);
+    if (out.ok) await trackFromEmail(env, f, v);
   } else if (v.decision === "not_fit") {
     await tellSlack(env, f, `${who(f.lead)} replied: ${clean(v.reason).replace(TRAILING_DOT, "")}. Not a fit, so no calendar was sent.`);
   } else {
     await tellSlack(env, f, `${await tagFor(env, ae)} 🤔 ${who(f.lead)} replied, but it's unclear: "${clean(reply.slice(0, MAX_SNIPPET_CHARS))}". Have a look.`);
   }
   return next;
+};
+
+// The lead now has the AE's calendar, so booking tracking takes over, the same as for a lead the
+// form sent to a calendar: the post shows "Not booked yet", then booked, not booked after 24 hours
+// or cancelled, and the weekly split counts it. Only when the lead has a post to redraw.
+const trackFromEmail = async (env: FollowUpEnv, f: FollowUp, v: ReplyVerdict, now = Date.now()): Promise<void> => {
+  if (!bookingTracked(env) || !f.channel || !f.ts) return;
+  const lead: InboundLead = { ...f.lead, status: "routed", aiEmail: false, reason: `beacon email: ${v.brand || f.lead.company}, ${v.locations} locations` };
+  const booking: Booking = { state: "waiting" };
+  await trackBooking(env.LEADS!, { lead, channel: f.channel, ts: f.ts, sent: now, booking });
+  if (!env.SLACK_BOT_TOKEN) return;
+  const up = await slackUpdate(env.SLACK_BOT_TOKEN, f.channel, f.ts, inboundMessage(lead, await aeSlackId(env, lead.ae), booking));
+  if (!up.ok) console.error(JSON.stringify({ followup: "slack update failed", error: up.error }));
 };
 
 type InboundEvent = { type?: string; data?: { email_id?: string; from?: string; message_id?: string } };

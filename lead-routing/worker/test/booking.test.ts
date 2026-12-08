@@ -217,3 +217,28 @@ test("the Worker routes /booked and runs the 24-hour check on the 5-minute cron"
     slack.restore();
   }
 });
+
+test("the 24-hour check doesn't undo a booking that lands while it runs", async () => {
+  const slack = slackApi();
+  const e = env();
+  try {
+    await reportInbound(lead(), e, new Date(T0));
+    const key = "booking:sam@tacoplace.com";
+    // The check reads "waiting"; the booking Zap saves "booked" right after that read.
+    const realGet = e.LEADS.get;
+    let reads = 0;
+    e.LEADS.get = async (k: string) => {
+      const value = await realGet(k);
+      if (k === key && ++reads === 1 && value) {
+        const rec = JSON.parse(value);
+        e.LEADS.store.set(key, JSON.stringify({ ...rec, booking: { state: "booked", ae: "Jill", when: "Wed, Dec 9, 2:00 PM EST" } }));
+      }
+      return value;
+    };
+    assert.deepEqual(await checkUnbooked(e, after(24)), { unbooked: 0 });
+    assert.equal((await readBooking(e.LEADS, "sam@tacoplace.com"))?.booking.state, "booked");
+    assert.equal(slack.calls.filter((c) => c.method === "chat.update").length, 0, "no ❌ edit");
+  } finally {
+    slack.restore();
+  }
+});

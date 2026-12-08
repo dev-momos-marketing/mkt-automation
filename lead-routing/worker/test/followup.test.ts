@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { calendarEmail, digestMessage, followUpDigest, handleInboundEmail, questionEmail, readFollowUp, replyText, sendFollowUp, verifySvix, type FollowUp, type FollowUpEnv, type ReplyVerdict } from "../src/followup.ts";
-import { inboundMessage, type InboundLead, type Kv } from "../src/inbound.ts";
+import { inboundMessage, readBooking, type InboundLead, type Kv } from "../src/inbound.ts";
+import { handleBooking } from "../src/booking.ts";
 
 // A Svix secret is "whsec_" plus base64 key bytes.
 const SECRET = `whsec_${btoa("momos-test-signing-key")}`;
@@ -208,6 +209,42 @@ test("the daily list shows the last 24 hours and where each stands", async () =>
     has(text, "(1)");
     has(text, "Sam Rivera (Taco Place) → Jill: no reply yet");
     assert.deepEqual(await followUpDigest(e, new Date(T0 + LATER_DAYS * MS_PER_DAY)), { sent: false }, "nothing new: no post");
+  } finally {
+    api.restore();
+  }
+});
+
+test("a lead qualified by Beacon's email is tracked like a calendar lead", async () => {
+  const api = fakeApis();
+  const e = { ...env(), BOOKING_HOOK_SECRET: "s3cret" };
+  try {
+    await sendFollowUp(e, lead(), { channel: "C1", ts: "1.1" });
+    await handleInboundEmail(await signed(reply()), e, verdict("qualified"));
+    const rec = await readBooking(e.LEADS, "sam@gmail.com");
+    assert.equal(rec?.booking.state, "waiting");
+    assert.equal(rec?.lead.status, "routed");
+    assert.equal(rec?.ts, "1.1");
+    const edit = api.slack().filter((c) => c.url.endsWith("chat.update")).at(-1)!.body;
+    assert.equal(edit.ts, "1.1");
+    has(String(edit.text), "⏳ Sent to Jill's calendar. Not booked yet.");
+    assert.ok([...e.LEADS.store.keys()].some((k) => k.startsWith("nobook:") && k.endsWith(":sam@gmail.com")), "the 24-hour check is set");
+    // They book from the emailed link: the same post turns green.
+    const res = await handleBooking(new Request("https://w.example/booked", { method: "POST", headers: { "x-booking-key": "s3cret" }, body: JSON.stringify({ ae: "Jill", attendees: "sam@gmail.com", start: "2026-12-10T14:00:00-05:00" }) }), e);
+    assert.deepEqual(await res.json(), { matched: 1 });
+    has(String(api.slack().filter((c) => c.url.endsWith("chat.update")).at(-1)!.body.text), "✅ Booked with Jill: Thu, Dec 10, 2:00 PM GMT-5");
+  } finally {
+    api.restore();
+  }
+});
+
+test("without booking tracking, a qualified lead's post is left as it was", async () => {
+  const api = fakeApis();
+  const e = env();
+  try {
+    await sendFollowUp(e, lead(), { channel: "C1", ts: "1.1" });
+    await handleInboundEmail(await signed(reply()), e, verdict("qualified"));
+    assert.equal(await readBooking(e.LEADS, "sam@gmail.com"), null);
+    assert.equal(api.slack().filter((c) => c.url.endsWith("chat.update")).length, 0);
   } finally {
     api.restore();
   }

@@ -170,6 +170,13 @@ function nextStep(l: InboundLead): string {
       ? `No demo booked (personal email, under 6 locations), but the brand has ${clean(r.locations_found)}. Email them today.`
       : "No demo booked (personal email, under 6 locations). Email them.";
   }
+  // Booked only because Claude knows the brand (personal email, form said under 6): anyone can
+  // type a famous brand name, so the AE checks they really work there.
+  const sized = l.reason.match(/^claude: brand has (\S+) locations \(form said ([^)]*)\)/);
+  if (sized) {
+    const restaurant = /; claude (not_fit|maybe) /.test(l.reason) ? " and that it's a restaurant" : "";
+    return `Personal email: the size is Claude's (${clean(sized[1])}), the form said ${clean(sized[2])}. Confirm they work at this brand${restaurant}.`;
+  }
   if (r.locations_found && sizeMismatch(l.locations, r.locations_found)) return "Bigger account than the form says.";
   if (r.verdict === "pending") return "Research is still running. This post updates when it's done.";
   if (r.verdict === "unavailable") return "Check the company before the call.";
@@ -475,7 +482,18 @@ export async function saveBooking(kv: Kv, rec: BookingRecord): Promise<void> {
   await kv.put(bookingKey(rec.lead.email), JSON.stringify(rec), { expirationTtl: BOOKING_TTL_S });
 }
 
-async function trackBooking(kv: Kv, rec: BookingRecord): Promise<void> {
+// Reads the latest record, changes it and saves it. Re-reading right before the save keeps what
+// another step (the booking Zap, the research retry, the 24-hour check) saved a moment earlier.
+// The change returns null to leave the record alone. Returns the saved record, or null.
+export async function updateBooking(kv: Kv, email: string, change: (rec: BookingRecord) => BookingRecord | null): Promise<BookingRecord | null> {
+  const rec = await readBooking(kv, email);
+  const next = rec && change(rec);
+  if (!next) return null;
+  await saveBooking(kv, next);
+  return next;
+}
+
+export async function trackBooking(kv: Kv, rec: BookingRecord): Promise<void> {
   try {
     await saveBooking(kv, rec);
     await kv.put(`nobook:${rec.sent + NO_BOOKING_AFTER_MS}:${rec.lead.email.trim().toLowerCase()}`, "1", { expirationTtl: 3 * 24 * 3600 });
@@ -486,9 +504,9 @@ async function trackBooking(kv: Kv, rec: BookingRecord): Promise<void> {
 
 // The booking state of this post, after the research retry fills it in. Also keeps the saved
 // lead up to date, so a later booking redraws the post with the research in it.
+// Only the lead changes: the booking state stays as the latest save has it.
 async function bookingFor(env: InboundEnv, lead: InboundLead, ts: string): Promise<Booking> {
-  const rec = await readBooking(env.LEADS, lead.email);
-  if (!rec || rec.ts !== ts) return { state: "untracked" };
-  await saveBooking(env.LEADS!, { ...rec, lead });
-  return rec.booking;
+  if (!env.LEADS) return { state: "untracked" };
+  const saved = await updateBooking(env.LEADS, lead.email, (rec) => (rec.ts === ts ? { ...rec, lead } : null));
+  return saved?.booking ?? { state: "untracked" };
 }
