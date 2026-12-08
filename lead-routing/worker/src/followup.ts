@@ -278,7 +278,7 @@ const actOn = async (env: FollowUpEnv, f: FollowUp, v: ReplyVerdict, reply: stri
 
 // The lead now has the AE's calendar, so booking tracking takes over, the same as for a lead the
 // form sent to a calendar: the post shows "Not booked yet", then booked, not booked after 24 hours
-// or cancelled, and the weekly split counts it. Only when the lead has a post to redraw.
+// or cancelled. Only when the lead has a post to redraw.
 const trackFromEmail = async (env: FollowUpEnv, f: FollowUp, v: ReplyVerdict, now = Date.now()): Promise<void> => {
   if (!bookingTracked(env) || !f.channel || !f.ts) return;
   const lead: InboundLead = { ...f.lead, status: "routed", aiEmail: false, reason: `beacon email: ${v.brand || f.lead.company}, ${v.locations} locations` };

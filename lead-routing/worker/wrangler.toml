@@ -38,8 +38,6 @@ AE_SLACK = ""
 # Who gets the daily check (src/inbound.ts) as a Beacon DM: Slack member IDs or emails, comma
 # separated. Empty: it goes to the inbound channel.
 DAILY_REPORT_TO = ""
-# Where the Monday lead split goes (src/weekly.ts): a channel ID (C...). Empty: the inbound channel.
-WEEKLY_REPORT_CHANNEL = ""
 # AI email follow-up (src/followup.ts): who Beacon's emails come from, on a domain verified in
 # Resend, e.g. "Momos <hello@reply.momos.com>". Empty (or no RESEND_API_KEY): no emails, and the
 # Slack post asks the AE to email the lead.
@@ -56,8 +54,7 @@ binding = "LEADS"
 # "0 1 * * *": the daily health check and turned-away roll-up (DAILY_CRON in src/index.ts).
 # "*/5 * * * *": research retries for leads Claude couldn't research in time (RETRY_CRON), and the
 #   24-hour "not booked" check (src/booking.ts).
-# "0 13 * * 1": Mondays 13:00 UTC, the weekly lead split (WEEKLY_CRON, src/weekly.ts).
-crons = ["*/30 * * * *", "0 1 * * *", "*/5 * * * *", "0 13 * * 1"]
+crons = ["*/30 * * * *", "0 1 * * *", "*/5 * * * *"]
 
 # At most 5 form submissions a minute from one IP address. Extra ones get the popup without
 # calling Claude or Zapier, so a bot can't flood Slack and Salesforce.

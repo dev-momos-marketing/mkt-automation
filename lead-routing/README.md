@@ -171,24 +171,6 @@ After the research, Beacon posts each demo request to the channel in the `INBOUN
 
 Setup: add the Worker secret `INBOUND_SLACK_CHANNEL` (the channel's ID, `C...`; in Slack: channel name → About → Channel ID) and invite Beacon to that channel (`/invite @Beacon`). The `LEADS` KV store (repeats and daily counts) is created by Cloudflare on the first deploy. The Zap's own Slack step can stay: it keeps posting to its channel (#inbound-form-get-started), and Beacon posts to this one.
 
-## Weekly lead split
-
-Every Monday at 13:00 UTC (8 AM New York, 8 PM Vietnam), Beacon posts last week's split (Monday to Sunday, UTC) so both AEs can see it's fair. Code: `worker/src/weekly.ts`.
-
-```
-📊 Lead split, Nov 30 – Dec 6
-• Jill: 12 demo leads (3 by turn: 2 big brands, 1 unclear region) · 2 email follow-ups
-    9 booked · 2 not booked · 1 cancelled
-• James: 11 demo leads (4 by turn: 3 big brands, 1 unclear region) · 1 email follow-up
-    8 booked · 3 not booked
-```
-
-- **Demo leads:** leads sent to that AE's calendar. **Email follow-ups:** personal email with 1-5 locations, so no calendar.
-- **By turn:** how many came from the round robin, and why (50+ locations, or a region the Worker couldn't work out).
-- **Booked / not booked / cancelled:** from booking tracking (below), counted under the AE the lead was sent to. Until booking tracking is set up, the post says it shows leads only.
-- Goes to `WEEKLY_REPORT_CHANNEL` in `worker/wrangler.toml` (a channel ID), or the inbound channel if that's empty.
-- Counts start from the day this is deployed. Days before that have no per-AE counts.
-
 ## AI email follow-up: Beacon asks, then books
 
 A lead with a personal email (Gmail etc.) and 1-5 locations gets no calendar. Most are small, but some are big brands. So within a minute Beacon emails them one question, reads the answer, and sends the AE's calendar only to real brands. Code: `worker/src/followup.ts`.
@@ -234,7 +216,7 @@ The Worker only sends a lead to Jill's or James's Google Calendar page. It can't
 - A late booking (after the ❌) still turns the post to ✅. A new time for the same lead says "moved the call to".
 - Events with no matching lead (internal meetings, someone who booked from another page) are ignored.
 - Leads are matched by email for 14 days after their post. The research retry keeps the booking line when it redraws the post.
-- A lead that Beacon's email qualifies (see AI email follow-up) is tracked the same way: once the calendar link goes out, their post shows ⏳, then ✅, ❌ or 🚫, and the weekly split counts it.
+- A lead that Beacon's email qualifies (see AI email follow-up) is tracked the same way: once the calendar link goes out, their post shows ⏳, then ✅, ❌ or 🚫.
 - Each change saves on the latest record, so a booking that lands while the research retry or the 24-hour check runs isn't undone.
 
 ### Setup (about 10 minutes)
