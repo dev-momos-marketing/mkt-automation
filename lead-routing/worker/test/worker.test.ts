@@ -103,7 +103,7 @@ function claudeJson(model: string, out: unknown) {
   });
 }
 
-const fitOk = { icp_fit: "fit", confidence: 0.9, reason: "Burger chain with 18 locations.", hq_region: "us_west" };
+const fitOk = { icp_fit: "fit", confidence: 0.9, reason: "Burger chain with 18 locations.", hq_region: "us_west", brand_locations: "unknown" };
 type Handler = (req: Request) => Response | Promise<Response>;
 
 // Runs the Worker with Claude, DNS and Zapier faked out. Any homepage fetch is recorded in `pages`.
@@ -253,7 +253,7 @@ test("a personal email books only with 6+ locations; smaller ones get the popup 
   assert.equal(instantRoute({ ...form, email: "a@gmail.com", locations: "1-5", elapsedMs: 500 }).status, "spam");
   const { json, sent, fitCalls } = await run({ ...form, email: "ana@gmail.com", locations: "1-5" }, claudeOk);
   assert.equal(json.url, env.NOT_FIT_URL, "thank-you popup");
-  assert.equal(fitCalls.length, 0, "no fit check needed");
+  assert.equal(fitCalls.length, 1, "Claude is asked if it knows the brand is bigger");
   assert.equal(sent[0].routing.status, "follow_up");
   assert.equal(sent[0].routing.reason, "personal email, 1-5 locations");
   assert.equal(sent[0].routing.ae, "James");
@@ -261,8 +261,53 @@ test("a personal email books only with 6+ locations; smaller ones get the popup 
   assert.equal(big.json.url === env.NOT_FIT_URL, false, "a big personal-email lead books");
 });
 
+test("a brand Claude knows is bigger than the form says books, and big ones take turns", async () => {
+  const kv = () => {
+    const store = new Map<string, string>();
+    return { get: async (k: string) => store.get(k) ?? null, put: async (k: string, v: string) => void store.set(k, v) };
+  };
+  const knownSize = (brand_locations: string) => ({ fit: () => claudeJson("claude-haiku-5-5", { ...fitOk, brand_locations }) });
+
+  // Gmail, form says 1-5, Claude knows the brand has 250+: books, and joins the round robin (Jill first).
+  const withKv = { ...env, LEADS: kv() } as Env;
+  const up = await run({ ...form, email: "ana@gmail.com", locations: "1-5" }, claudeOk, { ...knownSize("250+"), env: withKv });
+  assert.equal(up.json.url, env.JILL_URL);
+  assert.equal(up.sent[0].routing.status, "routed");
+  assert.equal(up.sent[0].routing.reason, "claude: brand has 250+ locations (form said 1-5)");
+  assert.equal(up.sent[0].routing.round_robin_reason, "50+ locations");
+
+  // Claude knows the size but doubts the company: the reason keeps the doubt for the Slack post.
+  const doubtful = { fit: () => claudeJson("claude-haiku-5-5", { ...fitOk, icp_fit: "maybe", confidence: 0.6, reason: "Might be a hotel group.", brand_locations: "250+" }) };
+  const doubt = await run({ ...form, email: "ana@gmail.com", locations: "1-5" }, claudeOk, { ...doubtful, env: { ...env, LEADS: kv() } as Env });
+  assert.equal(doubt.sent[0].routing.status, "routed");
+  assert.equal(doubt.sent[0].routing.reason, "claude: brand has 250+ locations (form said 1-5); claude maybe 0.6: Might be a hotel group.");
+
+  // Gmail, 1-5, Claude knows it's 6-49: books with the region's AE, no turn.
+  const mid = await run({ ...form, email: "ana@gmail.com", locations: "1-5" }, claudeOk, { ...knownSize("6-49"), env: { ...env, LEADS: kv() } as Env });
+  assert.equal(mid.json.url, env.JAMES_URL);
+  assert.equal(mid.sent[0].routing.round_robin, false);
+
+  // Gmail, 1-5, Claude doesn't know the brand: still the popup and a follow-up.
+  const unknown = await run({ ...form, email: "ana@gmail.com", locations: "1-5" }, claudeOk, knownSize("unknown"));
+  assert.equal(unknown.json.url, env.NOT_FIT_URL);
+  assert.equal(unknown.sent[0].routing.reason, "personal email, 1-5 locations");
+
+  // Company email, 1-5, Claude knows 50-249: a big brand, so it takes a turn.
+  const company = await run({ ...form, locations: "1-5" }, claudeOk, { ...knownSize("50-249"), env: { ...env, LEADS: kv() } as Env });
+  assert.equal(company.sent[0].routing.round_robin_reason, "50+ locations");
+
+  // Claude never makes a lead smaller: the form says 250+, Claude says 6-49, still a turn.
+  const never = await run({ ...form, locations: "250+" }, claudeOk, { ...knownSize("6-49"), env: { ...env, LEADS: kv() } as Env });
+  assert.equal(never.sent[0].routing.round_robin_reason, "50+ locations");
+
+  // The fit check fails: the Gmail 1-5 lead keeps its popup and its reason.
+  const down = await run({ ...form, email: "ana@gmail.com", locations: "1-5" }, claudeOk, { fit: () => Response.json({ type: "error", error: { type: "overloaded_error", message: "busy" } }, { status: 529 }) });
+  assert.equal(down.json.url, env.NOT_FIT_URL);
+  assert.equal(down.sent[0].routing.reason, "personal email, 1-5 locations");
+});
+
 test("even a confident not_fit books the AE's calendar; only spam gets the popup", async () => {
-  const notFit = { icp_fit: "not_fit", confidence: 0.95, reason: "Marketing agency, not F&B.", hq_region: "us_east" };
+  const notFit = { icp_fit: "not_fit", confidence: 0.95, reason: "Marketing agency, not F&B.", hq_region: "us_east", brand_locations: "unknown" };
   const { json, sent } = await run(form, claudeOk, { fit: () => claudeJson("claude-haiku-5-5", notFit) });
   assert.equal(json.url, env.JAMES_URL);
   assert.equal(sent[0].routing.status, "routed");
@@ -272,9 +317,9 @@ test("even a confident not_fit books the AE's calendar; only spam gets the popup
 
 test("anything short of a confident not_fit books the AE, with the reason for Slack", async () => {
   for (const answer of [
-    { icp_fit: "maybe", confidence: 0.9, reason: "Size unclear.", hq_region: "unknown" },
-    { icp_fit: "fit", confidence: 0.6, reason: "Probably a chain.", hq_region: "unknown" },
-    { icp_fit: "not_fit", confidence: 0.6, reason: "Hard to tell.", hq_region: "unknown" },
+    { icp_fit: "maybe", confidence: 0.9, reason: "Size unclear.", hq_region: "unknown", brand_locations: "unknown" },
+    { icp_fit: "fit", confidence: 0.6, reason: "Probably a chain.", hq_region: "unknown", brand_locations: "unknown" },
+    { icp_fit: "not_fit", confidence: 0.6, reason: "Hard to tell.", hq_region: "unknown", brand_locations: "unknown" },
   ]) {
     const { json, sent } = await run(form, claudeOk, { fit: () => claudeJson("claude-haiku-5-5", answer) });
     assert.equal(json.url, env.JAMES_URL, answer.reason);
@@ -292,15 +337,21 @@ test("1-5 locations go through the ICP check like everyone else", async () => {
   assert.equal(fitCalls.length, 1);
   assert.equal(sent[0].routing.status, "routed");
   // Even a confident not_fit books.
-  const notFit = { icp_fit: "not_fit", confidence: 0.95, reason: "Single food truck.", hq_region: "us_west" };
+  const notFit = { icp_fit: "not_fit", confidence: 0.95, reason: "Single food truck.", hq_region: "us_west", brand_locations: "unknown" };
   const turned = await run({ ...form, locations: "1-5" }, claudeOk, { fit: () => claudeJson("claude-haiku-5-5", notFit) });
   assert.equal(turned.json.url, env.JAMES_URL);
 });
 
+// A KV store for the round robin's turn.
+const kvStore = () => {
+  const store = new Map<string, string>();
+  return { get: async (k: string) => store.get(k) ?? null, put: async (k: string, v: string) => void store.set(k, v) };
+};
+
 test("?tz= on the page URL overrides the browser time zone (for testing)", async () => {
   const fromVietnam = { ...form, country: "US", timezone: "Asia/Ho_Chi_Minh" };
-  // No ?tz: the coast is guessed from the company's HQ, which fitOk says is us_west.
-  assert.equal((await run(fromVietnam, claudeOk)).json.url, env.JAMES_URL);
+  // No ?tz and no IP clue: the coast is unclear. Without a KV store there's no round robin, so Jill is the backup.
+  assert.equal((await run(fromVietnam, claudeOk)).json.url, env.JILL_URL);
   const west = { ...fromVietnam, pageUrl: "https://www.momos.com/get-started-new?tz=America/Los_Angeles" };
   assert.equal((await run(west, claudeOk)).json.url, env.JAMES_URL);
   const east = { ...fromVietnam, pageUrl: "https://www.momos.com/get-started-new?tz=America/New_York" };
@@ -318,35 +369,52 @@ test("more than 5 submissions a minute from one IP get the popup, with no Claude
   assert.equal(sixth.fitCalls.length, 0);
 });
 
-test("a confident fit is always routed: an unclear region is guessed from the IP, then the company's HQ", async () => {
+test("an unclear region is guessed from the IP, then Jill and James take turns", async () => {
   const unclear = { ...form, country: "OTHER", timezone: "" };
-  const fitIn = (hq_region: string) => ({ fit: () => claudeJson("claude-haiku-5-5", { ...fitOk, hq_region }) });
+  const withKv = { ...env, LEADS: kvStore() } as Env;
 
-  // The visitor's IP is in Australia: APAC, James.
-  let r = await run(unclear, claudeOk, { ...fitIn("emea"), cf: { country: "AU" } });
+  // The visitor's IP is in Australia: APAC, James. No round robin.
+  let r = await run(unclear, claudeOk, { cf: { country: "AU" }, env: withKv });
   assert.equal(r.json.url, env.JAMES_URL);
   assert.equal(r.sent[0].routing.region_guessed, true);
+  assert.equal(r.sent[0].routing.round_robin, false);
 
-  // No IP clue: Claude's HQ guess decides. A UK-based company goes to Jill.
-  r = await run(unclear, claudeOk, fitIn("emea"));
+  // No IP clue: round robin, whatever Claude thinks of the company's HQ. Jill first, then James.
+  r = await run({ ...unclear, email: "a@one.com" }, claudeOk, { fit: () => claudeJson("claude-haiku-5-5", { ...fitOk, hq_region: "emea", brand_locations: "unknown" }), env: withKv });
   assert.equal(r.json.url, env.JILL_URL);
-  assert.equal(r.sent[0].routing.region, "emea");
+  assert.equal(r.sent[0].routing.region, "unknown");
+  assert.equal(r.sent[0].routing.round_robin, true);
+  assert.equal(r.sent[0].routing.round_robin_reason, "region unclear");
+  r = await run({ ...unclear, email: "b@two.com" }, claudeOk, { env: withKv });
+  assert.equal(r.json.url, env.JAMES_URL);
+  assert.equal(r.sent[0].routing.status, "routed");
 
-  // Nothing at all to go on: still routed, to Jill.
-  r = await run(unclear, claudeOk, fitIn("unknown"));
+  // No KV store: no round robin, Jill is the backup so the lead is still routed.
+  r = await run(unclear, claudeOk);
   assert.equal(r.json.url, env.JILL_URL);
   assert.equal(r.sent[0].routing.status, "routed");
 });
 
-test("US lead from outside North America: the company's HQ picks the coast", async () => {
+test("US lead browsing from Vietnam: the coast is unclear, so Jill and James take turns", async () => {
   const fromVietnam = { ...form, country: "US", timezone: "Asia/Ho_Chi_Minh" };
-  const west = await run(fromVietnam, claudeOk, { fit: () => claudeJson("claude-haiku-5-5", { ...fitOk, hq_region: "us_west" }), cf: { country: "VN" } });
-  assert.equal(west.json.url, env.JAMES_URL);
-  const east = await run(fromVietnam, claudeOk, { fit: () => claudeJson("claude-haiku-5-5", { ...fitOk, hq_region: "us_east" }), cf: { country: "VN" } });
-  assert.equal(east.json.url, env.JILL_URL);
-  // A US state from the IP (VPN to California) beats the HQ guess.
-  const vpn = await run(fromVietnam, claudeOk, { fit: () => claudeJson("claude-haiku-5-5", { ...fitOk, hq_region: "us_east" }), cf: { country: "US", regionCode: "CA" } });
+  const withKv = { ...env, LEADS: kvStore() } as Env;
+  const first = await run({ ...fromVietnam, email: "a@one.com" }, claudeOk, { cf: { country: "VN" }, env: withKv });
+  const second = await run({ ...fromVietnam, email: "b@two.com" }, claudeOk, { cf: { country: "VN" }, env: withKv });
+  assert.deepEqual([first.json.url, second.json.url], [env.JILL_URL, env.JAMES_URL]);
+  assert.equal(second.sent[0].routing.round_robin_reason, "region unclear");
+  // A US state from the IP (VPN to California) settles the coast: James, no round robin.
+  const vpn = await run({ ...fromVietnam, email: "c@three.com" }, claudeOk, { cf: { country: "US", regionCode: "CA" }, env: withKv });
   assert.equal(vpn.json.url, env.JAMES_URL);
+  assert.equal(vpn.sent[0].routing.round_robin, false);
+});
+
+test("a personal-email follow-up with an unclear region also takes a turn", async () => {
+  const withKv = { ...env, LEADS: kvStore() } as Env;
+  const gmail = { ...form, email: "sam@gmail.com", locations: "1-5", country: "OTHER", timezone: "" };
+  const a = await run(gmail, claudeOk, { env: withKv });
+  const b = await run({ ...gmail, email: "pat@gmail.com" }, claudeOk, { env: withKv });
+  assert.equal(a.json.url, env.NOT_FIT_URL);
+  assert.deepEqual([a.sent[0].routing.status, a.sent[0].routing.ae, b.sent[0].routing.ae], ["follow_up", "Jill", "James"]);
 });
 
 test("spam is decided before anything else: no Claude, no region", async () => {

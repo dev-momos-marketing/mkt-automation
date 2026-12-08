@@ -21,7 +21,7 @@ async function submit(env: Env, form: Record<string, unknown>) {
     const req = input instanceof Request ? input : new Request(input, init);
     if (req.url.includes("api.anthropic.com")) {
       return Response.json({ id: "m", type: "message", role: "assistant", model: "claude-haiku-5-5", stop_reason: "end_turn", stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 },
-        content: [{ type: "text", text: JSON.stringify({ icp_fit: "fit", confidence: 0.9, reason: "Chain.", hq_region: "us_east" }) }] });
+        content: [{ type: "text", text: JSON.stringify({ icp_fit: "fit", confidence: 0.9, reason: "Chain.", hq_region: "us_east", brand_locations: "unknown" }) }] });
     }
     throw new Error("unexpected fetch " + req.url);
   }) as typeof fetch;

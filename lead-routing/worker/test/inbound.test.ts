@@ -67,6 +67,7 @@ test("the Slack post is one fact per line and ends with the follow-up", () => {
       "🌏 Malaysia",
       "🏬 About 70-98 brand-wide (form said 1-5)",
       "🔗 <https://www.tacoplace.com/|tacoplace.com>",
+      "📅 Sent to Jill's calendar. Bookings aren't tracked.",
       "👉 Jill follow up. Bigger account than the form says.",
     ].join("\n"),
   );
@@ -74,7 +75,8 @@ test("the Slack post is one fact per line and ends with the follow-up", () => {
   const sure = inboundMessage(lead({ reason: "ok", locations: "6-49", research: { verdict: "verified", locations_found: "18", person_matches_company: true } }));
   assert.match(sure, /^\*Taco Place\*\n/);
   assert.match(sure, /\n🏬 18 locations\n/);
-  assert.match(sure, /👉 Jill follow up\. Demo is booked\.$/);
+  assert.match(sure, /\n📅 Sent to Jill's calendar\. Bookings aren't tracked\.\n👉 Jill follow up\.$/);
+  assert.doesNotMatch(sure, /Demo is booked/);
   assert.match(inboundMessage(lead({ reason: "claude not_fit 0.9: agency", research: { verdict: "verified", person_matches_company: true } })), /Check they're a restaurant before the call\.$/);
   assert.match(inboundMessage(lead({ research: { verdict: "verified", person_matches_company: false } })), /Confirm their role early in the call\.$/);
   const failed = inboundMessage(lead({ title: "", country: "", salesforce: { ok: false, error: "Zapier returned 500" }, research: { verdict: "unavailable", error: "403 Request not allowed" } }));
@@ -178,7 +180,7 @@ test("a demo request posts to Slack even when Zapier fails", async () => {
       if (!json.tools && ++fitTries === 1) return Response.json({ type: "error", error: { type: "permission_error", message: "Request not allowed" } }, { status: 403 });
       const out = json.tools
         ? { verdict: "verified", icp_fit: "fit", confidence: 0.9, company_name: "Burger Co", company_website: "", industry: "QSR", locations_claimed: "6-49", locations_found: "18", hq_country: "US", region: "us_west", person_matches_company: true, red_flags: [], summary: "18-unit QSR.", sources: [] }
-        : { icp_fit: "fit", confidence: 0.9, reason: "QSR chain.", hq_region: "us_west" };
+        : { icp_fit: "fit", confidence: 0.9, reason: "QSR chain.", hq_region: "us_west", brand_locations: "unknown" };
       return Response.json({ id: "m", type: "message", role: "assistant", model: "claude-haiku-5-5", stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(out) }], usage: { input_tokens: 1, output_tokens: 1 } });
     }
     throw new Error("unexpected fetch " + req.url);
@@ -196,7 +198,7 @@ test("a demo request posts to Slack even when Zapier fails", async () => {
     assert.equal(fitTries, 2);
     assert.equal(posts.length, 1);
     assert.match(posts[0], /^\*Burger Co\*\n/);
-    assert.match(posts[0], /👉 James follow up\. Demo is booked\./);
+    assert.match(posts[0], /📅 Sent to James's calendar\. Bookings aren't tracked\.\n👉 James follow up\.\n/);
     assert.match(posts[0], /⚠️ Not in Salesforce yet\. Add it by hand\.$/);
     assert.equal(JSON.parse(LEADS.store.values().next().value!).zapier_errors, 1);
   } finally {
@@ -334,7 +336,7 @@ test("a form submission whose research fails is posted as pending and queued for
     if (req.url.includes("api.anthropic.com")) {
       const json = (await req.clone().json()) as any;
       if (json.tools) return Response.json({ type: "error", error: { type: "permission_error", message: "Request not allowed" } }, { status: 403 });
-      return Response.json({ id: "m", type: "message", role: "assistant", model: "claude-haiku-5-5", stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify({ icp_fit: "fit", confidence: 0.9, reason: "QSR chain.", hq_region: "us_west" }) }], usage: { input_tokens: 1, output_tokens: 1 } });
+      return Response.json({ id: "m", type: "message", role: "assistant", model: "claude-haiku-5-5", stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify({ icp_fit: "fit", confidence: 0.9, reason: "QSR chain.", hq_region: "us_west", brand_locations: "unknown" }) }], usage: { input_tokens: 1, output_tokens: 1 } });
     }
     throw new Error("unexpected fetch " + req.url);
   }) as typeof fetch;
@@ -392,4 +394,10 @@ test("a lead the research calls spam isn't posted, but shows in the daily roll-u
   } finally {
     slack.restore();
   }
+});
+
+test("a lead booked on Claude's size asks the AE to check they work there", () => {
+  const sized = (reason: string) => inboundMessage(lead({ email: "ana@gmail.com", locations: "1-5", reason }));
+  assert.match(sized("claude: brand has 250+ locations (form said 1-5)"), /Personal email: the size is Claude's \(250\+\), the form said 1-5\. Confirm they work at this brand\.$/);
+  assert.match(sized("claude: brand has 6-49 locations (form said 1-5); claude not_fit 0.7: Hotel group."), /Confirm they work at this brand and that it's a restaurant\.$/);
 });

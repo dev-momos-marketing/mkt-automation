@@ -10,12 +10,20 @@
 // 5. Every 30 minutes (cron in wrangler.toml): new Salesforce leads that reps added by hand go
 //    to SLACK_CHANNEL through Beacon. See notify.ts.
 // 6. POST /slack/events: answers @Beacon questions in Slack threads. See ask.ts.
-import { guessRegion, instantRoute, ROUTES, type FormData, type Instant, type IpLocation } from "./route.ts";
+// 7. POST /booked: the booking Zap reports each Google Calendar booking, so the lead's Slack post
+//    says whether they really booked. The 5-minute cron flags leads not booked after 24 hours.
+//    See booking.ts.
+// 9. Leads with no calendar (personal email, 1-5 locations): Beacon emails them one question, reads
+//    the reply with Claude, and sends the AE's calendar link if they qualify. POST /email/inbound
+//    takes the replies from Resend. See followup.ts.
+import { biggerBucket, guessRegion, instantRoute, locationBucket, PERSONAL_EMAIL_BOOKS, ROUTES, type FormData, type Instant, type IpLocation } from "./route.ts";
 import { checkFit, FIT_MIN_CONFIDENCE, type Fit, type Timings } from "./fit.ts";
 import { verifyLead, type ResearchModel, type Verification } from "./verify.ts";
 import { claudeRoute } from "./claude.ts";
 import { inRoundRobin, roundRobinAe } from "./roundrobin.ts";
 import { handleSlackEvents } from "./ask.ts";
+import { checkUnbooked, handleBooking } from "./booking.ts";
+import { claudeReplyClassifier, followUpDigest, followUpOn, handleInboundEmail, readFollowUp, sendFollowUp, type FollowUpEnv } from "./followup.ts";
 import { notifyLeads, type NotifyEnv } from "./notify.ts";
 import { dailyReport, queueResearch, reportInbound, retryResearch, type InboundEnv, type InboundLead } from "./inbound.ts";
 
@@ -23,7 +31,7 @@ import { dailyReport, queueResearch, reportInbound, retryResearch, type InboundE
 export const DAILY_CRON = "0 1 * * *";
 export const RETRY_CRON = "*/5 * * * *";
 
-export interface Env extends NotifyEnv, InboundEnv {
+export interface Env extends NotifyEnv, InboundEnv, FollowUpEnv {
   ANTHROPIC_API_KEY: string;
   ZAPIER_HOOK_URL?: string; // optional: no Zapier, no background research
   JAMES_URL: string;
@@ -72,8 +80,10 @@ export type FitResult = Fit | { icp_fit: "unavailable" | "skipped"; error?: stri
 // no answer in time or a failed check, and 1-5 locations. A missed lead costs more than a demo
 // with a weak one. Claude's answer only labels the lead: the reason goes to Slack and Zapier so
 // the AE knows what to expect.
+// A personal-email follow-up (1-5 locations) is checked too, so a big brand that answered for its
+// own store can still book (see sizeUp). Its reason only changes if it's moved up.
 async function gate(form: FormData, instant: Instant, env: Env, timings: Timings): Promise<{ instant: Instant; fit: FitResult }> {
-  if (instant.status !== "routed") return { instant, fit: { icp_fit: "skipped" } };
+  if (instant.status !== "routed" && instant.status !== "follow_up") return { instant, fit: { icp_fit: "skipped" } };
   // A fast failure (403 Request not allowed, 529 busy) is tried once more inside the same 3 s.
   const deadline = Date.now() + FIT_BUDGET_MS;
   let error = "fit check took too long";
@@ -82,6 +92,7 @@ async function gate(form: FormData, instant: Instant, env: Env, timings: Timings
     if (left < MIN_RETRY_MS) break;
     try {
       const fit = await withTimeout(checkFit(env.ANTHROPIC_API_KEY.trim(), form, left, timings, claudeRoute(env)), left, "fit check took too long");
+      if (instant.status === "follow_up") return { instant, fit };
       if (fit.icp_fit === "fit" && fit.confidence >= FIT_MIN_CONFIDENCE) return { instant, fit };
       return { instant: { ...instant, reason: `claude ${fit.icp_fit} ${fit.confidence}: ${fit.reason}` }, fit };
     } catch (err) {
@@ -89,7 +100,23 @@ async function gate(form: FormData, instant: Instant, env: Env, timings: Timings
       console.log(JSON.stringify({ fit_attempt: attempt + 1, error }));
     }
   }
-  return { instant: { ...instant, reason: "fit check unavailable" }, fit: { icp_fit: "unavailable", error } };
+  const reason = instant.status === "follow_up" ? instant.reason : "fit check unavailable";
+  return { instant: { ...instant, reason }, fit: { icp_fit: "unavailable", error } };
+}
+
+// The lead's size: the form's answer, or Claude's size for the brand when Claude knows it's bigger.
+export const leadSize = (form: FormData, fit: FitResult): string =>
+  biggerBucket(String(form.locations ?? ""), "brand_locations" in fit ? fit.brand_locations : "unknown");
+
+// A personal-email follow-up whose brand Claude knows is 6+ locations books a demo after all.
+// The reason keeps Claude's doubt about the company (maybe / not_fit), so the Slack post can
+// still ask the AE to check they're a restaurant.
+function sizeUp(instant: Instant, form: FormData, size: string, fit: FitResult): Instant {
+  if (instant.status !== "follow_up" || !PERSONAL_EMAIL_BOOKS.includes(size)) return instant;
+  const said = locationBucket(form.locations) || "no answer";
+  const unsure = "confidence" in fit && (fit.icp_fit !== "fit" || fit.confidence < FIT_MIN_CONFIDENCE);
+  const doubt = unsure ? `; claude ${fit.icp_fit} ${fit.confidence}: ${fit.reason}` : "";
+  return { ...instant, status: "routed", reason: `claude: brand has ${size} locations (form said ${said})${doubt}` };
 }
 
 // True when this IP has sent more than the limit in wrangler.toml. Fails open if the limiter is missing or errors.
@@ -110,6 +137,14 @@ function testTimezone(pageUrl: unknown): string | null {
   } catch {
     return null;
   }
+}
+
+// Why this lead takes a turn in the round robin, or null to keep the region's AE.
+// Big brands (routed only) and unclear regions (routed, or a follow-up that still needs an AE).
+function rrReason(instant: Instant, size: string, regionUnclear: boolean): Instant["roundRobinReason"] | null {
+  if (instant.status === "routed" && inRoundRobin(size)) return "50+ locations";
+  if (regionUnclear && (instant.status === "routed" || instant.status === "follow_up")) return "region unclear";
+  return null;
 }
 
 function urlFor(instant: Instant, env: Env): string {
@@ -142,6 +177,8 @@ export function zapierPayload(form: FormData, instant: Instant, url: string, fit
       // Claude may place the company somewhere else than the form did. Worth a look in Slack.
       region_mismatch: !!v && v.region !== "unknown" && v.region !== instant.region,
       round_robin: !!instant.roundRobin,
+      // "50+ locations" or "region unclear". Empty when the region's AE got the lead.
+      round_robin_reason: instant.roundRobinReason ?? "",
     },
     fit,
     verification: v ?? { verdict: "unavailable", error: error ?? "" },
@@ -212,6 +249,7 @@ async function afterAnswer(form: FormData, instant: Instant, url: string, fit: F
     ae: payload.routing.ae,
     region: instant.region,
     roundRobin: !!instant.roundRobin,
+    roundRobinReason: instant.roundRobinReason,
     fit: { icp_fit: fit.icp_fit, confidence: "confidence" in fit ? fit.confidence : undefined },
     research: v ? { ...v } : { verdict: "unavailable", error: error ?? (instant.status === "spam" ? "skipped for spam" : "") },
     utm: { source: payload.utm.utm_source, campaign: payload.utm.utm_campaign },
@@ -220,10 +258,14 @@ async function afterAnswer(form: FormData, instant: Instant, url: string, fit: F
   // Research failed on a lead that gets posted: post now, marked pending, and retry from the cron.
   const retry = !v && (instant.status === "routed" || instant.status === "follow_up") && !!env.LEADS?.list && !!env.INBOUND_SLACK_CHANNEL;
   if (retry) lead.research = { verdict: "pending", error };
+  // No calendar for this lead: Beacon emails them, unless the research calls it spam or they were
+  // already asked in the last 14 days. Decided before the post, so the post can say so.
+  lead.aiEmail = lead.status === "follow_up" && lead.research.verdict !== "spam" && followUpOn(env) && !(await readFollowUp(env.LEADS, lead.email));
   const posted = await reportInbound(lead, env);
   if (retry && posted.posted === "lead" && posted.ts && posted.channel) {
     await queueResearch(env, { lead, form: form as Record<string, unknown>, instant: instant as unknown as Record<string, unknown>, channel: posted.channel, ts: posted.ts });
   }
+  if (lead.aiEmail) await sendFollowUp(env, lead, { channel: posted.channel, ts: posted.ts });
 }
 
 // One research try for the retry cron, with the full 25 s.
@@ -241,11 +283,19 @@ export default {
     const job: Promise<unknown> =
       event.cron === DAILY_CRON ? dailyReport(when, env) : event.cron === RETRY_CRON ? retryResearch(env, researcher(env), when.getTime()) : notifyLeads(when, env);
     ctx.waitUntil(job.catch((err) => console.error(`${name} failed`, err instanceof Error ? err.message : err)));
+    // The daily list of Beacon's email follow-ups rides on the daily cron.
+    if (event.cron === DAILY_CRON) ctx.waitUntil(followUpDigest(env, when).catch((err) => console.error("follow-up digest failed", err instanceof Error ? err.message : err)));
+    // The 24-hour "not booked" check rides on the 5-minute cron.
+    if (event.cron === RETRY_CRON) ctx.waitUntil(checkUnbooked(env, when.getTime()).catch((err) => console.error("booking check failed", err instanceof Error ? err.message : err)));
   },
 
   async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
     // Slack events (@Beacon questions) have their own path and their own checks.
     if (new URL(req.url).pathname === "/slack/events" && req.method === "POST") return handleSlackEvents(req, env, ctx, claudeRoute(env));
+    // Replies to Beacon's follow-up emails, from Resend, with their own signature.
+    if (new URL(req.url).pathname === "/email/inbound" && req.method === "POST") return handleInboundEmail(req, env, claudeReplyClassifier(env.ANTHROPIC_API_KEY.trim(), claudeRoute(env)));
+    // Bookings from the Zap, with their own secret.
+    if (new URL(req.url).pathname === "/booked" && req.method === "POST") return handleBooking(req, env);
     const headers = cors(req, env);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers });
     if (req.method !== "POST") return new Response("POST only", { status: 405, headers });
@@ -274,21 +324,33 @@ export default {
     const started = Date.now();
     const timings: Timings = { claude_ms: 0 };
     // 1. Spam (instantRoute). 2. Claude's ICP check (gate): only a confident not-fit is turned away.
-    // 3. Region: if the visitor's clues weren't enough, guess it so every booking has an AE.
+    // 3. Region: if the visitor's clues weren't enough, try their IP location. If that doesn't
+    //    settle it either, the region stays unknown and step 4 takes turns between the AEs.
     const ip: IpLocation = { country: cf.country, regionCode: cf.regionCode };
     const gated = await gate(form, instantRoute(form, ip), env, timings);
     const fit = gated.fit;
-    let instant: Instant = gated.instant;
+    // 1b. Size: Claude may know the brand is bigger than the form says. A Gmail lead from a big
+    //     brand then books, and a big brand joins the round robin.
+    const size = leadSize(form, fit);
+    let instant: Instant = sizeUp(gated.instant, form, size, fit);
+    let regionUnclear = false;
     if (instant.status !== "spam" && !instant.regionSure) {
-      const region = guessRegion(String(form.country ?? ""), ip, "hq_region" in fit ? fit.hq_region : "unknown");
-      instant = { ...instant, region, ae: instant.ae ? ROUTES[region] : null };
+      const region = guessRegion(String(form.country ?? ""), ip);
+      if (region) instant = { ...instant, region, ae: instant.ae ? ROUTES[region] : null };
+      else {
+        // Jill stays as the backup AE in case the round robin can't run (no KV store).
+        instant = { ...instant, region: "unknown", ae: instant.ae ? ROUTES.unknown : null };
+        regionUnclear = true;
+      }
     }
-    // 4. Big brands (50+ locations) take turns between Jill and James, whatever the region.
+    // 4. Round robin between Jill and James: big brands (50+ locations) whatever the region, and
+    //    any lead whose region is unclear, so neither AE gets those by default.
+    const why = rrReason(instant, size, regionUnclear);
     let roundRobin = false;
-    if (instant.status === "routed" && inRoundRobin(form.locations)) {
+    if (why) {
       const ae = await roundRobinAe(env.LEADS, String(form.email ?? ""));
       if (ae) {
-        instant = { ...instant, ae, roundRobin: true };
+        instant = { ...instant, ae, roundRobin: true, roundRobinReason: why };
         roundRobin = true;
       }
     }
@@ -298,8 +360,8 @@ export default {
       company: form.company, status: instant.status, reason: instant.reason, region: instant.region,
       // Why this region: what the form said and where Cloudflare thinks the visitor is.
       form_country: form.country, timezone: form.timezone, ip_country: cf.country ?? null, ip_region: cf.regionCode ?? null,
-      region_guessed: !instant.regionSure, round_robin: roundRobin,
-      ae: instant.ae, icp_fit: fit.icp_fit, confidence: "confidence" in fit ? fit.confidence : null,
+      region_guessed: !instant.regionSure, round_robin: roundRobin, round_robin_reason: instant.roundRobinReason ?? null,
+      form_locations: form.locations ?? null, size, ae: instant.ae, icp_fit: fit.icp_fit, confidence: "confidence" in fit ? fit.confidence : null,
       fit_reason: "reason" in fit ? fit.reason : null, fit_error: "error" in fit ? fit.error : null,
       total_ms: Date.now() - started, ...timings,
     }));

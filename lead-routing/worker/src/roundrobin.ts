@@ -1,5 +1,8 @@
-// Round robin for big brands: a lead that picks 50-249 or 250+ locations goes to Jill and James
-// in turn, whatever the region. Everyone else keeps the region's AE (route.ts).
+// Round robin: Jill and James take turns on two kinds of lead (index.ts decides which):
+// - big brands: 50-249 or 250+ locations, whatever the region
+// - unclear region: the form, time zone and IP don't say where the visitor is (for example a
+//   US lead browsing from Vietnam), so neither AE gets those by default
+// Everyone else keeps the region's AE (route.ts). Both kinds share one turn.
 //
 // The same email within 30 days goes back to the AE it got before, so a repeat submission never
 // lands with the other AE. State lives in the LEADS KV store; without it, the region's AE is kept.

@@ -83,7 +83,7 @@ The Worker decides in a fixed priority order: **spam → ICP → region**. A lea
    - the email is invalid
    - the email is on the throwaway list (mailinator, yopmail, 10minutemail, etc.)
 3. **ICP check.** Claude Haiku 5.5 (max 3 s) answers fit, maybe or not_fit with a confidence score (see section 5). Nothing stops here: every lead that isn't spam continues, 1–5 locations and not-fits included. The answer only labels the lead for the AE.
-4. **Region → AE.** Country plus browser time zone, with Cloudflare's IP lookup as a backup (see section 4). **Every booked lead gets an AE.** If those clues don't settle the region (e.g. country "Other" with no usable time zone, or a US lead whose computer is on a non-US time zone), the Worker guesses it in this order: the visitor's IP location (country, and the state in North America), then Claude's guess of the company's HQ (`hq_region` from the ICP check), then East (Jill). Guessed regions are flagged `routing.region_guessed = true`.
+4. **Region → AE.** Country plus browser time zone, with Cloudflare's IP lookup as a backup (see section 4). **Every booked lead gets an AE.** If those clues don't settle the region (e.g. country "Other" with no usable time zone, or a US lead whose computer is on a non-US time zone), the Worker tries the visitor's IP location (country, and the state in North America). If that doesn't settle it either, the region is `unknown` and Jill and James take turns (round robin, `routing.round_robin_reason = "region unclear"`). Guessed regions are flagged `routing.region_guessed = true`. Since Dec 2026, Claude's guess of the company's HQ (`hq_region`) no longer picks the AE, and an unclear lead no longer defaults to Jill.
 5. **Answer.** The Worker returns one URL:
    - **Jill:** `https://calendar.app.google/RgDyFpMoE46wfyFv9`
    - **James:** `https://calendar.app.google/LxFWWodxZMcd957n6`
@@ -112,7 +112,7 @@ The Worker decides in a fixed priority order: **spam → ICP → region**. A lea
 | All of Europe, the Middle East, Africa, the Caucasus and Central Asia (e.g. UK, Germany, UAE, Saudi, Turkey, Kenya, South Africa, Kazakhstan) | Country | emea | **Jill** |
 | All of Asia-Pacific and South Asia (e.g. Australia, NZ, Singapore, Japan, Korea, HK, China, India, Pakistan, Pacific islands) | Country | apac | **James** |
 | Latin America and the Caribbean (e.g. Brazil, Colombia, Argentina, Puerto Rico) | Browser time zone: Pacific/Mountain → West, any other `America/…` zone → East | us_west / us_east | James / Jill |
-| "Other" | Guessed from the time zone (America/West, America/other, Europe/Africa/Middle East, Asia/Australia/Pacific), then the IP | — | — |
+| "Other" | Guessed from the time zone (America/West, America/other, Europe/Africa/Middle East, Asia/Australia/Pacific), then the IP. Still unclear: round robin | — | — |
 | Anything unknown | Default | unknown | **Jill** |
 
 - To change who gets which region, edit `ROUTES` in `worker/src/route.ts`.
@@ -188,7 +188,7 @@ Runs only when the `ZAPIER_HOOK_URL` secret is set, and is skipped for spam.
 ```json
 {
   "lead": { "first_name": "", "last_name": "", "email": "", "company": "", "job_title": "", "country": "", "locations": "" },
-  "routing": { "status": "routed | follow_up | not_fit | spam", "reason": "ok", "ae": "James | Jill", "region": "us_west | us_east | emea | apac | unknown", "region_guessed": false, "redirect_url": "", "region_mismatch": false },
+  "routing": { "status": "routed | follow_up | not_fit | spam", "reason": "ok", "ae": "James | Jill", "region": "us_west | us_east | emea | apac | unknown", "region_guessed": false, "redirect_url": "", "region_mismatch": false, "round_robin": false, "round_robin_reason": "50+ locations | region unclear | (empty)" },
   "fit": { "icp_fit": "fit | maybe | not_fit | unavailable | skipped", "confidence": 0.9, "reason": "" },
   "verification": { "verdict": "verified | suspicious | spam | unavailable", "icp_fit": "", "confidence": 0.92, "company_name": "", "company_website": "", "industry": "", "locations_claimed": "", "locations_found": "", "hq_country": "", "region": "", "person_matches_company": true, "red_flags": [], "summary": "", "sources": [] },
   "utm": { "utm_source": "", "utm_medium": "", "utm_campaign": "", "utm_term": "", "utm_content": "", "utm_channel": "", "gclid_c": "" },
@@ -301,7 +301,7 @@ _Source: {{utm__utm_source}} / {{utm__utm_campaign}}_
 - `ANTHROPIC_API_KEY`: required
 - `ZAPIER_HOOK_URL`: turns on research and the Zapier hand-off
 
-**Log line per lead** (no names or emails): company, status, reason, region, form_country, timezone, ip_country, ip_region, region_guessed, ae, icp_fit, confidence, fit_reason, fit_error, total_ms, claude_ms.
+**Log line per lead** (no names or emails): company, status, reason, region, form_country, timezone, ip_country, ip_region, region_guessed, round_robin, round_robin_reason, ae, icp_fit, confidence, fit_reason, fit_error, total_ms, claude_ms.
 
 **Reply to the form:** `{ url, ae, region }`. The form only uses `url`. It prints `[Momos form] routed to …` in the browser console for testing.
 
@@ -417,7 +417,10 @@ Worker changes go live when pushed to `main`. Form changes go live when pasted i
 | Restaurant marketing agencies count as maybe | They can be customers managing several brands. |
 | Software vendors to restaurants count as not-fit | They're vendors or competitors, not customers. |
 | Popup instead of a thank-you page | Keeps people on the site, and no extra page to maintain. |
-| Booking-detection Zap not built | Not needed for now. |
+| Brand size from Claude, and "in total" on the form (Dec 2026) | Leads answered 1-5 for their own store and turned out to be 250+ brands. The form now asks for the whole brand, and Claude's known size for the brand can move a lead up (never down). |
+| Unclear regions take turns between Jill and James (Dec 2026) | Defaulting them to Jill (and letting Claude's HQ guess pick the coast) caused arguments over who should get a lead. Turns are fair and easy to explain. |
+| AI email follow-up for personal emails with 1-5 locations (Dec 2026) | There is no SDR. Turning these leads away lost big brands, and sending them all to a calendar fills AE calendars with junk. Beacon emails one question, and sends the calendar only when the reply shows a real brand. See README, AI email follow-up. |
+| Booking tracking through a Zap (Dec 2026) | AEs couldn't tell if a lead booked: the post said "Demo is booked." as soon as the lead saw the calendar. Now a Zap reports each Google Calendar event to the Worker's `/booked` path, and the post says ⏳ / ✅ / ❌ / 🚫. See README, Booking tracking. |
 | Research on Haiku instead of Opus | About 85% cheaper. The AE summary is a quick check, not a deep dossier. Switch back with one setting if summaries get worse. |
 
 ---
