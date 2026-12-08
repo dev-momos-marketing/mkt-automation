@@ -297,10 +297,16 @@ test("1-5 locations go through the ICP check like everyone else", async () => {
   assert.equal(turned.json.url, env.JAMES_URL);
 });
 
+// A KV store for the round robin's turn.
+const kvStore = () => {
+  const store = new Map<string, string>();
+  return { get: async (k: string) => store.get(k) ?? null, put: async (k: string, v: string) => void store.set(k, v) };
+};
+
 test("?tz= on the page URL overrides the browser time zone (for testing)", async () => {
   const fromVietnam = { ...form, country: "US", timezone: "Asia/Ho_Chi_Minh" };
-  // No ?tz: the coast is guessed from the company's HQ, which fitOk says is us_west.
-  assert.equal((await run(fromVietnam, claudeOk)).json.url, env.JAMES_URL);
+  // No ?tz and no IP clue: the coast is unclear. Without a KV store there's no round robin, so Jill is the backup.
+  assert.equal((await run(fromVietnam, claudeOk)).json.url, env.JILL_URL);
   const west = { ...fromVietnam, pageUrl: "https://www.momos.com/get-started-new?tz=America/Los_Angeles" };
   assert.equal((await run(west, claudeOk)).json.url, env.JAMES_URL);
   const east = { ...fromVietnam, pageUrl: "https://www.momos.com/get-started-new?tz=America/New_York" };
@@ -318,35 +324,52 @@ test("more than 5 submissions a minute from one IP get the popup, with no Claude
   assert.equal(sixth.fitCalls.length, 0);
 });
 
-test("a confident fit is always routed: an unclear region is guessed from the IP, then the company's HQ", async () => {
+test("an unclear region is guessed from the IP, then Jill and James take turns", async () => {
   const unclear = { ...form, country: "OTHER", timezone: "" };
-  const fitIn = (hq_region: string) => ({ fit: () => claudeJson("claude-haiku-5-5", { ...fitOk, hq_region }) });
+  const withKv = { ...env, LEADS: kvStore() } as Env;
 
-  // The visitor's IP is in Australia: APAC, James.
-  let r = await run(unclear, claudeOk, { ...fitIn("emea"), cf: { country: "AU" } });
+  // The visitor's IP is in Australia: APAC, James. No round robin.
+  let r = await run(unclear, claudeOk, { cf: { country: "AU" }, env: withKv });
   assert.equal(r.json.url, env.JAMES_URL);
   assert.equal(r.sent[0].routing.region_guessed, true);
+  assert.equal(r.sent[0].routing.round_robin, false);
 
-  // No IP clue: Claude's HQ guess decides. A UK-based company goes to Jill.
-  r = await run(unclear, claudeOk, fitIn("emea"));
+  // No IP clue: round robin, whatever Claude thinks of the company's HQ. Jill first, then James.
+  r = await run({ ...unclear, email: "a@one.com" }, claudeOk, { fit: () => claudeJson("claude-haiku-5-5", { ...fitOk, hq_region: "emea" }), env: withKv });
   assert.equal(r.json.url, env.JILL_URL);
-  assert.equal(r.sent[0].routing.region, "emea");
+  assert.equal(r.sent[0].routing.region, "unknown");
+  assert.equal(r.sent[0].routing.round_robin, true);
+  assert.equal(r.sent[0].routing.round_robin_reason, "region unclear");
+  r = await run({ ...unclear, email: "b@two.com" }, claudeOk, { env: withKv });
+  assert.equal(r.json.url, env.JAMES_URL);
+  assert.equal(r.sent[0].routing.status, "routed");
 
-  // Nothing at all to go on: still routed, to Jill.
-  r = await run(unclear, claudeOk, fitIn("unknown"));
+  // No KV store: no round robin, Jill is the backup so the lead is still routed.
+  r = await run(unclear, claudeOk);
   assert.equal(r.json.url, env.JILL_URL);
   assert.equal(r.sent[0].routing.status, "routed");
 });
 
-test("US lead from outside North America: the company's HQ picks the coast", async () => {
+test("US lead browsing from Vietnam: the coast is unclear, so Jill and James take turns", async () => {
   const fromVietnam = { ...form, country: "US", timezone: "Asia/Ho_Chi_Minh" };
-  const west = await run(fromVietnam, claudeOk, { fit: () => claudeJson("claude-haiku-5-5", { ...fitOk, hq_region: "us_west" }), cf: { country: "VN" } });
-  assert.equal(west.json.url, env.JAMES_URL);
-  const east = await run(fromVietnam, claudeOk, { fit: () => claudeJson("claude-haiku-5-5", { ...fitOk, hq_region: "us_east" }), cf: { country: "VN" } });
-  assert.equal(east.json.url, env.JILL_URL);
-  // A US state from the IP (VPN to California) beats the HQ guess.
-  const vpn = await run(fromVietnam, claudeOk, { fit: () => claudeJson("claude-haiku-5-5", { ...fitOk, hq_region: "us_east" }), cf: { country: "US", regionCode: "CA" } });
+  const withKv = { ...env, LEADS: kvStore() } as Env;
+  const first = await run({ ...fromVietnam, email: "a@one.com" }, claudeOk, { cf: { country: "VN" }, env: withKv });
+  const second = await run({ ...fromVietnam, email: "b@two.com" }, claudeOk, { cf: { country: "VN" }, env: withKv });
+  assert.deepEqual([first.json.url, second.json.url], [env.JILL_URL, env.JAMES_URL]);
+  assert.equal(second.sent[0].routing.round_robin_reason, "region unclear");
+  // A US state from the IP (VPN to California) settles the coast: James, no round robin.
+  const vpn = await run({ ...fromVietnam, email: "c@three.com" }, claudeOk, { cf: { country: "US", regionCode: "CA" }, env: withKv });
   assert.equal(vpn.json.url, env.JAMES_URL);
+  assert.equal(vpn.sent[0].routing.round_robin, false);
+});
+
+test("a personal-email follow-up with an unclear region also takes a turn", async () => {
+  const withKv = { ...env, LEADS: kvStore() } as Env;
+  const gmail = { ...form, email: "sam@gmail.com", locations: "1-5", country: "OTHER", timezone: "" };
+  const a = await run(gmail, claudeOk, { env: withKv });
+  const b = await run({ ...gmail, email: "pat@gmail.com" }, claudeOk, { env: withKv });
+  assert.equal(a.json.url, env.NOT_FIT_URL);
+  assert.deepEqual([a.sent[0].routing.status, a.sent[0].routing.ae, b.sent[0].routing.ae], ["follow_up", "Jill", "James"]);
 });
 
 test("spam is decided before anything else: no Claude, no region", async () => {

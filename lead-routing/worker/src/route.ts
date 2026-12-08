@@ -30,8 +30,9 @@ export type Instant = {
   // The Worker then guesses it (guessRegion) once Claude's ICP check is back.
   regionSure: boolean;
   ae: AEKey | null;
-  // True when Jill and James took turns on this lead (50+ locations, roundrobin.ts).
+  // True when Jill and James took turns on this lead (roundrobin.ts), and why.
   roundRobin?: boolean;
+  roundRobinReason?: "50+ locations" | "region unclear";
 };
 
 // Region -> AE
@@ -161,18 +162,17 @@ function regionFromZone(timezone: string): Region | null {
   return null;
 }
 
-// Best guess when locate() wasn't sure, so a confident ICP fit is always routed.
-// Order: where the visitor's IP is, then where Claude thinks the company is based, then East (Jill).
-export function guessRegion(country = "", ip: IpLocation = {}, companyRegion: Region = "unknown"): Region {
+// Second try when locate() wasn't sure: the visitor's IP location only. Null when the IP doesn't
+// settle it either: the Worker then takes turns between Jill and James (round robin in index.ts),
+// so an unclear lead never goes to one AE by default.
+export function guessRegion(country = "", ip: IpLocation = {}): Region | null {
   const c = country.toUpperCase();
   const ipCountry = (ip.country ?? "").toUpperCase();
-  const companyCoast = companyRegion === "us_west" || companyRegion === "us_east" ? companyRegion : null;
-  // They said North America: only the coast is in question.
-  if (NORTH_AMERICA.has(c)) return westFromIp(ip) ?? companyCoast ?? "us_east";
-  if (NORTH_AMERICA.has(ipCountry)) return westFromIp(ip) ?? companyCoast ?? "us_east";
+  // They said North America, or the IP is there: only a US/Canada/Mexico state settles the coast.
+  if (NORTH_AMERICA.has(c) || NORTH_AMERICA.has(ipCountry)) return westFromIp(ip);
   if (EMEA.has(ipCountry)) return "emea";
   if (APAC.has(ipCountry)) return "apac";
-  return companyRegion !== "unknown" ? companyRegion : "us_east";
+  return null;
 }
 
 // The checks that need no AI, in priority order: spam first, then a personal email under 6 locations,

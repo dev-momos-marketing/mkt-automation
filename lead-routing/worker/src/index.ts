@@ -116,6 +116,14 @@ function testTimezone(pageUrl: unknown): string | null {
   }
 }
 
+// Why this lead takes a turn in the round robin, or null to keep the region's AE.
+// Big brands (routed only) and unclear regions (routed, or a follow-up that still needs an AE).
+function rrReason(instant: Instant, form: FormData, regionUnclear: boolean): Instant["roundRobinReason"] | null {
+  if (instant.status === "routed" && inRoundRobin(form.locations)) return "50+ locations";
+  if (regionUnclear && (instant.status === "routed" || instant.status === "follow_up")) return "region unclear";
+  return null;
+}
+
 function urlFor(instant: Instant, env: Env): string {
   if (instant.status !== "routed") return env.NOT_FIT_URL;
   if (instant.ae === "james") return env.JAMES_URL;
@@ -146,6 +154,8 @@ export function zapierPayload(form: FormData, instant: Instant, url: string, fit
       // Claude may place the company somewhere else than the form did. Worth a look in Slack.
       region_mismatch: !!v && v.region !== "unknown" && v.region !== instant.region,
       round_robin: !!instant.roundRobin,
+      // "50+ locations" or "region unclear". Empty when the region's AE got the lead.
+      round_robin_reason: instant.roundRobinReason ?? "",
     },
     fit,
     verification: v ?? { verdict: "unavailable", error: error ?? "" },
@@ -282,21 +292,30 @@ export default {
     const started = Date.now();
     const timings: Timings = { claude_ms: 0 };
     // 1. Spam (instantRoute). 2. Claude's ICP check (gate): only a confident not-fit is turned away.
-    // 3. Region: if the visitor's clues weren't enough, guess it so every booking has an AE.
+    // 3. Region: if the visitor's clues weren't enough, try their IP location. If that doesn't
+    //    settle it either, the region stays unknown and step 4 takes turns between the AEs.
     const ip: IpLocation = { country: cf.country, regionCode: cf.regionCode };
     const gated = await gate(form, instantRoute(form, ip), env, timings);
     const fit = gated.fit;
     let instant: Instant = gated.instant;
+    let regionUnclear = false;
     if (instant.status !== "spam" && !instant.regionSure) {
-      const region = guessRegion(String(form.country ?? ""), ip, "hq_region" in fit ? fit.hq_region : "unknown");
-      instant = { ...instant, region, ae: instant.ae ? ROUTES[region] : null };
+      const region = guessRegion(String(form.country ?? ""), ip);
+      if (region) instant = { ...instant, region, ae: instant.ae ? ROUTES[region] : null };
+      else {
+        // Jill stays as the backup AE in case the round robin can't run (no KV store).
+        instant = { ...instant, region: "unknown", ae: instant.ae ? ROUTES.unknown : null };
+        regionUnclear = true;
+      }
     }
-    // 4. Big brands (50+ locations) take turns between Jill and James, whatever the region.
+    // 4. Round robin between Jill and James: big brands (50+ locations) whatever the region, and
+    //    any lead whose region is unclear, so neither AE gets those by default.
+    const why = rrReason(instant, form, regionUnclear);
     let roundRobin = false;
-    if (instant.status === "routed" && inRoundRobin(form.locations)) {
+    if (why) {
       const ae = await roundRobinAe(env.LEADS, String(form.email ?? ""));
       if (ae) {
-        instant = { ...instant, ae, roundRobin: true };
+        instant = { ...instant, ae, roundRobin: true, roundRobinReason: why };
         roundRobin = true;
       }
     }
@@ -306,7 +325,7 @@ export default {
       company: form.company, status: instant.status, reason: instant.reason, region: instant.region,
       // Why this region: what the form said and where Cloudflare thinks the visitor is.
       form_country: form.country, timezone: form.timezone, ip_country: cf.country ?? null, ip_region: cf.regionCode ?? null,
-      region_guessed: !instant.regionSure, round_robin: roundRobin,
+      region_guessed: !instant.regionSure, round_robin: roundRobin, round_robin_reason: instant.roundRobinReason ?? null,
       ae: instant.ae, icp_fit: fit.icp_fit, confidence: "confidence" in fit ? fit.confidence : null,
       fit_reason: "reason" in fit ? fit.reason : null, fit_error: "error" in fit ? fit.error : null,
       total_ms: Date.now() - started, ...timings,

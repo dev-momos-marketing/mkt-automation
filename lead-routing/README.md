@@ -27,11 +27,15 @@ Framer form ──► Cloudflare Worker
 | Australia, NZ, Southeast Asia, Japan, Korea, HK, India | APAC | James |
 | "Other" | guessed from time zone | |
 
-The form has no State field. West vs East comes from the visitor's browser time zone. If that is missing or not a North American one (someone travelling, odd browser settings), the Worker uses the state Cloudflare finds from their IP address.
+The form has no State field. West vs East comes from the visitor's browser time zone. If that is missing or not a North American one (someone travelling, odd browser settings), the Worker uses the state Cloudflare finds from their IP address. If that doesn't settle it either (for example a US lead browsing from Vietnam), Jill and James take turns (see round robin below).
 
 To change who gets which region, edit `ROUTES` in `worker/src/route.ts`.
 
-**Round robin for big brands:** a lead that picks **50-249** or **250+** locations goes to Jill and James in turn, whatever the region. The same email within 30 days goes back to the AE it got before. Leads with 1-5 or 6-49 locations keep region routing. The turn is kept in the `LEADS` KV store; if it's missing or fails, the region's AE is used. Each lead's log line shows `round_robin: true` when it applied. Code: `worker/src/roundrobin.ts` (`ROUND_ROBIN_BUCKETS` and `ROUND_ROBIN_AES`).
+**Round robin:** Jill and James take turns on two kinds of lead, sharing one turn:
+- **Big brands:** a lead that picks **50-249** or **250+** locations, whatever the region.
+- **Unclear region** (Dec 2026): the form, time zone and IP don't say where the visitor is, for example a US lead browsing from Vietnam. Before, these defaulted to Jill. A personal-email follow-up with an unclear region takes a turn too, so the follow-up is shared.
+
+ The same email within 30 days goes back to the AE it got before. Leads with 1-5 or 6-49 locations keep region routing. The turn is kept in the `LEADS` KV store; if it's missing or fails, the region's AE is used. Each lead's log line shows `round_robin: true` and `round_robin_reason` (`50+ locations` or `region unclear`) when it applied. Zapier gets `routing.round_robin_reason` too. Code: `worker/src/roundrobin.ts` (`ROUND_ROBIN_BUCKETS` and `ROUND_ROBIN_AES`).
 
 ## ICP check
 
@@ -39,7 +43,7 @@ Before answering the form, the Worker asks Claude Haiku 5.5 whether the lead is 
 
 - Every lead that isn't spam gets their AE's calendar (`status: routed`), whatever the location count and whatever Claude answers. Spam gets the thank-you popup (`status: spam`).
 - Exception: a personal email books only with 6+ locations. It counts as personal when the domain is a free provider: Gmail, Outlook/Hotmail/Live, Yahoo, iCloud, Proton, AOL and about 50 more, including country versions such as `yahoo.co.uk` or `hotmail.com.au` (`FREE_EMAIL` and `FREE_EMAIL_FAMILY` in `worker/src/route.ts`). Only the answers `6-49`, `50-249` and `250+` book (spaces and long dashes are ignored). Anything else, `1-5`, blank or an odd value, gets the thank-you popup (`status: follow_up`, reason `personal email, 1-5 locations`). The lead still goes to Salesforce and Slack, and the post tells the region's AE to email them, with "Email them today" when the research finds 6+ locations anyway. Spam is checked first, so a junk Gmail is still spam. The rule is `PERSONAL_EMAIL_BOOKS` in `worker/src/route.ts`.
-- The order is always **spam → ICP → region**. Every booking has an AE: if the country, time zone and IP don't settle the region, it's guessed from the IP country, then Claude's guess of the company's HQ, then East (Jill).
+- The order is always **spam → ICP → region**. Every booking has an AE: if the country and time zone don't settle the region, the IP location is tried (country, and the state in North America). If that doesn't settle it either, the region is `unknown` and Jill and James take turns. Claude's guess of the company's HQ no longer picks the AE.
 - A `maybe`, a low-confidence answer, or Claude over 3 seconds or failing still books the calendar. `routing.reason` says why (for example `claude maybe 0.6: size unclear` or `fit check unavailable`), so the AE can see it in Slack.
 
 Obvious spam (filled honeypot, form filled in under 2 seconds, bad or throwaway email) never reaches Claude.
