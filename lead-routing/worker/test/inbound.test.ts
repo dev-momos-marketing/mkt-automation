@@ -116,7 +116,7 @@ test("spam and not-fits are counted but not posted", async () => {
     await reportInbound(lead({ fit: { icp_fit: "unavailable" }, research: { verdict: "unavailable" }, salesforce: { ok: false, error: "x" } }), env, now);
     assert.equal(slack.posts.length, 1);
     const day = JSON.parse(LEADS.store.get("day:2026-11-10")!);
-    assert.deepEqual(day, { submissions: 3, spam: 1, zapier_errors: 1, claude_failures: 2, not_fit: [{ company: "Toast", reason: "POS vendor" }] });
+    assert.deepEqual(day, { submissions: 3, spam: 1, zapier_errors: 1, claude_failures: 2, not_fit: [{ company: "Toast", reason: "POS vendor" }], by_ae: { Jill: { routed: 1, follow_up: 0, turn_size: 0, turn_unclear: 0 } } });
   } finally {
     slack.restore();
   }

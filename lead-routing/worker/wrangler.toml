@@ -38,6 +38,8 @@ AE_SLACK = ""
 # Who gets the daily check (src/inbound.ts) as a Beacon DM: Slack member IDs or emails, comma
 # separated. Empty: it goes to the inbound channel.
 DAILY_REPORT_TO = ""
+# Where the Monday lead split goes (src/weekly.ts): a channel ID (C...). Empty: the inbound channel.
+WEEKLY_REPORT_CHANNEL = ""
 
 # Repeat submissions (7 days) and the daily counts for the health check. Cloudflare creates the
 # store on the first deploy (no id needed here).
@@ -48,8 +50,10 @@ binding = "LEADS"
 [triggers]
 # "*/30 * * * *": the lead notifier. If you change it, change WINDOW_MS in src/notify.ts to match.
 # "0 1 * * *": the daily health check and turned-away roll-up (DAILY_CRON in src/index.ts).
-# "*/5 * * * *": research retries for leads Claude couldn't research in time (RETRY_CRON).
-crons = ["*/30 * * * *", "0 1 * * *", "*/5 * * * *"]
+# "*/5 * * * *": research retries for leads Claude couldn't research in time (RETRY_CRON), and the
+#   24-hour "not booked" check (src/booking.ts).
+# "0 13 * * 1": Mondays 13:00 UTC, the weekly lead split (WEEKLY_CRON, src/weekly.ts).
+crons = ["*/30 * * * *", "0 1 * * *", "*/5 * * * *", "0 13 * * 1"]
 
 # At most 5 form submissions a minute from one IP address. Extra ones get the popup without
 # calling Claude or Zapier, so a bot can't flood Slack and Salesforce.

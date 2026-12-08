@@ -73,7 +73,8 @@ export type InboundLead = {
   reason: string;
   ae: string; // James, Jill or ""
   region: string;
-  roundRobin?: boolean; // 50+ locations: Jill and James take turns
+  roundRobin?: boolean; // Jill and James took turns on this lead
+  roundRobinReason?: string; // "50+ locations" or "region unclear"
   fit: { icp_fit: string; confidence?: number };
   research: {
     verdict: string; // verified | suspicious | spam | unavailable | pending (being retried)
@@ -99,7 +100,13 @@ export type DayStats = {
   zapier_errors: number;
   claude_failures: number;
   not_fit: { company: string; reason: string }[];
+  // Leads each AE got that day, for the weekly split (weekly.ts). Missing on days before Dec 2026.
+  by_ae?: Record<string, AeDay>;
 };
+
+// routed: sent to the AE's calendar. follow_up: the AE emails them (personal email, 1-5 locations).
+// turn_size / turn_unclear: how many of those came by round robin, and why.
+export type AeDay = { routed: number; follow_up: number; turn_size: number; turn_unclear: number };
 
 const REPEAT_TTL_S = 7 * 24 * 3600;
 const DAY_TTL_S = 14 * 24 * 3600;
@@ -282,7 +289,7 @@ export async function findSlackMembers(token: string, text: string): Promise<{ i
 
 export const dayKey = (d: Date) => `day:${d.toISOString().slice(0, 10)}`;
 
-async function readDay(kv: Kv, key: string): Promise<DayStats> {
+export async function readDay(kv: Kv, key: string): Promise<DayStats> {
   const empty: DayStats = { submissions: 0, spam: 0, zapier_errors: 0, claude_failures: 0, not_fit: [] };
   try {
     return { ...empty, ...JSON.parse((await kv.get(key)) ?? "{}") };
@@ -307,6 +314,13 @@ export async function reportInbound(l: InboundLead, env: InboundEnv, now = new D
       const key = dayKey(now);
       const day = await readDay(env.LEADS, key);
       day.submissions++;
+      if (l.ae && (l.status === "routed" || l.status === "follow_up")) {
+        const a: AeDay = { routed: 0, follow_up: 0, turn_size: 0, turn_unclear: 0, ...day.by_ae?.[l.ae] };
+        a[l.status]++;
+        if (l.roundRobin && l.roundRobinReason === "region unclear") a.turn_unclear++;
+        else if (l.roundRobin) a.turn_size++;
+        day.by_ae = { ...day.by_ae, [l.ae]: a };
+      }
       if (l.status === "spam") day.spam++;
       if (!l.salesforce.ok) day.zapier_errors++;
       if (l.fit.icp_fit === "unavailable") day.claude_failures++;

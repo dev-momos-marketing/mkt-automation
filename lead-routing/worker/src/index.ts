@@ -13,6 +13,7 @@
 // 7. POST /booked: the booking Zap reports each Google Calendar booking, so the lead's Slack post
 //    says whether they really booked. The 5-minute cron flags leads not booked after 24 hours.
 //    See booking.ts.
+// 8. Mondays: Beacon posts last week's lead split between Jill and James. See weekly.ts.
 import { guessRegion, instantRoute, ROUTES, type FormData, type Instant, type IpLocation } from "./route.ts";
 import { checkFit, FIT_MIN_CONFIDENCE, type Fit, type Timings } from "./fit.ts";
 import { verifyLead, type ResearchModel, type Verification } from "./verify.ts";
@@ -20,12 +21,15 @@ import { claudeRoute } from "./claude.ts";
 import { inRoundRobin, roundRobinAe } from "./roundrobin.ts";
 import { handleSlackEvents } from "./ask.ts";
 import { checkUnbooked, handleBooking } from "./booking.ts";
+import { weeklyReport } from "./weekly.ts";
 import { notifyLeads, type NotifyEnv } from "./notify.ts";
 import { dailyReport, queueResearch, reportInbound, retryResearch, type InboundEnv, type InboundLead } from "./inbound.ts";
 
 // The crons in wrangler.toml: the daily report, the research retries, and the 30-minute notifier.
 export const DAILY_CRON = "0 1 * * *";
 export const RETRY_CRON = "*/5 * * * *";
+// Mondays 13:00 UTC: 8 AM in New York, 8 PM in Vietnam. The weekly lead split (weekly.ts).
+export const WEEKLY_CRON = "0 13 * * 1";
 
 export interface Env extends NotifyEnv, InboundEnv {
   ANTHROPIC_API_KEY: string;
@@ -35,6 +39,7 @@ export interface Env extends NotifyEnv, InboundEnv {
   NOT_FIT_URL: string;
   ALLOWED_ORIGINS: string; // comma separated
   RESEARCH_MODEL?: string; // "haiku" (default) or "opus"
+  WEEKLY_REPORT_CHANNEL?: string; // channel for the Monday lead split. Empty: the inbound channel
   AI_GATEWAY_URL?: string; // Cloudflare AI Gateway for Claude calls, see claude.ts. Empty: straight to Anthropic
   AI_GATEWAY_TOKEN?: string; // secret, only for an authenticated gateway
   SLACK_SIGNING_SECRET?: string; // secret: lets Beacon answer @mentions (ask.ts)
@@ -226,6 +231,7 @@ async function afterAnswer(form: FormData, instant: Instant, url: string, fit: F
     ae: payload.routing.ae,
     region: instant.region,
     roundRobin: !!instant.roundRobin,
+    roundRobinReason: instant.roundRobinReason,
     fit: { icp_fit: fit.icp_fit, confidence: "confidence" in fit ? fit.confidence : undefined },
     research: v ? { ...v } : { verdict: "unavailable", error: error ?? (instant.status === "spam" ? "skipped for spam" : "") },
     utm: { source: payload.utm.utm_source, campaign: payload.utm.utm_campaign },
@@ -251,6 +257,10 @@ function researcher(env: Env) {
 export default {
   async scheduled(event: { scheduledTime: number; cron?: string }, env: Env, ctx: Ctx): Promise<void> {
     const when = new Date(event.scheduledTime);
+    if (event.cron === WEEKLY_CRON) {
+      ctx.waitUntil(weeklyReport(env, when).catch((err) => console.error("weekly report failed", err instanceof Error ? err.message : err)));
+      return;
+    }
     const name = event.cron === DAILY_CRON ? "daily report" : event.cron === RETRY_CRON ? "research retry" : "notifier";
     const job: Promise<unknown> =
       event.cron === DAILY_CRON ? dailyReport(when, env) : event.cron === RETRY_CRON ? retryResearch(env, researcher(env), when.getTime()) : notifyLeads(when, env);

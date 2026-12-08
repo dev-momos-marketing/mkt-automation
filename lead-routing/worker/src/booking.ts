@@ -182,7 +182,7 @@ export const handleBooking = async (req: Request, env: InboundEnv): Promise<Resp
 };
 
 // Every key with the prefix, across pages.
-const listKeys = async (kv: Kv, prefix: string, cursor?: string): Promise<string[]> => {
+export const listKeys = async (kv: Kv, prefix: string, cursor?: string): Promise<string[]> => {
   const page = await kv.list!({ prefix, cursor });
   const names = page.keys.map((k) => k.name);
   return page.list_complete || !page.cursor ? names : [...names, ...(await listKeys(kv, prefix, page.cursor))];
