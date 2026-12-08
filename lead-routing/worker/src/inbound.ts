@@ -12,6 +12,8 @@
 // - The AE is tagged (AE_SLACK). If the research fails, the post goes out at once marked
 //   "research pending", and the 5-minute cron retries for about 2 hours, then fills it in
 //   (retryResearch in index.ts).
+// - A lead sent to a calendar shows whether they actually booked: "Not booked yet" until the
+//   booking Zap tells the Worker, then "Booked with Jill: <time>". See booking.ts.
 // - Once a day: a health alert (no submissions, Zapier errors, Claude failures) and a one-line
 //   roll-up of the leads that were turned away, so a wrong not-fit still gets seen. Sent as a
 //   DM to DAILY_REPORT_TO (Vincent), or to the inbound channel if nobody is set.
@@ -31,7 +33,32 @@ export interface InboundEnv {
   INBOUND_SLACK_CHANNEL?: string; // channel ID (C...) or name. Empty: no inbound posts
   AE_SLACK?: string; // who to tag: "James=U0123,Jill=jill@momos.com" (a Slack ID or an email to look up)
   DAILY_REPORT_TO?: string; // who gets the daily check as a Beacon DM: Slack member IDs or emails, comma separated
+  BOOKING_HOOK_SECRET?: string; // secret: the booking Zap sends it, see booking.ts. Empty: bookings aren't tracked
   LEADS?: Kv;
+}
+
+// Whether the lead booked a time on the calendar they were sent to. Only for routed leads.
+export type Booking =
+  | { state: "untracked" } // no booking Zap set up (BOOKING_HOOK_SECRET empty)
+  | { state: "waiting" }
+  | { state: "booked"; ae: string; when: string; eventId?: string }
+  | { state: "no_booking" }
+  | { state: "cancelled"; ae: string; when: string };
+
+// One per routed lead post, so the booking Zap and the crons can find and redo the post.
+export type BookingRecord = { lead: InboundLead; channel: string; ts: string; sent: number; booking: Booking };
+
+export const bookingTracked = (env: InboundEnv) => !!env.BOOKING_HOOK_SECRET?.trim() && !!env.LEADS;
+export const bookingKey = (email: string) => `booking:${email.trim().toLowerCase()}`;
+
+export async function readBooking(kv: Kv | undefined, email: string): Promise<BookingRecord | null> {
+  if (!kv || !email) return null;
+  try {
+    const raw = await kv.get(bookingKey(email));
+    return raw ? (JSON.parse(raw) as BookingRecord) : null;
+  } catch {
+    return null;
+  }
 }
 
 export type InboundLead = {
@@ -136,13 +163,31 @@ function nextStep(l: InboundLead): string {
   if (r.verdict === "unavailable") return "Check the company before the call.";
   if (/^claude not_fit/.test(l.reason)) return "Check they're a restaurant before the call.";
   if (r.person_matches_company === false) return "Confirm their role early in the call.";
-  return "Demo is booked.";
+  return "";
+}
+
+// The booking line: what the calendar says, never a guess.
+export function bookingLine(l: InboundLead, b: Booking): string {
+  const ae = clean(l.ae) || "the AE";
+  switch (b.state) {
+    case "booked":
+      return `✅ Booked with ${clean(b.ae)}: ${clean(b.when)}`;
+    case "cancelled":
+      return `🚫 Cancelled the ${clean(b.when)} call with ${clean(b.ae)}. Email them.`;
+    case "no_booking":
+      return `❌ Not booked after 24 hours. Email them.`;
+    case "waiting":
+      return `⏳ Sent to ${ae}'s calendar. Not booked yet.`;
+    default:
+      return `📅 Sent to ${ae}'s calendar. Bookings aren't tracked.`;
+  }
 }
 
 // The lead post: one fact per line, then who follows up and what to do. A line with nothing to
 // show is left out. No scores, verdicts or AI wording: those stay in Salesforce.
-export function inboundMessage(l: InboundLead, aeSlackId?: string | null): string {
+export function inboundMessage(l: InboundLead, aeSlackId?: string | null, booking: Booking = { state: "untracked" }): string {
   const r = l.research;
+  const step = nextStep(l);
   const name = clean(`${l.firstName} ${l.lastName}`);
   const person = [name, clean(l.title)].filter(Boolean).join(", ");
   const lines = [
@@ -152,7 +197,8 @@ export function inboundMessage(l: InboundLead, aeSlackId?: string | null): strin
     l.country && `🌏 ${countryName(l.country)}`,
     sizeLine(l) && `🏬 ${sizeLine(l)}`,
     r.company_website && `🔗 <${r.company_website}|${clean(host(r.company_website))}>`,
-    `👉 ${aeLabel(l, aeSlackId)} follow up. ${nextStep(l)}`,
+    l.status === "routed" && bookingLine(l, booking),
+    `👉 ${aeLabel(l, aeSlackId)} follow up.${step ? ` ${step}` : ""}`,
     !l.salesforce.ok && "⚠️ Not in Salesforce yet. Add it by hand.",
   ];
   return lines.filter(Boolean).join("\n");
@@ -272,12 +318,15 @@ export async function reportInbound(l: InboundLead, env: InboundEnv, now = new D
     if (l.status === "spam" || l.status === "not_fit" || l.research.verdict === "spam") return { posted: "none" };
     const count = await countSubmission(env.LEADS, l.email);
     const tag = await aeSlackId(env, l.ae);
-    const text = count > 1 ? repeatMessage(l, count, tag) : inboundMessage(l, tag);
+    const track = count === 1 && l.status === "routed" && bookingTracked(env);
+    const booking: Booking = { state: track ? "waiting" : "untracked" };
+    const text = count > 1 ? repeatMessage(l, count, tag) : inboundMessage(l, tag, booking);
     const out = await slackPost(env.SLACK_BOT_TOKEN, env.INBOUND_SLACK_CHANNEL, text);
     if (!out.ok) {
       console.error(JSON.stringify({ inbound: "slack error", error: out.error }));
       return { posted: "none", error: out.error };
     }
+    if (track && out.ts && out.channel) await trackBooking(env.LEADS!, { lead: l, channel: out.channel, ts: out.ts, sent: now.getTime(), booking });
     return { posted: count > 1 ? "repeat" : "lead", ts: out.ts, channel: out.channel };
   } catch (err) {
     const error = err instanceof Error ? err.message : String(err);
@@ -373,7 +422,8 @@ export async function retryResearch(env: InboundEnv, research: Researcher, now =
     }
     if (found) {
       const mins = Math.round((now - item.first) / 60_000);
-      const text = inboundMessage({ ...item.lead, research: found }, tag);
+      const lead = { ...item.lead, research: found };
+      const text = inboundMessage(lead, tag, await bookingFor(env, lead, item.ts));
       console.log(JSON.stringify({ research_retry: "done", attempts: item.attempts + 1, mins }));
       await slackUpdate(env.SLACK_BOT_TOKEN, item.channel, item.ts, text);
       await env.LEADS.delete?.(key);
@@ -383,7 +433,8 @@ export async function retryResearch(env: InboundEnv, research: Researcher, now =
     const attempts = item.attempts + 1;
     const wait = RETRY_AFTER_MIN[attempts - 1];
     if (wait == null) {
-      const text = inboundMessage({ ...item.lead, research: { verdict: "unavailable", error: `gave up after ${attempts} tries` } }, tag);
+      const lead = { ...item.lead, research: { verdict: "unavailable", error: `gave up after ${attempts} tries` } };
+      const text = inboundMessage(lead, tag, await bookingFor(env, lead, item.ts));
       await slackUpdate(env.SLACK_BOT_TOKEN, item.channel, item.ts, text);
       await env.LEADS.delete?.(key);
       result.gave_up++;
@@ -394,4 +445,31 @@ export async function retryResearch(env: InboundEnv, research: Researcher, now =
   }
   if (handled) console.log(JSON.stringify({ research_retries: handled, ...result }));
   return result;
+}
+
+// Booking tracking. A routed lead's post is saved under booking:<email> (14 days) and a
+// nobook:<due>:<email> marker is set for the 24-hour check (checkUnbooked in booking.ts).
+const BOOKING_TTL_S = 14 * 24 * 3600;
+export const NO_BOOKING_AFTER_MS = 24 * 3600 * 1000;
+
+export async function saveBooking(kv: Kv, rec: BookingRecord): Promise<void> {
+  await kv.put(bookingKey(rec.lead.email), JSON.stringify(rec), { expirationTtl: BOOKING_TTL_S });
+}
+
+async function trackBooking(kv: Kv, rec: BookingRecord): Promise<void> {
+  try {
+    await saveBooking(kv, rec);
+    await kv.put(`nobook:${rec.sent + NO_BOOKING_AFTER_MS}:${rec.lead.email.trim().toLowerCase()}`, "1", { expirationTtl: 3 * 24 * 3600 });
+  } catch (err) {
+    console.error(JSON.stringify({ booking: "save failed", error: err instanceof Error ? err.message : String(err) }));
+  }
+}
+
+// The booking state of this post, after the research retry fills it in. Also keeps the saved
+// lead up to date, so a later booking redraws the post with the research in it.
+async function bookingFor(env: InboundEnv, lead: InboundLead, ts: string): Promise<Booking> {
+  const rec = await readBooking(env.LEADS, lead.email);
+  if (!rec || rec.ts !== ts) return { state: "untracked" };
+  await saveBooking(env.LEADS!, { ...rec, lead });
+  return rec.booking;
 }

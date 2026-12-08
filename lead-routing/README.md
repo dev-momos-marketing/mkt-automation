@@ -150,11 +150,13 @@ After the research, Beacon posts each demo request to the channel in the `INBOUN
 🌏 United States
 🏬 About 70 brand-wide (form said 1-5)
 🔗 tacoplace.com
+⏳ Sent to Jill's calendar. Not booked yet.
 👉 @Jill follow up. Bigger account than the form says.
 ```
 
 - One fact per line, always in this order. A line with nothing to show is left out. Scores, verdicts and the research summary stay in Salesforce.
-- The last line tags the AE and gives one plain next step: "Demo is booked.", "Bigger account than the form says." (the web found at least twice the form's answer, and 10 or more), "Confirm their role early in the call.", "Check they're a restaurant before the call." or "Check the company before the call." (research failed).
+- A lead sent to a calendar gets a booking line that only says what the calendar says: ⏳ not booked yet, ✅ booked (with the time), ❌ not booked after 24 hours, or 🚫 cancelled. See **Booking tracking** below.
+- The last line tags the AE, with one plain next step when there is one: "Bigger account than the form says." (the web found at least twice the form's answer, and 10 or more), "Confirm their role early in the call.", "Check they're a restaurant before the call." or "Check the company before the call." (research failed).
 - Spam and confident not-fits aren't posted. Neither is a booked lead the research calls spam: it goes in the daily 🚫 roll-up instead.
 - ⚠️ Not in Salesforce yet: Zapier failed. Add the lead by hand.
 - ↩️ the same email submitted again within 7 days: one short line in place of a new post.
@@ -163,6 +165,41 @@ After the research, Beacon posts each demo request to the channel in the `INBOUN
 - Every day at 01:00 UTC, Beacon sends a 🚨 check as a DM to each person in `DAILY_REPORT_TO` (`worker/wrangler.toml`, Slack member IDs or emails; empty sends it to the inbound channel) if the day before had no submissions, any Zapier error, or 2 or more Claude failures, and a 🚫 line listing the leads that were turned away. Nothing is posted on a good day with no turn-aways.
 
 Setup: add the Worker secret `INBOUND_SLACK_CHANNEL` (the channel's ID, `C...`; in Slack: channel name → About → Channel ID) and invite Beacon to that channel (`/invite @Beacon`). The `LEADS` KV store (repeats and daily counts) is created by Cloudflare on the first deploy. The Zap's own Slack step can stay: it keeps posting to its channel (#inbound-form-get-started), and Beacon posts to this one.
+
+## Booking tracking: did the lead really book?
+
+The Worker only sends a lead to Jill's or James's Google Calendar page. It can't see if they picked a time. So a Zap tells it about every new event on each calendar, and the lead's Slack post changes to match. Code: `worker/src/booking.ts`.
+
+| Line in the post | When |
+|---|---|
+| ⏳ Sent to Jill's calendar. Not booked yet. | Right after the form |
+| ✅ Booked with Jill: Wed, Dec 9, 2:00 PM EST | The Zap reported an event with the lead's email as a guest |
+| ❌ Not booked after 24 hours. Email them. | No booking 24 hours after the post |
+| 🚫 Cancelled the Wed, Dec 9, 2:00 PM EST call with Jill. Email them. | The cancel Zap reported it |
+| 📅 Sent to Jill's calendar. Bookings aren't tracked. | `BOOKING_HOOK_SECRET` isn't set |
+
+- Each change also posts a reply in the lead's thread that tags the AE, so they get a Slack notification. (Editing a post alone notifies nobody.)
+- If the lead books on the other AE's calendar, the post says "Booked with James" and James is tagged.
+- A late booking (after the ❌) still turns the post to ✅. A new time for the same lead says "moved the call to".
+- Events with no matching lead (internal meetings, someone who booked from another page) are ignored.
+- Leads are matched by email for 14 days after their post. The research retry keeps the booking line when it redraws the post.
+
+### Setup (about 10 minutes)
+
+1. Make a long random password, for example from a password manager. In Cloudflare: **Worker → Settings → Variables and Secrets → Add → Secret**, name `BOOKING_HOOK_SECRET`, paste it.
+2. In Zapier, make a new Zap:
+   - **Trigger:** Google Calendar → **New Event**. Sign in with Jill's Google account (or one that can see all event details on her calendar). Calendar: Jill's.
+   - **Action:** Webhooks by Zapier → **POST**.
+     - URL: `https://momos-lead-routing.marketing-team-a27.workers.dev/booked`
+     - Payload Type: `json`
+     - Data: `ae` = `Jill` (typed), `attendees` = the event's **Attendee Emails**, `start` = **Event Begins**, `time_zone` = the event's start **Time Zone** (skip it if Zapier doesn't list one), `event_id` = **ID**
+     - Headers: `x-booking-key` = the password from step 1
+   - Test it. Zapier should show `{"matched":0}` for an old event. That's fine.
+3. Copy the Zap for James: change the Google account and calendar, and set `ae` = `James`.
+4. Optional, for cancellations: copy both Zaps, change the trigger to **Event Cancelled**, and add `status` = `cancelled` to the Data.
+5. Test end to end: fill in the form as a test lead, check the post says ⏳, book a time on the calendar page, and check the post turns ✅ within a minute or two (Zapier's polling time).
+
+If the Zap's answer is `401`, the `x-booking-key` header doesn't match the secret. `503` means `BOOKING_HOOK_SECRET` isn't set on the Worker.
 
 ## Ask Beacon: answers when tagged in Slack
 

@@ -67,6 +67,7 @@ test("the Slack post is one fact per line and ends with the follow-up", () => {
       "🌏 Malaysia",
       "🏬 About 70-98 brand-wide (form said 1-5)",
       "🔗 <https://www.tacoplace.com/|tacoplace.com>",
+      "📅 Sent to Jill's calendar. Bookings aren't tracked.",
       "👉 Jill follow up. Bigger account than the form says.",
     ].join("\n"),
   );
@@ -74,7 +75,8 @@ test("the Slack post is one fact per line and ends with the follow-up", () => {
   const sure = inboundMessage(lead({ reason: "ok", locations: "6-49", research: { verdict: "verified", locations_found: "18", person_matches_company: true } }));
   assert.match(sure, /^\*Taco Place\*\n/);
   assert.match(sure, /\n🏬 18 locations\n/);
-  assert.match(sure, /👉 Jill follow up\. Demo is booked\.$/);
+  assert.match(sure, /\n📅 Sent to Jill's calendar\. Bookings aren't tracked\.\n👉 Jill follow up\.$/);
+  assert.doesNotMatch(sure, /Demo is booked/);
   assert.match(inboundMessage(lead({ reason: "claude not_fit 0.9: agency", research: { verdict: "verified", person_matches_company: true } })), /Check they're a restaurant before the call\.$/);
   assert.match(inboundMessage(lead({ research: { verdict: "verified", person_matches_company: false } })), /Confirm their role early in the call\.$/);
   const failed = inboundMessage(lead({ title: "", country: "", salesforce: { ok: false, error: "Zapier returned 500" }, research: { verdict: "unavailable", error: "403 Request not allowed" } }));
@@ -196,7 +198,7 @@ test("a demo request posts to Slack even when Zapier fails", async () => {
     assert.equal(fitTries, 2);
     assert.equal(posts.length, 1);
     assert.match(posts[0], /^\*Burger Co\*\n/);
-    assert.match(posts[0], /👉 James follow up\. Demo is booked\./);
+    assert.match(posts[0], /📅 Sent to James's calendar\. Bookings aren't tracked\.\n👉 James follow up\.\n/);
     assert.match(posts[0], /⚠️ Not in Salesforce yet\. Add it by hand\.$/);
     assert.equal(JSON.parse(LEADS.store.values().next().value!).zapier_errors, 1);
   } finally {

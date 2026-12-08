@@ -417,7 +417,7 @@ Worker changes go live when pushed to `main`. Form changes go live when pasted i
 | Restaurant marketing agencies count as maybe | They can be customers managing several brands. |
 | Software vendors to restaurants count as not-fit | They're vendors or competitors, not customers. |
 | Popup instead of a thank-you page | Keeps people on the site, and no extra page to maintain. |
-| Booking-detection Zap not built | Not needed for now. |
+| Booking tracking through a Zap (Dec 2026) | AEs couldn't tell if a lead booked: the post said "Demo is booked." as soon as the lead saw the calendar. Now a Zap reports each Google Calendar event to the Worker's `/booked` path, and the post says ⏳ / ✅ / ❌ / 🚫. See README, Booking tracking. |
 | Research on Haiku instead of Opus | About 85% cheaper. The AE summary is a quick check, not a deep dossier. Switch back with one setting if summaries get worse. |
 
 ---
