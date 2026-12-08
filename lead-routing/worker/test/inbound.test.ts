@@ -180,7 +180,7 @@ test("a demo request posts to Slack even when Zapier fails", async () => {
       if (!json.tools && ++fitTries === 1) return Response.json({ type: "error", error: { type: "permission_error", message: "Request not allowed" } }, { status: 403 });
       const out = json.tools
         ? { verdict: "verified", icp_fit: "fit", confidence: 0.9, company_name: "Burger Co", company_website: "", industry: "QSR", locations_claimed: "6-49", locations_found: "18", hq_country: "US", region: "us_west", person_matches_company: true, red_flags: [], summary: "18-unit QSR.", sources: [] }
-        : { icp_fit: "fit", confidence: 0.9, reason: "QSR chain.", hq_region: "us_west" };
+        : { icp_fit: "fit", confidence: 0.9, reason: "QSR chain.", hq_region: "us_west", brand_locations: "unknown" };
       return Response.json({ id: "m", type: "message", role: "assistant", model: "claude-haiku-5-5", stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(out) }], usage: { input_tokens: 1, output_tokens: 1 } });
     }
     throw new Error("unexpected fetch " + req.url);
@@ -336,7 +336,7 @@ test("a form submission whose research fails is posted as pending and queued for
     if (req.url.includes("api.anthropic.com")) {
       const json = (await req.clone().json()) as any;
       if (json.tools) return Response.json({ type: "error", error: { type: "permission_error", message: "Request not allowed" } }, { status: 403 });
-      return Response.json({ id: "m", type: "message", role: "assistant", model: "claude-haiku-5-5", stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify({ icp_fit: "fit", confidence: 0.9, reason: "QSR chain.", hq_region: "us_west" }) }], usage: { input_tokens: 1, output_tokens: 1 } });
+      return Response.json({ id: "m", type: "message", role: "assistant", model: "claude-haiku-5-5", stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify({ icp_fit: "fit", confidence: 0.9, reason: "QSR chain.", hq_region: "us_west", brand_locations: "unknown" }) }], usage: { input_tokens: 1, output_tokens: 1 } });
     }
     throw new Error("unexpected fetch " + req.url);
   }) as typeof fetch;

@@ -417,6 +417,7 @@ Worker changes go live when pushed to `main`. Form changes go live when pasted i
 | Restaurant marketing agencies count as maybe | They can be customers managing several brands. |
 | Software vendors to restaurants count as not-fit | They're vendors or competitors, not customers. |
 | Popup instead of a thank-you page | Keeps people on the site, and no extra page to maintain. |
+| Brand size from Claude, and "in total" on the form (Dec 2026) | Leads answered 1-5 for their own store and turned out to be 250+ brands. The form now asks for the whole brand, and Claude's known size for the brand can move a lead up (never down). |
 | Unclear regions take turns between Jill and James (Dec 2026) | Defaulting them to Jill (and letting Claude's HQ guess pick the coast) caused arguments over who should get a lead. Turns are fair and easy to explain. |
 | Booking tracking through a Zap (Dec 2026) | AEs couldn't tell if a lead booked: the post said "Demo is booked." as soon as the lead saw the calendar. Now a Zap reports each Google Calendar event to the Worker's `/booked` path, and the post says ⏳ / ✅ / ❌ / 🚫. See README, Booking tracking. |
 | Research on Haiku instead of Opus | About 85% cheaper. The AE summary is a quick check, not a deep dossier. Switch back with one setting if summaries get worse. |

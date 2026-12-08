@@ -73,6 +73,17 @@ export function locationBucket(v: unknown): string {
   return String(v ?? "").replace(/[\u2010-\u2015\u2212]/g, "-").replace(/\s+/g, "").trim();
 }
 
+// The form's buckets, smallest first.
+export const BUCKETS = ["1-5", "6-49", "50-249", "250+"];
+
+// The bigger of the form's answer and Claude's size for the brand. Claude's "unknown" (or
+// anything that isn't a bucket) never changes the form's answer, and Claude never makes it smaller.
+export function biggerBucket(form: string, claude: string): string {
+  const f = BUCKETS.indexOf(locationBucket(form));
+  const c = BUCKETS.indexOf(claude);
+  return c > f ? BUCKETS[c] : locationBucket(form);
+}
+
 // A personal email (Gmail etc.) books a demo only with 6+ locations. Anything else (1-5, blank,
 // or an answer that isn't one of the form's buckets) gets the thank-you popup, and the region's AE
 // follows up by email. Strict on purpose: only these exact answers book.

@@ -12,7 +12,10 @@ export const Fit = z.object({
   reason: z.string().describe("At most 10 words."),
   hq_region: z
     .enum(["us_west", "us_east", "emea", "apac", "unknown"])
-    .describe("Where the company is based. Used only when the visitor's own location is unclear."),
+    .describe("Where the company is based. Logged only: it no longer picks the AE."),
+  brand_locations: z
+    .enum(["1-5", "6-49", "50-249", "250+", "unknown"])
+    .describe("The whole brand's location count as you know it. unknown unless you recognise the brand and are sure."),
 });
 export type Fit = z.infer<typeof Fit>;
 
@@ -36,6 +39,8 @@ ICP:
 You only have the form. Use what you know about the company and its email domain. If the evidence is thin, answer maybe, not fit or not_fit. Answer not_fit with high confidence only when the evidence clearly says so.
 
 Also give hq_region: where the company is headquartered, from what you know of it or its email domain (e.g. .com.au is apac, .co.uk is emea). us_west = Pacific or Mountain time in the US, Canada or Mexico. us_east = the rest of the US, Canada and Mexico. emea = Europe, Middle East, Africa. apac = Asia and Oceania. If you don't know, answer unknown.
+
+Also give brand_locations: how many locations the whole brand or group has, from what you already know of it (1-5, 6-49, 50-249 or 250+). People often answer the form for their own store, so this can be bigger than the form's answer. Only give a number range when you recognise this specific brand and are sure of its size. A generic or unfamiliar name, or a name shared by many businesses, is unknown. Never guess from the job title or the form's answer.
 
 Answer straight away. Keep reason to 10 words or fewer.
 

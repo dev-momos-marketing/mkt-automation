@@ -93,6 +93,7 @@ const CSS = `
 .mlf-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
 .mlf-field { display: flex; flex-direction: column; gap: 8px; }
 .mlf-label { font-size: 16px; line-height: 1.5; font-weight: 400; color: #15181E; }
+.mlf-hint { font-size: 14px; line-height: 1.4; color: #5B6170; margin-top: -2px; }
 .mlf-input { width: 100%; height: 50px; padding: 0 20px; font-size: 16px; line-height: 1.5; font-weight: 400; color: #15181E; background: rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.08); border-radius: 12px; outline: none; transition: border-color .3s cubic-bezier(.44,0,.56,1); }
 .mlf-input::placeholder { color: rgba(0,0,0,0.5); }
 .mlf-input:focus { border-color: #D73E33; }
@@ -137,7 +138,7 @@ const CSS = `
 @keyframes mlf-fade { from { opacity: 0 } to { opacity: 1 } }
 @keyframes mlf-pop { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
 @media (max-width: 809px) { .mlf-modal { padding: 32px 24px; } .mlf-modal h3 { font-size: 20px; } }
-@media (max-width: 1199px) { .mlf-label { font-size: 12px; } .mlf-button { font-size: 16px; } }
+@media (max-width: 1199px) { .mlf-label { font-size: 12px; } .mlf-hint { font-size: 11px; } .mlf-button { font-size: 16px; } }
 @media (max-width: 809px) { .mlf-menu { max-height: 220px; } .mlf-card { padding: 24px; gap: 20px; } .mlf-row { grid-template-columns: 1fr; } .mlf-chips { grid-template-columns: repeat(2, 1fr); } .mlf-button { font-size: 14px; } .mlf-consent { font-size: 12px; line-height: 1.5; } }
 `
 
@@ -244,8 +245,10 @@ export default function LeadForm() {
           <CountryPicker />
         </div>
         <div className="mlf-field">
-          <span className="mlf-label">How many locations does your restaurant/franchise have?*</span>
-          <div className="mlf-chips">
+          <span className="mlf-label" id="mlf-locations-label">How many locations does your brand have in total?*</span>
+          {/* People often count only their own store. The hint asks for the whole brand. */}
+          <span className="mlf-hint" id="mlf-locations-hint">Count every location of your brand or group, not just yours.</span>
+          <div className="mlf-chips" role="radiogroup" aria-labelledby="mlf-locations-label" aria-describedby="mlf-locations-hint">
             {LOCATIONS.map((v) => (
               <label key={v} className="mlf-chip">
                 <input type="radio" name="locations" value={v} required />
