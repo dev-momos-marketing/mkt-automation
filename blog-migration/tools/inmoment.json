@@ -1,0 +1,132 @@
+{
+ "name": "InMoment",
+ "website": "https://inmoment.com/",
+ "oneLiner": "Customer experience and reputation management platform (the XI Platform) for multi-location brands: surveys, review management (it owns ReviewTrackers), text analytics and location scoring. Part of Press Ganey Forsta since 2025, which Qualtrics bought in May 2026.",
+ "bestFor": "Multi-location restaurant and retail brands that want location-level surveys, review management and analyst services from one vendor, and are comfortable buying from a business that now sits inside Qualtrics.",
+ "customers": [
+  {
+   "name": "Primark",
+   "source": "https://inmoment.com/?p=81776"
+  },
+  {
+   "name": "Specsavers",
+   "source": "https://inmoment.com/blog/industry/retail"
+  },
+  {
+   "name": "The Melting Pot",
+   "source": "https://inmoment.com/restaurants-food-services/"
+  },
+  {
+   "name": "Jack in the Box",
+   "source": "https://inmoment.com/restaurants-food-services/"
+  },
+  {
+   "name": "Solotel Group (Australia)",
+   "source": "https://inmoment.com/en-au/restaurants-food-services/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2022-06",
+   "text": "Acquired ReviewTrackers, adding review management and reputation analytics for multi-location brands.",
+   "source": "https://cxtoday.com/inmoment-acquires-reviewtrackers"
+  },
+  {
+   "date": "2025-01-30",
+   "text": "Launched Location Performance Scoring in its Reputation Management product: an Industry Score built from review volume, star rating, business images and other profile data, and a customizable Target Score.",
+   "source": "https://businesswire.com/news/home/20250130823324/en/InMoment-Launches-New-Location-Performance-Scoring-System-to-Drive-Location-Visits-and-Reputation-Management-ROI"
+  },
+  {
+   "date": "2025-05-14",
+   "text": "Press Ganey Forsta acquired InMoment; terms were not disclosed.",
+   "source": "https://www.businesswire.com/news/home/20250514662998/en/Press-Ganey-Forsta-Acquires-InMoment-Accelerating-AI-Innovation-in-Customer-Experience-and-Expanding-Cross-Industry-Expertise"
+  },
+  {
+   "date": "2025-07",
+   "text": "Launched AI Auto Responding in Reputation Management: generative AI writes and posts on-brand review replies from saved prompts, on the Locations Starter and Locations Essential plans.",
+   "source": "https://www.businesswire.com/news/home/20250730587816/en/InMoment-a-Press-Ganey-Forsta-Company-Launches-Industry-First-AI-Auto-Responding-for-Enterprise-Reviews-Management"
+  },
+  {
+   "date": "2026-05-18",
+   "text": "Qualtrics completed its $6.75 billion acquisition of Press Ganey Forsta, bringing InMoment and ReviewTrackers under Qualtrics. Forrester expects Qualtrics to fold parts of InMoment into its own platform; no statement on the InMoment brand's future was found.",
+   "source": "https://cmswire.com/customer-experience/after-uncertainty-qualtrics-finalizes-6-75-billion-acquisition-of-press-ganey-forsta/"
+  }
+ ],
+ "features": [
+  "Surveys in store, online and in app, plus post-visit surveys sent through reservation-system integrations",
+  "Review aggregation across Google, Yelp, TripAdvisor and other sites, with AI Auto Responding for review replies",
+  "Location Performance Scoring: Industry Score benchmarked on 60,000+ Google Business Profiles across 13 sectors, and a custom Target Score",
+  "Competitor Intelligence for reputation management",
+  "Case management, alerts and notifications, action planning and automated workflows",
+  "Text and sentiment analytics (from its Lexalytics acquisition)",
+  "Digital and in-product feedback (from its Wootric acquisition)",
+  "Reporting by role, including views for area managers and marketing leaders"
+ ],
+ "featuresSource": [
+  "https://inmoment.com/restaurants-food-services/",
+  "https://inmoment.com/reputation-management/",
+  "https://www.cmswire.com/the-wire/inmoment-unveils-cutting-edge-ai-powered-competitor-intelligence-for-reputation-management/",
+  "https://www.gartner.com/reviews/product/inmoment-xi-platform",
+  "https://www.kmworld.com/Articles/News/News/InMoment-completes-acquisition-of-Lexalytics--%C2%A0-148876.aspx",
+  "https://ffnews.com/newsarticle/inmoment-acquires-digital-feedback-leader-wootric-to-accelerate-pursuit-of-experience-improvement-for-worlds-leading-brands/"
+ ],
+ "pricing": {
+  "text": "No published prices. Pricing is custom, based on usage, number of users and features. Reputation Management is sold on plans named Locations Starter and Locations Essential, with no public price.",
+  "source": "https://www.gartner.com/reviews/product/inmoment-xi-platform",
+  "checked": "2026-12"
+ },
+ "status": "active (owned by Qualtrics through Press Ganey Forsta since May 2026)",
+ "notes": "December 2026: inmoment.com and g2.com could not be reached from this session, so facts come from WebSearch result text of the cited pages and from trade press. Ownership chain: InMoment acquired ReviewTrackers (2022); Press Ganey Forsta acquired InMoment (announced May 14, 2025; one Forrester note says July 2025, the release date is used); Qualtrics completed its Press Ganey Forsta deal on May 18, 2026. InMoment's site still operates under its own brand. Forrester's pre-close note speculates Qualtrics may ignore or sunset InMoment; treat as analyst opinion. A CB Insights listing of an 'InMoment Healthcare Division' exit (July 2025) was not verified. Mindshare Technologies (an older restaurant and retail feedback company) is not covered here; its link to InMoment was not verified in this session. Customer stories: Melting Pot and Jack in the Box appear on the restaurant page; McDonald's Australia and The Coffee Club also appear in search summaries but could not be tied to a page, not used. Dropped vendor metrics (Melting Pot +47% speed of service, Solotel +129% review volume, 9% sales uplift study). G2 rating from search snippets (4.7 from 319 reviews); Gartner Peer Insights shows 4.9 from 74 ratings. G2 also lists a free trial for 'InMoment Customer Experience (formerly Wootric)'; not confirmed for the XI Platform, not used.",
+ "pros": [
+  "Surveys and review management (including ReviewTrackers) from one vendor",
+  "AI Auto Responding writes and posts review replies from brand prompts",
+  "Location scoring benchmarks each store's Google profile against its industry",
+  "Restaurant and retail references such as Jack in the Box, The Melting Pot, Primark and Specsavers",
+  "Rated 4.7 out of 5 on G2 (319 reviews)"
+ ],
+ "cons": [
+  {
+   "text": "No published prices; quotes depend on usage, users and features",
+   "source": "https://www.gartner.com/reviews/product/inmoment-xi-platform"
+  },
+  {
+   "text": "Owner changed twice in a year: Press Ganey Forsta in 2025, then Qualtrics in May 2026, and analysts expect Qualtrics to fold parts of it into its own platform",
+   "source": "https://forrester.com/blogs/qualtrics-buys-pg-forsta-for-6.75-billionso-now-what/"
+  },
+  {
+   "text": "Reputation products overlap (InMoment Reputation Management and ReviewTrackers), so which product and plan you get needs checking",
+   "source": "https://cxtoday.com/inmoment-acquires-reviewtrackers"
+  },
+  {
+   "text": "Built for enterprise CX programs, so a small chain may pay for more platform and services than it uses",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote",
+  "list": [
+   {
+    "name": "Locations Starter",
+    "price": null,
+    "unit": null,
+    "note": "Reputation Management plan; includes AI Auto Responding"
+   },
+   {
+    "name": "Locations Essential",
+    "price": null,
+    "unit": null,
+    "note": "Reputation Management plan; includes AI Auto Responding"
+   }
+  ],
+  "source": "https://www.businesswire.com/news/home/20250730587816/en/InMoment-a-Press-Ganey-Forsta-Company-Launches-Industry-First-AI-Auto-Responding-for-Enterprise-Reviews-Management",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.7",
+  "reviews": 319,
+  "source": "https://www.g2.com/products/inmoment/reviews",
+  "checked": "2026-12"
+ }
+}

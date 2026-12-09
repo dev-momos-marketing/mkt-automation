@@ -1,0 +1,104 @@
+{
+ "name": "Hootsuite",
+ "website": "https://www.hootsuite.com/",
+ "oneLiner": "Social media management platform for publishing, a unified inbox, social listening (Talkwalker) and analytics, with Google Business Profile reviews in the inbox and the Wisdom AI agent, launched June 2026.",
+ "bestFor": "Brands with a central social or marketing team running many social accounts, including local pages, that want publishing, listening and social customer care in one tool; not a listings management tool.",
+ "customers": [
+  {
+   "name": "Innovetive Petcare (70+ veterinary clinics)",
+   "source": "https://www.hootsuite.com/resources/innovetive-petcare"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2024-04",
+   "text": "Agreed to acquire Talkwalker, a Luxembourg-based social listening company.",
+   "source": "https://thelogic.co/briefing/hootsuite-to-acquire-luxembourgs-talkwalker/"
+  },
+  {
+   "date": "2026-06-24",
+   "text": "Launched Wisdom, a social-first AI agent, and Social OS, which reorganizes Hootsuite into four AI products (Perch, Nest, Parliament, Lumen) connected by Wisdom; also released MCP connectors so tools such as Claude or ChatGPT can use Hootsuite.",
+   "source": "https://www.hootsuite.com/newsroom/press-releases/hootsuite-rebuilds-for-ai-era-introducing-wisdom"
+  }
+ ],
+ "features": [
+  "Publishing calendar and scheduler across social networks",
+  "Inbox that pulls in Google Business Profile reviews, filters by star rating or location, and routes or escalates with automation rules",
+  "Google Business Profile listing management, with a stream per location",
+  "Reviews from other sites through the ReviewTrackers (85+ sites) and ReviewInc apps",
+  "Social listening and analytics (Talkwalker)",
+  "Wisdom AI agent (formerly OwlyGPT and Yeti Agent) and MCP connectors for outside AI tools"
+ ],
+ "featuresSource": [
+  "https://www.hootsuite.com/platform/publishing",
+  "https://www.hootsuite.com/whats-new/google-business-profile-reviews-in-inbox",
+  "https://help.hootsuite.com/hc/en-us/articles/1260804249550-Manage-your-Google-Business-listings",
+  "https://help.hootsuite.com/s/article/review-trackers",
+  "https://apps.hootsuite.com/apps/reviewinc",
+  "https://www.hootsuite.com/platform/review-management",
+  "https://www.hootsuite.com/whats-new/social-os"
+ ],
+ "pricing": {
+  "text": "Priced per user and billed annually. Standard is $99 per user per month; higher tiers cost more, and Enterprise is a custom quote.",
+  "source": "https://www.hootsuite.com/plans",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: hootsuite.com could not be reached from this session; facts come from search results of Hootsuite's own plans, product, help and newsroom pages. Pricing conflicts: Hootsuite's plans page snapshots show Standard $99, Professional $199 and Advanced $399 per user per month (one snapshot also shows Essentials $69), while 2026 Hootsuite blog posts list Standard $99 and Advanced $249; only Standard $99 and custom Enterprise are used. Free trial length conflicts (30 or 14 days), so left out. Hootsuite is private; latest acquisition found is Talkwalker (2024). Hootsuite's 2026 reputation-software roundup says SOCi is built for franchise governance while Hootsuite's strength is social listening and customer care (vendor content). Only one multi-location customer story found (Innovetive Petcare). ReviewTrackers app: replies to Google and Facebook reviews are possible only for some reviews, and Google reviews only after the integration is set up. G2: 4.3 from 7,850 reviews (other snapshots 7,827-7,849).",
+ "pros": [
+  "Mature social publishing, inbox and analytics for many accounts",
+  "Google Business Profile reviews land in the same inbox as social messages, filterable by location",
+  "Social listening built in (Talkwalker)",
+  "Wisdom AI agent and MCP connectors for Claude and ChatGPT",
+  "4.3/5 on G2 from more than 7,800 reviews"
+ ],
+ "cons": [
+  {
+   "text": "Priced per user, so adding local managers raises the bill",
+   "source": "https://www.hootsuite.com/plans"
+  },
+  {
+   "text": "Reviews beyond Google need the ReviewTrackers or ReviewInc apps, and the ReviewTrackers app can reply to only some Google and Facebook reviews",
+   "source": "https://help.hootsuite.com/s/article/review-trackers"
+  },
+  {
+   "text": "No listings sync to directories beyond Google Business Profile",
+   "source": "scope"
+  },
+  {
+   "text": "Hootsuite's own roundup says SOCi is the tool built for franchise governance and local autonomy",
+   "source": "https://blog.hootsuite.com/reputation-management-software/"
+  },
+  {
+   "text": "Pricing is the most common complaint in G2 reviews",
+   "source": "https://www.g2.com/products/hootsuite/reviews"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "per user per month, billed annually",
+  "list": [
+   {
+    "name": "Standard",
+    "price": "$99",
+    "unit": "per user per month, billed annually",
+    "note": null
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "unit": null,
+    "note": "custom quote"
+   }
+  ],
+  "source": "https://www.hootsuite.com/plans",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.3",
+  "reviews": 7850,
+  "source": "https://www.g2.com/products/hootsuite/reviews",
+  "checked": "2026-12"
+ }
+}

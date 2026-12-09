@@ -1,0 +1,151 @@
+{
+ "name": "Uberall",
+ "website": "https://uberall.com/en-us",
+ "oneLiner": "Berlin-based multi-location marketing platform for listings, reviews, local social posting, store locators and local pages, plus AI search visibility, with an AI agent (UB-I) that carries out tasks; merged with MomentFeed in 2021.",
+ "bestFor": "Enterprise and franchise brands in retail, restaurants, fuel, automotive and services, in Europe and North America, that want listings, reviews, local social and store locator pages in one platform with head-office control and franchisee access.",
+ "customers": [
+  {
+   "name": "Pizza Hut (387 locations)",
+   "source": "https://uberall.com/en-us/customers/how-pizza-hut-closes-the-franchise-gap-and-wins-ai-search"
+  },
+  {
+   "name": "SUNMED / Your CBD Store (310 franchise locations)",
+   "source": "https://uberall.com/en-us/customers/making-local-work-at-scale-inside-sunmeds-franchise-growth-strategy"
+  },
+  {
+   "name": "Weldom (about 200 DIY stores, France)",
+   "source": "https://uberall.com/en-us/customers/weldom-multiplies-its-online-interactions-through-the-use-of-listings-engage"
+  },
+  {
+   "name": "Shell",
+   "source": "https://uberall.com/en-us/customers/shell-tackles-listings-data-accuracy-to-achieve-ambitious-growth-goals-1"
+  },
+  {
+   "name": "TOTAL (1,200 fuel and retail stations in Germany)",
+   "source": "https://webflow.uberall.com/en-us/customers/total-fuels-the-entire-customer-journey-with-uberall-1"
+  },
+  {
+   "name": "Cushman & Wakefield (400 locations)",
+   "source": "https://uberall.com/en-us/customers/how-cushman-wakefield-maximises-the-local-online-visibility-for-400-locations"
+  },
+  {
+   "name": "Motorpoint (20 stores)",
+   "source": "https://uberall.com/en-us/customers/motorpoint-drives-customers-to-convert-at-20-stores"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2021-06",
+   "text": "Uberall raised $115M (led by Bregal Milestone, Level Equity and United Internet) and acquired MomentFeed, a Santa Monica proximity search company, to grow in the US and Canada.",
+   "source": "https://techcrunch.com/?p=2166232"
+  },
+  {
+   "date": "2025-07-17",
+   "text": "Launched UB-I, an AI agent for location performance marketing.",
+   "source": "https://uberall.com/en-us/company/press-releases/ub-i-the-first-agentic-ai-for-location-performance-marketing"
+  },
+  {
+   "date": "2025-11-04",
+   "text": "Launched UB-I 2, the next version of its AI agent.",
+   "source": "https://uberall.com/en-us/company/press-releases/uberall-launches-ub-i-2-the-next-leap-in-agentic-ai"
+  },
+  {
+   "date": "2026-02",
+   "text": "Release notes added GEO Studio, an add-on that reports how locations show up in generative AI search, and UB-I in the Local Search mobile app with voice prompts.",
+   "source": "https://uberall.helpjuice.com/en_US/february-2026-release-notes"
+  }
+ ],
+ "features": [
+  "Listings and location data synced to 200+ platforms, including Apple Business Connect",
+  "Review inbox to read, answer and analyze reviews from across the web, with an AI reply assistant",
+  "Local social: create, schedule and publish posts for hundreds of locations to Facebook, Instagram, Google Business Profile and Apple Business, with an approval workflow",
+  "Store locator and local pages with map, filters, directions, branded pins and multiple languages; pages can show Google reviews above a minimum rating and posts published through Uberall",
+  "UB-I AI agent that executes day-to-day tasks on desktop and in the Local Search mobile app, including by voice",
+  "GEO Studio add-on for visibility in generative AI search (self-serve GEO Starter and GEO Scale plans, or custom)",
+  "Franchise model: franchisees handle their own reviews and location details while head office keeps oversight"
+ ],
+ "featuresSource": [
+  "https://uberall.com/en-us/products/listings",
+  "https://uberall.com/en-us/products/reviews",
+  "https://uberall.com/en-us/products/local-social-media-management",
+  "https://uberall.com/en-us/products/locator-local-pages",
+  "https://uberall.helpjuice.com/en_US/february-2026-release-notes",
+  "https://uberall.com/en-us/pricing-geo-studio",
+  "https://uberall.com/en-us/customers/weldom-multiplies-its-online-interactions-through-the-use-of-listings-engage"
+ ],
+ "pricing": {
+  "text": "Tailored pricing for multi-location brands; no list prices for brand plans. Core packages are Uberall Essentials and Listings, with add-ons such as Reviews Plus, Analytics Plus and Collaborate Plus. A self sign-up page offers a free plan and a paid plan, both capped at 25 locations. GEO Studio is sold separately: GEO Starter $109 a month and GEO Scale $449 a month (5,000 credits) with a 7-day free trial, or a custom GEO Studio plan.",
+  "source": "https://uberall.com/en-us/solutions/franchise",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: uberall.com could not be reached from this session, so facts come from search results of Uberall's own pages (customers, products, press releases, help-center release notes) and trade press. No acquisition of Uberall found; latest ownership/funding event is the 2021 $115M round and MomentFeed deal (June 15, 2021 per CB Insights / LA Business Journal). Uberall says it powers 1.4M+ locations for 1,800+ customers and partners (vendor claim, not used in copy). Case-study results (Pizza Hut +212% Maps impressions, 15% revenue lift; GALERIA +63% visibility) are vendor-reported and dropped. Self sign-up price not used: the UK page shows £290/month (up to 25 locations, 10 users, billed monthly) next to a struck-through £465, and a South African page shows R5,905; regional and unclear. A June 17, 2026 AMPECO (EV charging) partnership and a May 2026 restaurant AI-search report appear on Uberall's press page but weren't opened. G2 rating differs by snapshot (4.3 from 236 reviews on the main reviews page; 4.4 from 237-238 on comparison pages). Uberall publishes comparison pages against SOCi, Yext, Birdeye, Chatmeter and Moz Local (vendor pages, not used as evidence).",
+ "pros": [
+  "Listings, reviews, local social, store locator and local pages in one platform",
+  "Franchise controls: franchisees answer their own reviews and edit their own details while head office keeps oversight",
+  "Social posting to Google Business Profile and Apple Business as well as Facebook and Instagram, with approvals",
+  "Strong European presence alongside North America (Weldom, TOTAL, Shell, Pizza Hut)",
+  "UB-I AI agent and a GEO Studio add-on for AI search visibility"
+ ],
+ "cons": [
+  {
+   "text": "No list prices for brand plans; multi-location pricing is tailored",
+   "source": "https://uberall.com/en-us/solutions/franchise"
+  },
+  {
+   "text": "Reviews Plus, Analytics Plus and Collaborate Plus are add-ons to the core packages",
+   "source": "https://uberall.com/en-us/solutions/franchise"
+  },
+  {
+   "text": "GEO Studio (AI search visibility) is a paid add-on to your package",
+   "source": "https://uberall.helpjuice.com/en_US/february-2026-release-notes"
+  },
+  {
+   "text": "Self sign-up plans stop at 25 locations, so larger brands go through sales",
+   "source": "https://get.uberall.com/self-sign-up/"
+  },
+  {
+   "text": "G2 reviewers mention occasional bugs and analytics that could be better",
+   "source": "https://www.g2.com/products/uberall-2024-01-10/reviews"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "tailored quote for multi-location brands; GEO Studio self-serve plans billed monthly",
+  "list": [
+   {
+    "name": "Uberall Essentials / Listings",
+    "price": null,
+    "unit": null,
+    "note": "custom quote; add-ons Reviews Plus, Analytics Plus, Collaborate Plus"
+   },
+   {
+    "name": "GEO Starter",
+    "price": "$109",
+    "unit": "per month",
+    "note": "AI search visibility; 7-day free trial"
+   },
+   {
+    "name": "GEO Scale",
+    "price": "$449",
+    "unit": "per month",
+    "note": "5,000 credits a month, location-level tracking; 7-day free trial"
+   },
+   {
+    "name": "GEO Studio",
+    "price": null,
+    "unit": null,
+    "note": "custom, set up with Uberall's team"
+   }
+  ],
+  "source": "https://uberall.com/en-us/pricing-geo-studio",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.3",
+  "reviews": 236,
+  "source": "https://www.g2.com/products/uberall-2024-01-10/reviews",
+  "checked": "2026-12"
+ }
+}

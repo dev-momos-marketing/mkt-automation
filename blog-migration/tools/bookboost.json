@@ -1,0 +1,82 @@
+{
+ "name": "Bookboost",
+ "website": "https://www.bookboost.io/",
+ "oneLiner": "Malmö-based hospitality CRM and guest messaging platform: one inbox for WhatsApp, email, SMS, web chat, Booking.com and Expedia messages, guest profiles merged from 70+ data sources, campaigns and an AI agent.",
+ "bestFor": "European hotel groups, hostels and apartment operators that want guest messaging and CRM-driven email, SMS and WhatsApp campaigns in one tool, priced per room.",
+ "customers": [
+  {
+   "name": "CIC Hospitality",
+   "source": "https://www.hospitalitynet.org/news/4129236.html"
+  },
+  {
+   "name": "Room Republic",
+   "source": "https://hoteltechreport.com/he/success-stories/marketing/bookboost/room-republic"
+  },
+  {
+   "name": "Nook Society",
+   "source": "https://hoteltechreport.com/success-stories/marketing/bookboost/nook-society"
+  },
+  {
+   "name": "Hiisi Homes & Hotels",
+   "source": "https://hoteltechreport.com/de/success-stories/operations/bookboost/hiisi-homes-hotels"
+  },
+  {
+   "name": "Nobis Hotels",
+   "source": "https://hoteltechreport.com/it/news/nobis"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2025-03-03",
+   "text": "Raised EUR 3.6M in a round led by Vendep Capital to build out AI automation and its hospitality CRM.",
+   "source": "https://www.bookboost.io/post/bookboost-secures-3-million-growth-hospitality-crm"
+  },
+  {
+   "date": "2026",
+   "text": "Ranked #3 globally for guest messaging software in the 2026 HotelTechAwards.",
+   "source": "https://www.hospitalitynet.org/news/4130423.html"
+  }
+ ],
+ "features": [
+  "Unified inbox for WhatsApp, email, SMS, web chat, Booking.com and Expedia messages, with routing",
+  "Guest profiles merged from 70+ sources in a customer data platform with role-based access and audit logs",
+  "AI agent that answers guest messages in several languages and hands complex cases to staff",
+  "Email, SMS and WhatsApp campaigns and broadcasts with A/B testing",
+  "Analytics for campaign ROI and guest lifetime value",
+  "PMS integration included in every plan; open API"
+ ],
+ "featuresSource": [
+  "https://www.bookboost.io/sv",
+  "https://bookboost.io/pricing"
+ ],
+ "pricing": {
+  "text": "Per-room pricing by module: hotels pay per room, hostels per bed and apartments per unit, with a different rate for each property type. PMS integration is included in all plans, annual billing takes 10% off, and multi-property groups get volume pricing on request. Module prices are not quoted because the figures found are third-party.",
+  "source": "https://bookboost.io/pricing",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: bookboost.io and hoteltechreport.com could not be fetched, so facts come from search-result text of Bookboost's pricing and home pages, its funding post and Hospitality Net. Third-party prices not used: Slashdot 'from EUR 99 a month with a free trial'; Toolradar 'Unified Inbox EUR 4 per unit per month, add-ons EUR 1' (garbled). Funding amounts vary by source (EUR 3.6M company figure used; $3.7M ZoomInfo, $4M Dealroom). Room Republic case-study figures ('23% conversion of OTA bookers', '55% more direct bookings') are vendor-reported and not used. The named PMS list was not found. The 99.8% uptime SLA is a vendor statement. Partnerships with CIC Hospitality and UpsellGuru are undated. Independent; no acquisition found. No rating with a confirmed score and count.",
+ "pros": [
+  "Guest messaging and a hospitality CRM with campaigns in one tool",
+  "Booking.com and Expedia messages in the same inbox as WhatsApp, SMS and email",
+  "Transparent pricing model: per room, per bed or per unit, with PMS integration in every plan",
+  "Ranked #3 for guest messaging in the 2026 HotelTechAwards"
+ ],
+ "cons": [
+  {
+   "text": "Priced by module, so messaging, CRM and campaigns add up per room",
+   "source": "https://bookboost.io/pricing"
+  },
+  {
+   "text": "Small company (EUR 3.6M raised in 2025) with customers mostly in Europe",
+   "source": "https://www.bookboost.io/post/bookboost-secures-3-million-growth-hospitality-crm"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "per room (hotels), per bed (hostels) or per unit (apartments) per month; 10% off annual billing",
+  "list": [],
+  "source": "https://bookboost.io/pricing",
+  "checked": "2026-12"
+ }
+}

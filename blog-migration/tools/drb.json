@@ -1,0 +1,98 @@
+{
+ "name": "DRB",
+ "website": "https://drb.com/",
+ "oneLiner": "Car wash point-of-sale and technology company, owned by Vontier (NYSE: VNT) since 2021, whose Patheon, SiteWatch and Washify systems run unlimited memberships, with Catalyst email and SMS marketing automation and branded member apps.",
+ "bestFor": "Tunnel and in-bay car wash operators, from single sites to large chains, that want POS, membership billing and member marketing from one vendor.",
+ "customers": [
+  {
+   "name": "Super Star Car Wash (118 locations, Patheon)",
+   "source": "https://www.businesswire.com/news/home/20260508569322/en/"
+  },
+  {
+   "name": "Mint SmartWash (Patheon)",
+   "source": "https://drb.com/Resources/Learning_Library/mint_patheon_testimonial"
+  },
+  {
+   "name": "Magic Wash (Washify)",
+   "source": "https://drb.com/resources/learning_library/magic_wash_washify_pos"
+  },
+  {
+   "name": "K&G Petroleum (DRB car wash app at 33 sites)",
+   "source": "https://csnews.com/kg-petroleum-goes-live-car-wash-app-33-sites"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2021-03",
+   "text": "DRB Systems acquired Washify Services, a cloud-based car wash POS, which DRB now sells alongside Patheon and SiteWatch.",
+   "source": "https://www.carwash.org/car-wash-news/drb-systems-llc-acquires-washify-services-llc"
+  },
+  {
+   "date": "2021-07",
+   "text": "Vontier agreed to acquire DRB for about $965 million in cash; DRB now describes itself as 'a Vontier company'.",
+   "source": "https://www.businesswire.com/news/home/20210719005364/en"
+  },
+  {
+   "date": "2024-07-09",
+   "text": "Launched Catalyst, a marketing automation platform for car wash operators that combines email and text messaging and syncs customer data from Patheon.",
+   "source": "https://drb.com/getattachment/55db6c26-51e9-458b-a4f4-33d914929697/catalyst_press_release.pdf"
+  },
+  {
+   "date": "2026-04-23",
+   "text": "Previewed an Autonomous Sales Agent concept: an AI kiosk agent that uses POS data to pitch memberships and upgrades, shown at The Car Wash Show in May 2026 to recruit pilot partners; no launch date.",
+   "source": "https://www.carwash.com/drbs-autonomous-sales-agent/"
+  },
+  {
+   "date": "2026-05",
+   "text": "Super Star Car Wash selected Patheon across its 118 locations, with site conversions expected to finish in 2026.",
+   "source": "https://www.businesswire.com/news/home/20260508569322/en/"
+  }
+ ],
+ "features": [
+  "Patheon and SiteWatch tunnel POS and Washify cloud POS, with unlimited membership plans sold at the POS, pay station, website or app",
+  "Catalyst marketing automation: email and text messaging in one platform, a flow builder for automated journeys and campaign analytics, with customer data synced automatically from Patheon",
+  "Transactional email and SMS messages, such as a welcome text for new plan members and upcoming plan reload notices",
+  "Washify email and SMS builder: receipts, promo codes, scheduled or instant texts, automated emails based on past purchases and a template library updated monthly",
+  "Branded mobile apps for members (Beacon Mobile), which work with Patheon for membership management",
+  "Certified Interface Developer program that lets third-party tools such as Rinsed exchange data with Patheon and SiteWatch",
+  "Autonomous Sales Agent for kiosks (concept previewed April 2026, not launched)"
+ ],
+ "pricing": {
+  "text": "No published prices found on DRB's pages; POS, Catalyst and apps are quoted by DRB's sales team.",
+  "source": "https://drb.com/landing_pages/one-car-wash-pos-solution",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "Name and owner checked December 2026: still DRB (legal name DRB Systems, LLC), a Vontier company; no 2025-2026 rebrand or sale found (Vontier's 2026 divestiture was Teletrac Navman, not DRB). Earlier owner New Mountain Capital (pre-2021). In 2020 DRB merged its brands under the DRB masterbrand (Unitec became DRB In-Bay Solutions). Washify is a DRB product, so it shares this sheet. drb.com, businesswire.com and carwash.org could not be fetched (network proxy), so facts come from search results of those pages. The Vontier deal URL and July 2021 date come from search results; the $965M figure from search summaries of Vontier's release. Catalyst release is dated July 9, 2024 in the PDF and July 12, 2024 on DRB's news index. Dropped: 'Magic Wash gains 3,000 unlimited members' (vendor headline). No review management or review inbox found among DRB products. Cancellation and plan-switch automation for Patheon comes from Rinsed's integration, not DRB, so it isn't listed here. No rating found.",
+ "pros": [
+  "POS, membership billing and member marketing from one vendor, so Catalyst campaigns use Patheon data without a separate sync",
+  "Covers tunnel washes (Patheon, SiteWatch) and in-bay automatics (Washify)",
+  "Runs large chains, such as Super Star Car Wash's 118 locations",
+  "Open to third-party CRMs through its Certified Interface Developer program"
+ ],
+ "cons": [
+  {
+   "text": "No published prices; POS and marketing tools are quoted",
+   "source": "https://drb.com/landing_pages/one-car-wash-pos-solution"
+  },
+  {
+   "text": "Catalyst is built around Patheon data, so it isn't a standalone CRM for washes on another POS",
+   "source": "https://drb.com/tunnel_solutions/point-of-sale/patheon/catalyst-car-wash-marketing-automation"
+  },
+  {
+   "text": "No review management module found; reviews need a separate tool",
+   "source": "scope"
+  },
+  {
+   "text": "Its AI sales agent is still a concept looking for pilot partners, with no launch date",
+   "source": "https://www.carwash.com/drbs-autonomous-sales-agent/"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote",
+  "list": [],
+  "source": "https://drb.com/landing_pages/one-car-wash-pos-solution",
+  "checked": "2026-12"
+ }
+}

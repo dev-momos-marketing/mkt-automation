@@ -1,0 +1,122 @@
+{
+ "name": "RepuGen",
+ "website": "https://www.repugen.com/",
+ "oneLiner": "Healthcare reputation management and patient experience software, founded in 2016 by Ajay Prasad, for practices, medical groups, urgent care centers and hospitals; its RepuGenie platform (January 2026) combines review requests, review monitoring, AI replies, sentiment analysis, surveys and listings.",
+ "bestFor": "Healthcare and dental practices that want review requests, monitoring and replies priced per provider, with EHR/practice management integrations such as Dentrix and Eaglesoft.",
+ "customers": [
+  {
+   "name": "MemorialCare",
+   "source": "https://www.repugen.com/blog/healthcare-review-success-memorialcare-repugen"
+  },
+  {
+   "name": "Golden State Dermatology",
+   "source": "https://www.repugen.com/client-results/golden-state-dermatology"
+  },
+  {
+   "name": "Triad Radiology Associates",
+   "source": "https://www.repugen.com/client-results/triad-radiology-associates"
+  },
+  {
+   "name": "ALL Pediatrics",
+   "source": "https://www.repugen.com/client-results/all-pediatrics"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-01",
+   "text": "Launched RepuGenie, one platform for reputation management, patient satisfaction measurement, marketing visibility and AI-powered analytics.",
+   "source": "https://www.repugen.com/blog/repugen-launches-repugenie"
+  },
+  {
+   "date": "2026",
+   "text": "Marked 10 years in business and announced, without dates, a redesigned analytics dashboard, AI conversational insight tools, expanded mobile capabilities and deeper operational trend reporting.",
+   "source": "https://www.repugen.com/blog/repugen-10-years-patient-trust-healthcare-reputation-management"
+  }
+ ],
+ "features": [
+  "Automated patient review requests",
+  "Review monitoring across Google, Healthgrades, Facebook, Vitals, Yelp, WebMD and other sites",
+  "ReplyWize: AI-drafted replies for each review that you can edit and post from the dashboard",
+  "CommentWiz: AI sentiment analysis of patient feedback to show strengths and weaknesses",
+  "AI-generated review summaries",
+  "Custom multi-question patient surveys",
+  "Listings management across 50+ platforms such as Google, Facebook and Yelp",
+  "Text and email broadcast messages that can be scheduled",
+  "EHR/EMR and practice management integrations, including Dentrix and Eaglesoft (RepuGen claims 100+)",
+  "Dental and orthodontic pages; a separate hospital reputation offering",
+  "HIPAA: RepuGen's pricing page says all plans include HIPAA-compliant tools, and its site describes RepuGenie's response tools as HIPAA-compliant"
+ ],
+ "featuresSource": [
+  "https://www.repugen.com/repugenie",
+  "https://www.repugen.com/get-patient-reviews",
+  "https://www.repugen.com/manage-patient-reviews",
+  "https://www.repugen.com/blog/repugen-introduces-ai-powered-review-summaries",
+  "https://www.repugen.com/reputation-marketing-solutions",
+  "https://www.repugen.com/broadcast-messaging",
+  "https://www.repugen.com/partners/ehr-emr-integration",
+  "https://www.repugen.com/dental-reputation-management",
+  "https://www.repugen.com/pricing"
+ ],
+ "pricing": {
+  "text": "Priced per provider per month in three plans: Essentials (core online reputation management), Growth (adds visibility; marked most popular) and RepuGenie (full suite). Dollar amounts aren't shown; you complete a form for an estimate. Price varies with practice size, number of locations and solutions chosen. All plans include HIPAA-compliant tools and a 90-day money-back guarantee; no long-term contract is required. RepuGen's terms let per-unit prices rise by up to 7% at renewal unless it gives notice at least 60 days before.",
+  "source": "https://www.repugen.com/pricing",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: repugen.com could not be reached from this session (host blocked), so facts come from WebSearch result text of repugen.com pages, cited by URL. Founder Ajay Prasad and the 2016 start come from repugen.com/about-us. No acquisition found; Craft.co lists an alias 'Global Marketing Resources' in Irvine, CA (third-party, not used). 'No long-term contract required' comes from the homepage; the 7% renewal increase comes from repugen.com/terms-of-use. HIPAA wording is RepuGen's own (pricing page and RepuGenie page). Dropped: third-party prices that conflict (TrustRadius $79-$129 per provider per month and $99 setup; ITQlick from $9; Software Advice from $299/month); the '$108 per provider/year' free review tracking line on a demo form; the #RepuGen10 'second month free' promotion (may have ended). Two-way texting and appointment reminders appear only on RepuGen blog pages, not a current product page, so they're left out. No dental group case study was found; RepuGen has a 2018-era study of its dental clients' review behavior but its figures weren't retrieved. Dropped vendor stats (525,000+ vs 22,000+ five-star reviews conflict on the anniversary post; '75% of patients need 4 stars'). No rating kept: G2 snippets conflict (4.9 from 6 reviews vs 4.8 from 282), and Capterra shows about 10 reviews.",
+ "pros": [
+  "Built only for healthcare, with dental and orthodontic pages",
+  "Per-provider plans with a 90-day money-back guarantee and no long-term contract",
+  "Integrations with dental practice management systems such as Dentrix and Eaglesoft",
+  "Monitors healthcare review sites such as Healthgrades, Vitals and WebMD alongside Google and Yelp",
+  "AI reply drafts (ReplyWize) and sentiment analysis (CommentWiz) in the RepuGenie platform"
+ ],
+ "cons": [
+  {
+   "text": "No dollar prices on the pricing page; you fill in a form for an estimate",
+   "source": "https://www.repugen.com/pricing"
+  },
+  {
+   "text": "Priced per provider, so a group's bill grows with every dentist and hygienist it adds",
+   "source": "https://www.repugen.com/pricing"
+  },
+  {
+   "text": "Per-unit prices can rise by up to 7% at renewal unless RepuGen gives 60 days' notice",
+   "source": "https://www.repugen.com/terms-of-use"
+  },
+  {
+   "text": "Published case studies are medical groups and specialties (dermatology, radiology, pediatrics); no dental group case study was found",
+   "source": "https://www.repugen.com/client-results/golden-state-dermatology"
+  },
+  {
+   "text": "Focused on reviews, surveys and listings, with no recall or appointment reminder product on its product pages",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "per provider per month; no long-term contract; 90-day money-back guarantee",
+  "list": [
+   {
+    "name": "Essentials",
+    "price": null,
+    "unit": "per provider per month",
+    "note": "Core online reputation management"
+   },
+   {
+    "name": "Growth",
+    "price": null,
+    "unit": "per provider per month",
+    "note": "Reputation management plus visibility; marked most popular"
+   },
+   {
+    "name": "RepuGenie",
+    "price": null,
+    "unit": "per provider per month",
+    "note": "Full suite"
+   }
+  ],
+  "source": "https://www.repugen.com/pricing",
+  "checked": "2026-12"
+ }
+}

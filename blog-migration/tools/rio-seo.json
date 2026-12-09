@@ -1,0 +1,104 @@
+{
+ "name": "Rio SEO",
+ "website": "https://www.rioseo.com/",
+ "oneLiner": "Enterprise local marketing platform (the Local Experience, or LX, platform) for listings, local pages, reviews and ratings, and local social monitoring; a Press Ganey Forsta company since its 2022 combination with Forsta.",
+ "bestFor": "Enterprise multi-location brands in retail, franchise services, banking and hospitality that want listings and branded local pages managed with a services team, and review analytics tied to a wider customer experience program.",
+ "customers": [
+  {
+   "name": "European Wax Center (800+ locations)",
+   "source": "https://www.rioseo.com/resources/case-study/european-wax-center-strips-away-local-listings-issues-to-reveal-lucrative-local-marketing-gains-across-the-brand/"
+  },
+  {
+   "name": "Claire's (2,000+ stores in 17 countries)",
+   "source": "https://www.rioseo.com/resources/case-study/claires/"
+  },
+  {
+   "name": "Betty's Burgers (70+ locations, Australia)",
+   "source": "https://www.rioseo.com/resources/case-study/bettys-burgers-case-study/"
+  },
+  {
+   "name": "evo",
+   "source": "https://www.rioseo.com/resources/case-study/evo-case-study/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2022-07-26",
+   "text": "Forsta and Rio SEO combined, with Rio SEO's technology to be integrated with the Forsta platform; both are owned by Press Ganey.",
+   "source": "https://www.businesswire.com/news/home/20220726005230/en/Forsta-and-Rio-SEO-Combine-to-Provide-Technology-Solutions-Spanning-the-Entire-Customer-Journey-From-Discovery-to-Purchase-to-Brand-Reputation-Advocacy"
+  },
+  {
+   "date": "2025-05",
+   "text": "Press Ganey Forsta, Rio SEO's parent, acquired InMoment, which owns ReviewTrackers, so both review tools now sit in the same group.",
+   "source": "https://www.research-live.com/article/news/press-ganey-forsta-acquires-inmoment/id/5138993"
+  }
+ ],
+ "features": [
+  "Local listings claimed, verified and updated on your behalf, with direct integrations with Google, Apple, Yelp, Bing and Facebook",
+  "Local pages built to the brand's guidelines at no extra cost",
+  "Review response across Google, Apple, Bing, Yelp, Facebook and more from one dashboard, with monitoring, assignment and analytics",
+  "Answer Assist: real-time alerts for negative reviews and response priority by urgency and sentiment",
+  "Review text analytics from Forsta's Genius Text Analytics; review scorecards at brand and location level",
+  "Local Ratings: review collection and on-page ratings, with filters for libel and profanity",
+  "Local Social: monitoring of Facebook, X (Twitter), Instagram, LinkedIn and blogs, with alerts and content sharing"
+ ],
+ "featuresSource": [
+  "https://www.rioseo.com/platform/local-listings/",
+  "https://www.rioseo.com/platform/local-pages/",
+  "https://www.rioseo.com/platform/local-reviews/",
+  "https://www.rioseo.com/blog/ai-for-online-reputation-management/",
+  "https://www.rioseo.com/local-marketing-solutions/customer-experience/",
+  "https://www.rioseo.com/platform/local-ratings/",
+  "https://www.rioseo.com/platform/local-social/"
+ ],
+ "pricing": {
+  "text": "No published prices; Rio SEO quotes enterprise brands directly. Its local pages are built to brand specifications at no extra cost.",
+  "source": "https://www.rioseo.com/platform/local-pages/",
+  "checked": "2026-12"
+ },
+ "status": "acquired",
+ "notes": "December 2026: rioseo.com could not be reached from this session and the session's web-search budget ran out before a 2026 news check, so facts come from earlier search results of Rio SEO's own platform, blog and case-study pages, Business Wire and research-live. No 2026 press release was found to confirm recent activity, but the site and platform pages are live and G2's page was updated in November 2026; no shutdown or rebrand found. Ownership: Rio SEO is a Press Ganey Forsta company (2025 Business Wire release); sources give the acquisition date as July 2022 or February 2022. The LX platform name appears from 2023; the older 'Open Local Platform' name survives in older pages. No pricing page found. Some feature pages are several years old. Case-study results (European Wax Center +28% reservation conversion, Claire's 100% citation accuracy, Betty's Burgers review growth) are vendor-reported and dropped; some case studies are old. No social scheduling confirmed (Local Social describes monitoring, alerts and content sharing). G2: 4.6 from 26 reviews.",
+ "pros": [
+  "Enterprise listings with direct integrations to Google, Apple, Yelp, Bing and Facebook",
+  "Branded local pages built at no extra cost",
+  "Review analytics backed by Forsta's text analytics, useful for brands already running Press Ganey Forsta programs",
+  "Large retail and franchise customers such as Claire's and European Wax Center",
+  "G2 reviewers single out the support team; 4.6/5 on G2"
+ ],
+ "cons": [
+  {
+   "text": "No published prices",
+   "source": "https://www.rioseo.com/"
+  },
+  {
+   "text": "Part of Press Ganey Forsta, which also owns InMoment and ReviewTrackers, so its roadmap sits inside a larger customer experience group",
+   "source": "https://www.research-live.com/article/news/press-ganey-forsta-acquires-inmoment/id/5138993"
+  },
+  {
+   "text": "Local Social covers monitoring and alerts; no social scheduling was found",
+   "source": "https://www.rioseo.com/platform/local-social/"
+  },
+  {
+   "text": "Some G2 reviewers find the interface complex and the reporting limited",
+   "source": "https://www.g2.com/products/rio-seo/reviews?qs=pros-and-cons"
+  },
+  {
+   "text": "Only 26 G2 reviews, so there's little public user feedback",
+   "source": "https://www.g2.com/products/rio-seo/reviews"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote",
+  "list": [],
+  "source": "https://www.rioseo.com/",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.6",
+  "reviews": 26,
+  "source": "https://www.g2.com/products/rio-seo/reviews",
+  "checked": "2026-12"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "name": "EverWash",
+ "website": "https://www.everwash.com/",
+ "oneLiner": "Car wash membership company that sells wash owners membership programs and EverWash Assist, a 24/7 member support service with live call center agents and brand-specific chatbots.",
+ "bestFor": "Car wash operators that want member calls and cancellation requests handled by an outside support team around the clock.",
+ "customers": [],
+ "updates": [
+  {
+   "date": "2023-05-02",
+   "text": "Agreed to acquire JetSpring's car wash support division and relaunched its live call center agents and brand-specific chatbots as EverWash Assist, a 24/7 service for the car wash industry.",
+   "source": "https://www.everwash.com/newsroom/tue-may-02-2023-10-00-17-gmt-0400-eastern-daylight-time-everwash-agrees-to-acquire-jetsprings-car-wash-division-to-launch-everwash-assist-customer-support-service/"
+  }
+ ],
+ "features": [
+  "EverWash Assist: live call center agents answer member calls 24/7, including cancellation calls",
+  "Brand-specific chatbots for the wash's members",
+  "Assist is open to washes that are not EverWash membership partners",
+  "Membership programs for wash owners"
+ ],
+ "pricing": {
+  "text": "No published prices; wash owners contact sales.",
+  "source": "https://www.everwash.com/wash-owners/sales",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "everwash.com could not be fetched (network proxy); facts come from search results of everwash.com pages and the EverWash newsroom. Dropped vendor claims: live agent support 'prevents membership cancellations by over 62%' and '42% decrease in cancellation calls' (everwash.com). Consumer Trustpilot reviews of everwash.com from early 2026 are mostly negative about its consumer app and support (15 reviews); these concern EverWash's own members, not Assist clients. No 2026 product announcements found apart from a Quick Scan launch whose details weren't visible. No review management found. No rating used.",
+ "pros": [
+  "People and chatbots answer member calls 24/7, so wash staff don't take cancellation calls",
+  "Available to washes that don't use EverWash memberships"
+ ],
+ "cons": [
+  {
+   "text": "No published prices",
+   "source": "https://www.everwash.com/wash-owners/sales"
+  },
+  {
+   "text": "A support service run by EverWash's team rather than software your staff runs",
+   "source": "https://everwash.com/everwash-assist"
+  },
+  {
+   "text": "Early-2026 Trustpilot reviews from EverWash members are mostly negative about its app and support",
+   "source": "https://ca.trustpilot.com/review/everwash.com"
+  },
+  {
+   "text": "No review management found; reviews need a separate tool",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote",
+  "list": [],
+  "source": "https://www.everwash.com/wash-owners/sales",
+  "checked": "2026-12"
+ }
+}

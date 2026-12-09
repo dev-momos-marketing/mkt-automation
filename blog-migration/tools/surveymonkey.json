@@ -1,0 +1,146 @@
+{
+ "name": "SurveyMonkey",
+ "website": "https://www.surveymonkey.com/",
+ "oneLiner": "Self-serve online survey platform with AI survey building, benchmarks and published per-user plans; the company (formerly Momentive Global) has been privately owned by STG since 2023 and operates as SurveyMonkey.",
+ "bestFor": "Brands that want to run their own customer surveys at a published price without an enterprise CX program; chains that need store-level dashboards, alerts or review replies will need other tools as well.",
+ "customers": [
+  {
+   "name": "Box",
+   "source": "https://www.surveymonkey.com/resources/box-case-study/"
+  },
+  {
+   "name": "JUST (plant-based foods; SurveyMonkey Audience for market research)",
+   "source": "https://www.surveymonkey.com/curiosity/just-surveymonkey-audience-plant-based-foods/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2023-05",
+   "text": "An investor group led by STG completed its roughly $1.5 billion purchase of Momentive Global, SurveyMonkey's parent; the company now operates as SurveyMonkey.",
+   "source": "https://pitchbook.com/profiles/company/40639-24"
+  },
+  {
+   "date": "2026-05-05",
+   "text": "Launched a Claude connector for building surveys and reading results from Claude.",
+   "source": "https://www.surveymonkey.com/newsroom/surveymonkey-claude-ai-integration/"
+  },
+  {
+   "date": "2026-06",
+   "text": "Launched LaunchPad (AI-powered analysis for market research, June 10) and Insights, which surfaces the main findings from survey results (June 25).",
+   "source": "https://www.surveymonkey.com/newsroom/surveymonkey-announces-surveymonkey-launchpad/"
+  },
+  {
+   "date": "2026-08-12",
+   "text": "Launched a ChatGPT plugin built on the Model Context Protocol.",
+   "source": "https://www.surveymonkey.com/newsroom/surveymonkey-launches-plugin-in-chatgpt/"
+  },
+  {
+   "date": "2026-09-01",
+   "text": "Introduced 'Today's SurveyMonkey': conversational AI survey building, overhauled Benchmarks that compare results with similar organizations, and a redesigned home screen, rolling out across plans from September 2026.",
+   "source": "https://www.surveymonkey.com/newsroom/surveymonkey-introduces-todays-surveymonkey/"
+  },
+  {
+   "date": "2026-10-07",
+   "text": "Named John Ouren CEO, succeeding Eric Johnson; Ouren joined the board after STG's 2023 acquisition and is a former STG operating partner.",
+   "source": "https://www.surveymonkey.com/newsroom/surveymonkey-names-john-ouren-ceo/"
+  }
+ ],
+ "features": [
+  "Survey builder with conversational AI: describe what you want and it drafts the survey",
+  "Benchmarks that compare your results with similar organizations",
+  "Insights that surface the main findings automatically, and thematic analysis of open comments with AI summaries",
+  "Templates, including a retail customer feedback survey",
+  "Advanced logic, white-label branding, multilingual surveys, crosstabs and block randomization on Team Premier",
+  "Connectors for Claude and ChatGPT; a Gemini connector announced",
+  "Enterprise plan with custom terms for larger organizations"
+ ],
+ "featuresSource": [
+  "https://www.surveymonkey.com/newsroom/surveymonkey-introduces-todays-surveymonkey/",
+  "https://www.surveymonkey.com/resources/whats-new-ai-insights/",
+  "https://www.surveymonkey.com/templates/retail-customer-feedback-survey-template/",
+  "https://www.surveymonkey.com/pricing/teams"
+ ],
+ "pricing": {
+  "text": "Team plans billed annually with a 3-user minimum: Team Advantage $30 per user per month (unlimited surveys, 50,000 responses a year) and Team Premier $92 per user per month (100,000 responses a year, plus advanced logic, white-label branding, multilingual surveys and phone support). Individual plans: Advantage Annual $39 a month ($468 a year) and Premier Annual $139 a month ($1,668 a year). A free Basic plan exists. Enterprise is quoted.",
+  "source": "https://www.surveymonkey.com/pricing/teams",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: surveymonkey.com could not be reached from this session, so prices and product facts come from WebSearch result text of SurveyMonkey's pricing and newsroom pages; Capterra and Survicate's 2026 guides show the same Team prices. Company name: Momentive Global was the parent's name before the 2023 take-private; the company now uses SurveyMonkey (newsroom, leadership page). The 2023 deal source is a PitchBook profile; trade-press coverage was not opened. Standard Monthly price conflicts ($149 on the official page per one snippet, $99 per Capterra and SurveySparrow), so it is left out. The Basic plan's response cap could not be confirmed (sources say 10 questions and 40 responses per survey, or other figures). A competitor's guide says GetFeedback Direct retires on December 31, 2026; not confirmed on a SurveyMonkey page, not used. No restaurant, convenience or grocery customer story found; Box and JUST are the stories found. G2 rating from search snippets: 4.4 out of 5; review count about 24,000 and rising (24,043 on a page modified October 24, 2026).",
+ "pros": [
+  "Published prices and a free Basic plan, so a team can start without a sales call",
+  "Conversational AI survey building and automatic Insights",
+  "Benchmarks against similar organizations drawn from 27 years of survey data",
+  "Connectors for Claude and ChatGPT",
+  "Rated 4.4 out of 5 on G2 from about 24,000 reviews"
+ ],
+ "cons": [
+  {
+   "text": "Team plans are billed annually with a 3-user minimum, so the smallest team plan is $1,080 a year",
+   "source": "https://www.surveymonkey.com/pricing/teams"
+  },
+  {
+   "text": "Responses are capped per year (50,000 on Team Advantage, 100,000 on Team Premier), which a busy chain collecting receipt surveys can outgrow",
+   "source": "https://www.surveymonkey.com/pricing/teams"
+  },
+  {
+   "text": "Multilingual surveys and white-label branding need Team Premier at $92 per user per month",
+   "source": "https://www.surveymonkey.com/pricing/teams"
+  },
+  {
+   "text": "A general survey tool: none of the pages seen describe location dashboards, store alerts, case management or public review replies",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "per user per month, billed annually (Team plans); free Basic plan",
+  "list": [
+   {
+    "name": "Basic",
+    "price": "$0",
+    "unit": null,
+    "note": "free plan; response limits not confirmed"
+   },
+   {
+    "name": "Advantage Annual (individual)",
+    "price": "$39",
+    "unit": "per month, billed annually ($468 a year)",
+    "note": null
+   },
+   {
+    "name": "Premier Annual (individual)",
+    "price": "$139",
+    "unit": "per month, billed annually ($1,668 a year)",
+    "note": null
+   },
+   {
+    "name": "Team Advantage",
+    "price": "$30",
+    "unit": "per user per month, billed annually",
+    "note": "minimum 3 users; 50,000 responses a year"
+   },
+   {
+    "name": "Team Premier",
+    "price": "$92",
+    "unit": "per user per month, billed annually",
+    "note": "minimum 3 users; 100,000 responses a year"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "unit": null,
+    "note": "quote from sales"
+   }
+  ],
+  "source": "https://www.surveymonkey.com/pricing/teams",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.4",
+  "reviews": 24043,
+  "source": "https://www.g2.com/products/surveymonkey/reviews",
+  "checked": "2026-12"
+ }
+}

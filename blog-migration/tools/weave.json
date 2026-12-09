@@ -1,0 +1,122 @@
+{
+ "name": "Weave",
+ "website": "https://www.getweave.com/",
+ "oneLiner": "Patient communication and front-office platform for dental and other healthcare practices: phones, texting, appointment and recall reminders, Google review requests, payments and insurance verification; taken private by Francisco Partners in October 2026.",
+ "bestFor": "Dental practices and DSOs that want phones, texting, reminders, recall and reviews from one vendor, with a multi-location login for groups.",
+ "customers": [
+  {
+   "name": "Dental Care Alliance (DSO, 370+ locations)",
+   "source": "https://www.getweave.com/press-releases/weave-adds-largest-multi-location-customer-ever/"
+  },
+  {
+   "name": "Let's Go Dental (16 locations, El Paso, TX)",
+   "source": "https://www.getweave.com/case-studies/lets-go-dental-maximizes-efficiency-with-call-intelligence/"
+  },
+  {
+   "name": "SGA Dental Partners (120 locations)",
+   "source": "https://www.getweave.com/dso-ai-roi/"
+  },
+  {
+   "name": "Dunwell Dentistry",
+   "source": "https://content.getweave.com/wp-content/uploads/2023/03/Dunwell-Dentistry-Weave-Case-Study.pdf"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2022-02",
+   "text": "Dental Care Alliance, a DSO supporting more than 370 practice locations, became Weave's largest multi-location customer after a 2021 pilot in 19 offices.",
+   "source": "https://www.getweave.com/press-releases/weave-adds-largest-multi-location-customer-ever/"
+  },
+  {
+   "date": "2024-06",
+   "text": "Launched a platform for multi-location healthcare groups to help DSOs standardize operations.",
+   "source": "https://www.getweave.com/press-releases/weave-launches-new-platform-for-multi-location-healthcare-practices/"
+  },
+  {
+   "date": "2025",
+   "text": "Announced Weave Insurance Eligibility, which uses robotic process automation for dental insurance verification, and was selected as the American Dental Association's endorsed patient engagement solution.",
+   "source": "https://www.businesswire.com/news/home/20260218591820/en/Weave-Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results/"
+  },
+  {
+   "date": "2026-08-18",
+   "text": "Agreed to be acquired by Francisco Partners for about $650 million in cash ($7.40 per share).",
+   "source": "https://siliconangle.com/2026/08/18/healthcare-software-firm-weave-communications-to-go-private-after-being-acquired-by-francisco-partners/"
+  },
+  {
+   "date": "2026-10-26",
+   "text": "Francisco Partners completed the acquisition; Weave left the NYSE (WEAV) and stays a private company under its own name, headquartered in Lehi, Utah.",
+   "source": "https://s21.q4cdn.com/507868397/files/doc_news/Francisco-Partners-Completes-Acquisition-of-Weave-2026.pdf"
+  }
+ ],
+ "features": [
+  "Automated appointment reminders by text or email, customized by timing, appointment type and patient name; patients confirm by text",
+  "Automated recall reminders",
+  "Google review requests sent automatically by text and email after every appointment, with a dashboard of new reviews and response status",
+  "Multi-location review response tools and one login to manage every office and its settings",
+  "Missed-call texting",
+  "Bulk texting, with monthly allotments from 1,500 to 15,000 messages depending on the plan",
+  "Call Intelligence for tracking and analyzing calls",
+  "Weave Insurance Eligibility for automated dental insurance verification",
+  "HIPAA: Weave's enterprise page describes a single HIPAA-compliant platform and says it offers a BAA with all customers"
+ ],
+ "featuresSource": [
+  "https://www.getweave.com/weave-enterprise/dso/",
+  "https://www.getweave.com/google-review-management-tool/",
+  "https://www.getweave.com/industry/dentistry/",
+  "https://www.getweave.com/pricing/",
+  "https://www.getweave.com/weave-enterprise/",
+  "https://www.getweave.com/case-studies/lets-go-dental-maximizes-efficiency-with-call-intelligence/"
+ ],
+ "pricing": {
+  "text": "A base plan from $199 a month, with add-on bundles from $149 or individual solutions at varying prices. The pricing page lists Pro, Elite and Ultimate tiers; bulk texting allotments range from 1,500 to 15,000 messages a month by tier. Confirmations are included in every plan.",
+  "source": "https://www.getweave.com/plans/",
+  "checked": "2026-12"
+ },
+ "status": "acquired",
+ "notes": "December 2026: getweave.com could not be reached from this session (host blocked); facts come from WebSearch result text of getweave.com pages and trade press, cited by URL. Ownership: Francisco Partners deal announced August 18, 2026 and completed October 26, 2026 (Weave release PDF on its investor CDN; also Vision Monday, Orrick). Weave keeps its name and product. The TrueLark acquisition (agentic front-office automation) is mentioned only in a third-party earnings-call summary; its date wasn't confirmed, so it isn't in updates. Tier prices for Pro, Elite and Ultimate weren't in the results; activation fees appear only on partner pages ($500 on a Trainual offer, $1,950 on Enterprise Telecom Partners, waived for members) and are not used. HIPAA and BAA wording is Weave's own (enterprise pages); the search text didn't pin which of the two enterprise pages carries the 'HIPAA-compliant platform' line. Dropped vendor stats: '44% more on-time appointments', 'up to two hours a day saved', '38 new Google reviews per customer', SGA's '$13.9K additional revenue per month' and the 'G2 4.6 from 375+ reviews' figure quoted on Weave's own site (not seen on G2), so no rating.",
+ "pros": [
+  "Reminders, recall, review requests and texting in one tool built for dental offices",
+  "One login for every office, with multi-location review response tools for DSOs",
+  "DSO customers include Dental Care Alliance (370+ locations) and SGA Dental Partners (120 locations)",
+  "Endorsed by the American Dental Association as its patient engagement solution",
+  "Published starting price: base plan from $199 a month"
+ ],
+ "cons": [
+  {
+   "text": "Only the starting price is published; bundles from $149 and tier prices add to the $199 base plan",
+   "source": "https://www.getweave.com/plans/"
+  },
+  {
+   "text": "Taken private by Francisco Partners in October 2026, so roadmap and pricing may change under the new owner",
+   "source": "https://s21.q4cdn.com/507868397/files/doc_news/Francisco-Partners-Completes-Acquisition-of-Weave-2026.pdf"
+  },
+  {
+   "text": "Built around the office phone system and front desk, so a group that only wants reviews and guest feedback pays for more than it uses",
+   "source": "scope"
+  },
+  {
+   "text": "Review requests go to Google; there's no mention of surveys, ticketing or sentiment analysis across locations",
+   "source": "https://www.getweave.com/google-review-management-tool/"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "monthly base plan plus bundles or individual solutions",
+  "list": [
+   {
+    "name": "Base plan",
+    "price": "$199",
+    "unit": "per month",
+    "note": "starting price"
+   },
+   {
+    "name": "Bundles",
+    "price": "$149",
+    "unit": "per month",
+    "note": "starting price for add-on bundles"
+   }
+  ],
+  "source": "https://www.getweave.com/plans/",
+  "checked": "2026-12"
+ }
+}

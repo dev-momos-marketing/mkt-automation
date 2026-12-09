@@ -1,0 +1,59 @@
+{
+ "name": "Way Car Wash",
+ "website": "https://www.way.com/business/car-wash-software/",
+ "oneLiner": "Membership and loyalty platform for car wash operators from Way, the car ownership app company, that combines customer recognition, memberships and follow-up messages triggered by visits and weather.",
+ "bestFor": "Single-site and multi-site car washes that want to turn one-time visitors into members and give members benefits beyond washes.",
+ "customers": [
+  {
+   "name": "Champs Car Wash (early customer quoted in the launch release)",
+   "source": "https://www.way.com/news/way-launches-way-car-wash-for-ai-enhanced-subscriber-growth-and-retention/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026",
+   "text": "Way launched Way Car Wash, a growth platform that combines customer recognition, memberships and follow-up for car wash operators, available nationwide to single-site and multi-site operators.",
+   "source": "https://www.prnewswire.com/news-releases/way-launches-way-car-wash-for-ai-enhanced-subscriber-growth-and-retention-302679976.html"
+  }
+ ],
+ "features": [
+  "QR code payments at the wash",
+  "Captures customer contact details automatically",
+  "Follow-up messages triggered by real visits and weather",
+  "Memberships and customer recognition in one platform instead of separate tools",
+  "Way+ member benefits beyond washes, such as discounts on parking, gas and repairs"
+ ],
+ "pricing": {
+  "text": "No published prices found.",
+  "source": "https://www.way.com/business/car-wash-software/",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "way.com and prnewswire.com could not be fetched (network proxy); facts come from search results of the Way newsroom release, PR Newswire and carwash.com/carwash.org coverage. Launch month not confirmed (search summaries say February 2026; the release date was not visible), so only the year is used. Website path is the parent of Way's car wash software pages (way-plus-benefits, way-advantage-benefits); confirm the preferred link. No review management found. No customer results used. No rating.",
+ "pros": [
+  "Follow-ups triggered by actual visits and weather",
+  "Member benefits beyond the wash through Way+",
+  "Built for single sites as well as chains"
+ ],
+ "cons": [
+  {
+   "text": "No published prices",
+   "source": "https://www.way.com/business/car-wash-software/"
+  },
+  {
+   "text": "New product (2026) with one early customer quoted",
+   "source": "https://www.way.com/news/way-launches-way-car-wash-for-ai-enhanced-subscriber-growth-and-retention/"
+  },
+  {
+   "text": "No review management found; reviews need a separate tool",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote",
+  "list": [],
+  "source": "https://www.way.com/business/car-wash-software/",
+  "checked": "2026-12"
+ }
+}

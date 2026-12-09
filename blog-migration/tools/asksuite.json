@@ -1,0 +1,81 @@
+{
+ "name": "Asksuite",
+ "website": "https://asksuite.com/",
+ "oneLiner": "AI reservation assistant and omnichannel inbox for hotels: the AI agent Sophia answers guests and quotes live rates across WhatsApp, Instagram, Messenger, web chat and email, with a reservation CRM for the sales team.",
+ "bestFor": "Hotels and resorts that take many booking enquiries by WhatsApp and web chat, including in Latin America and Asia, and want an AI agent to quote and book around the clock alongside their reservations team.",
+ "customers": [
+  {
+   "name": "PC Hospitality (May 2026 partnership)",
+   "source": "https://www.pchotels.com/press-release/detail/pc-hospitality-partners-with-asksuite-to-elevate-guest-experience-through-ai-powered-automation"
+  },
+  {
+   "name": "Camino Real Hoteles (Mexico)",
+   "source": "https://asksuite.com/blog/camino-real-hoteles/"
+  },
+  {
+   "name": "ATKV Resorts (South Africa)",
+   "source": "https://asksuite.com/blog/atkv-resorts-success-case/"
+  },
+  {
+   "name": "Filinvest Hospitality (Philippines)",
+   "source": "https://asksuite.com/blog/filinvest-hospitality-success-story-asksuite/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-01",
+   "text": "Hotel Tech Report named Asksuite the #1 hotel chatbot in the 2026 HotelTechAwards.",
+   "source": "https://hoteltechreport.com/news/asksuite-is-the-1-hotel-chatbot"
+  },
+  {
+   "date": "2026-05",
+   "text": "PC Hospitality signed a partnership to roll out Asksuite's chatbot automation across its properties.",
+   "source": "https://www.pchotels.com/press-release/detail/pc-hospitality-partners-with-asksuite-to-elevate-guest-experience-through-ai-powered-automation"
+  }
+ ],
+ "features": [
+  "Sophia, an AI agent built for hotels that handles reservation enquiries end to end and works as a copilot for human agents",
+  "Channels: WhatsApp (official Meta API), Instagram, Messenger, web chat and email, with AI and human agents in one live chat",
+  "Real-time availability and rates through connections to 400+ booking engines",
+  "500+ integrations with booking engines, PMSs, CRMs and messaging channels",
+  "AI Data Hub that learns from the hotel's FAQs, PDFs, web pages and PMS",
+  "Omnichannel reservation CRM with an automatic pipeline board (AutoKanban)",
+  "Post-booking messages on channels such as Booking.com"
+ ],
+ "featuresSource": [
+  "https://asksuite.com/",
+  "https://asksuite.com/llms.txt",
+  "https://asksuite.com/blog/sophia-launch/",
+  "https://asksuite.com/whatsapp-integration/"
+ ],
+ "pricing": {
+  "text": "No published prices; plans are quoted by sales according to the hotel's size and needs.",
+  "source": "https://asksuite.com/",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: asksuite.com and hoteltechreport.com could not be fetched, so facts come from search-result text of Asksuite's homepage, llms.txt, blog case studies and the PC Hospitality press release. Pricing: no price list found; a competitor (Visito) says Asksuite charges per property plus booking commissions, which is not confirmed by Asksuite and not used. Funding: about $990K over two rounds through 2021 (CB Insights); no newer funding or acquisition found; independent. Scale claims conflict and are vendor-reported (5,000 hotel clients in 80+ countries; 'nearly 6,000 properties' in a March 2026 headline); not used. Vendor results not used ('$100M+ in direct bookings', ATKV '$150,000', Filinvest '$466K in 4 months'). Asksuite's site shows '4.9/5 on HotelTechReport, 1,000+ verified reviews'; this is the vendor's own banner and could not be checked on Hotel Tech Report, so no rating is kept.",
+ "pros": [
+  "AI agent quotes live rates and availability from 400+ booking engines",
+  "Strong on WhatsApp, through Meta's official API, with AI and human agents in one inbox",
+  "Reservation CRM for following up open quotes",
+  "Named #1 hotel chatbot in the 2026 HotelTechAwards"
+ ],
+ "cons": [
+  {
+   "text": "No published prices",
+   "source": "https://asksuite.com/"
+  },
+  {
+   "text": "Built around pre-booking sales and reservation enquiries; the sources reviewed describe no check-in or guest survey features",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote",
+  "list": [],
+  "source": "https://asksuite.com/",
+  "checked": "2026-12"
+ }
+}

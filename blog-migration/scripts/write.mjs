@@ -6,7 +6,8 @@
 // (or replaces the embed with that id there); the other embeds stay as they are.
 // A post that isn't in Framer yet is created as a draft when posts/<slug>.json gives its title,
 // description, author, tag and publish date (see newPostFields in posts.mjs); a person turns Draft
-// off and publishes it in Framer.
+// off and publishes it in Framer. For a post that is already there, posts/<slug>.json (if any) also
+// replaces its Title and Description; its other fields stay as they are.
 // A dry run unless --apply is given; never publishes.
 //
 // Usage: npm run write -- --posts restaurant-intelligence [--apply]
@@ -75,6 +76,17 @@ try {
         const embeds = new Map([...existing, ...added])
         const found = checkPost(html, { embeds, paths })
         if (found.length) { problems.push(...found.map(p => `${slug}: ${p}`)); continue }
+        // A rewrite with posts/<slug>.json also gets the new title and description.
+        const meta = metas.get(slug)
+        const renamed = {}
+        if (meta) {
+            const { fieldData: metaFields, problems: wrong } = newPostFields(meta, fields)
+            if (wrong.length) { problems.push(...wrong.map(p => `${slug}: ${p}`)); continue }
+            for (const name of ["Title", "Description"]) {
+                const f = fields.find(x => x.name === name)
+                if (f && metaFields[f.id] && metaFields[f.id].value !== item.fieldData[f.id]?.value) renamed[f.id] = metaFields[f.id]
+            }
+        }
         const before = String(item.fieldData[content.id]?.value ?? "")
         const unused = [...embeds.keys()].filter(id => !embedLines(html).includes(id))
         // Translations that exist stay as they are, marked for review.
@@ -83,6 +95,7 @@ try {
         say(`${apply ? "Writing" : "Would write"} ${slug}: ${words(before)} → ${words(html)} words, ${(html.match(/<h2\b/g) ?? []).length} sections, ${(html.match(/<a\b/g) ?? []).length} links, embeds ${embedLines(html).join(", ") || "none"}` +
             `${unused.length ? ` (not placed: ${unused.join(", ")})` : ""}` +
             `${added.size ? `; Embeds field: ${[...added.keys()].map(id => `${id} ${existing.has(id) ? "replaced" : "added"}`).join(", ")}` : ""}` +
+            `${Object.keys(renamed).length ? `; new ${Object.keys(renamed).map(id => fields.find(f => f.id === id).name.toLowerCase()).join(" and ")}: "${meta.title}"` : ""}` +
             `; translations marked for review: ${translated.map(id => locales.find(l => l.id === id)?.code ?? id).join(", ") || "none"}.`)
         const fieldData = {
             [content.id]: {
@@ -90,6 +103,7 @@ try {
                 valueByLocale: Object.fromEntries(translated.map(id => [id, { action: "ignore", needsReview: true }])),
             },
         }
+        Object.assign(fieldData, renamed)
         // Translated Embeds values are left alone: the translated text has the old embed lines.
         if (added.size) fieldData[embedsField.id] = { type: "string", value: serializeEmbeds([...embeds].map(([id, code]) => ({ id, html: code }))) }
         updates.push({ slug, embeds: embedLines(html).length, added: [...added.keys()], item: { id: item.id, fieldData } })

@@ -1,0 +1,141 @@
+{
+ "name": "Synup",
+ "website": "https://www.synup.com/",
+ "oneLiner": "Local marketing platform for agencies and multi-location brands covering listings across 100+ publishers, reviews, social publishing, rank tracking and AI search visibility, rebuilt in 2026 around its Sydekick AI agent.",
+ "bestFor": "Multi-location brands, franchises and the agencies that serve them that want listings, reviews and social in one tool at a published price, up to about 50 locations per plan.",
+ "customers": [
+  {
+   "name": "Jiffy Lube (2,000+ franchise locations, 252 operators)",
+   "source": "https://synup.com/customer-stories/jiffy-lube-case-study"
+  },
+  {
+   "name": "Goodwill Industries of Southern Arizona (40 locations)",
+   "source": "https://synup.com/case-studies/goodwill-case-study"
+  },
+  {
+   "name": "Palm Beach Tan",
+   "source": "https://synup.com/case-studies/palm-beach-tan"
+  },
+  {
+   "name": "Binny's Beverage Depot",
+   "source": "https://synup.com/case-studies/binnys-beverage"
+  },
+  {
+   "name": "AMM Collision",
+   "source": "https://synup.com/case-studies/amm-collision-case-study"
+  },
+  {
+   "name": "Woops! Macarons (franchise)",
+   "source": "https://synup.com/case-studies/woops-macarons"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-04",
+   "text": "Launched an MCP server so agencies can build their own AI agents on Synup for tasks such as review responses and listings management.",
+   "source": "https://www.prweb.com/releases/synup-launches-mcp-server-to-power-ai-driven-workflows-for-marketing-agencies-302746739.html"
+  },
+  {
+   "date": "2026-08-19",
+   "text": "Launched Sydekick, an autonomous AI agent that carries out local marketing work across listings, reviews, social, local SEO and AI visibility; Synup says it rebuilt the platform around the agent and runs it on models and inference it owns.",
+   "source": "https://www.newsfilecorp.com/release/309816"
+  }
+ ],
+ "features": [
+  "Listings management across 100+ publisher integrations",
+  "Review monitoring and responses across locations",
+  "Social publishing included in every plan",
+  "Local rank tracking and AI search visibility tracking",
+  "Sydekick AI agent that proposes and carries out local marketing tasks for approval",
+  "Campaigns for localized Google Business Profile content",
+  "White-label for agencies from the Premium plan",
+  "MCP server for building AI agents on Synup data"
+ ],
+ "featuresSource": [
+  "https://synup.com/pricing",
+  "https://www.newsfilecorp.com/release/309816",
+  "https://synup.com/case-studies/palm-beach-tan"
+ ],
+ "pricing": {
+  "text": "Published, banded by location count, with the same features on every plan: Solo $49 a month for 1 location (20,000 credits a month); Premium $299 a month for up to 10 locations; Pro $499 a month for up to 25; Scale $899 a month for up to 50; custom above 50 locations. Annual billing saves 20%. White-label starts on Premium. The 14-day free trial covers the Solo plan; a paid Premium subscription is charged immediately.",
+  "source": "https://synup.com/pricing",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: synup.com could not be reached from this session; prices come from search results of synup.com/pricing. Synup's own pages conflict: the free-trial page says 'from $199/month for up to 5 locations', the white-label page lists Premium $239 / Pro $399 / Scale $719, and a Listings Pro page lists $35 per location as an add-on to older plans; the main pricing page figures are used. The Pro and Scale location caps (25 and 50) come from the main pricing page's per-location math ($19.96 and $17.98 per location) and a third-party tracker. One outlet reports Sydekick moved to pay-per-task pricing; not confirmed, not used. Sydekick press dated August 19, 2026 (other syndications date it September 1). Vendor results (Jiffy Lube +116% reviews, Sydekick 94% approval rate, 2M+ locations managed) are vendor-reported and dropped. No funding or acquisition found. G2 rating varies by snapshot (4.6 from 335-343 reviews; older snapshots 4.5).",
+ "pros": [
+  "Published prices with every feature on every plan",
+  "Listings, reviews and social publishing included, not sold as add-ons",
+  "14-day free trial",
+  "Franchise customer stories, such as Jiffy Lube's 2,000+ locations",
+  "Sydekick AI agent and an MCP server for AI-driven workflows",
+  "4.6/5 on G2"
+ ],
+ "cons": [
+  {
+   "text": "Plans stop at 50 locations; larger brands get a custom quote",
+   "source": "https://synup.com/pricing"
+  },
+  {
+   "text": "The free trial covers only the Solo plan; Premium is charged as soon as you subscribe",
+   "source": "https://synup.com/pricing"
+  },
+  {
+   "text": "Synup's own pages list different prices for the same plans",
+   "source": "https://synup.com/free-trial/"
+  },
+  {
+   "text": "Much of the product and pricing is aimed at agencies (white-label plans, an MCP server for agencies), so a brand buying direct may pay for agency features it won't use",
+   "source": "https://www.prweb.com/releases/synup-launches-mcp-server-to-power-ai-driven-workflows-for-marketing-agencies-302746739.html"
+  },
+  {
+   "text": "G2 reviewers mention a learning curve for advanced features and occasional delays in syncing updates",
+   "source": "https://www.g2.com/compare/synup-vs-yext"
+  }
+ ],
+ "plans": {
+  "trial": "14-day free trial on the Solo plan",
+  "billing": "monthly by location band; annual billing saves 20%",
+  "list": [
+   {
+    "name": "Solo",
+    "price": "$49",
+    "unit": "per month",
+    "note": "1 location; 20,000 credits a month; no white-label"
+   },
+   {
+    "name": "Premium",
+    "price": "$299",
+    "unit": "per month",
+    "note": "up to 10 locations; white-label"
+   },
+   {
+    "name": "Pro",
+    "price": "$499",
+    "unit": "per month",
+    "note": "up to 25 locations"
+   },
+   {
+    "name": "Scale",
+    "price": "$899",
+    "unit": "per month",
+    "note": "up to 50 locations"
+   },
+   {
+    "name": "Custom",
+    "price": null,
+    "unit": null,
+    "note": "above 50 locations"
+   }
+  ],
+  "source": "https://synup.com/pricing",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.6",
+  "reviews": 335,
+  "source": "https://www.g2.com/products/synup/reviews",
+  "checked": "2026-12"
+ }
+}

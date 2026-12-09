@@ -1,0 +1,99 @@
+{
+ "name": "Rinsed",
+ "website": "https://www.rinsed.co/",
+ "oneLiner": "Car wash CRM for membership marketing and retention that connects to the wash's POS and website, with Salespath for in-driveway membership sales and Support Agent, an AI phone agent for member calls.",
+ "bestFor": "Express and tunnel car washes, from single sites to chains, that sell unlimited wash memberships and want member marketing, online sign-up and loyalty built on their POS data.",
+ "customers": [
+  {
+   "name": "Camel Express Car Wash (five locations, Support Agent)",
+   "source": "https://www.casestudies.com/company/rinsed/case-study/how-camel-express-car-wash-automated-98-of-tickets-and-hit-an-18-downsell-capture-rate-with-support-agent"
+  },
+  {
+   "name": "Tiger Fuel (TigerWash club, linked to its c-store rewards through Paytronix)",
+   "source": "https://finance.yahoo.com/news/tiger-fuel-connects-car-wash-084451771.html"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2023-04-25",
+   "text": "Announced a $20 million Series B investment from VMG Technology; VMG General Partner Carle Stenmark joined Rinsed's board.",
+   "source": "https://prnewswire.com/news-releases/rinsed-the-car-wash-crm-announces-20-million-in-series-b-financing-from-vmg-technology-301805629.html"
+  },
+  {
+   "date": "2024-05",
+   "text": "Acquired Ignite Wash, a salesperson management platform for car washes, adding real-time sales analytics and gamification for in-driveway membership sales (now Salespath).",
+   "source": "https://www.privsource.com/acquisitions/deal/LXSDxm"
+  },
+  {
+   "date": "2026-02",
+   "text": "Tiger Fuel linked its TigerWash car wash club on Rinsed with its Market c-store rewards through an integration with Paytronix.",
+   "source": "https://finance.yahoo.com/news/tiger-fuel-connects-car-wash-084451771.html"
+  },
+  {
+   "date": "2026-03",
+   "text": "NXT Wash announced an expanded partnership with Rinsed; the integrated product was in beta for operators using both platforms.",
+   "source": "https://www.motorcitywashworks.com/wp-content/uploads/2026/03/NXT-Wash-PR-Rinsed.pdf"
+  },
+  {
+   "date": "2026-05",
+   "text": "Removed all published prices from its pricing page and replaced them with a custom quote form.",
+   "source": "https://pricingsaas.com/companies/rinsed/diffs/2026W20"
+  }
+ ],
+ "features": [
+  "The Car Wash CRM: customer data from the wash's POS and website, marketing tools and business metrics in one platform",
+  "Online membership sales through Rinsed checkout on the wash's website",
+  "CRM covers retail (non-member) customers as well as members, so washes can market to retail customers and convert them to members",
+  "Rewards Loyalty Program included with The Car Wash CRM: rewards for referrals, promotion participation and membership milestones, with push notifications about expiring cards, earned points and offers",
+  "Customer App add-on that puts the membership on the customer's phone",
+  "Salespath (from the 2024 Ignite Wash acquisition) for in-driveway membership sales, with real-time sales analytics and gamification for staff",
+  "Support Agent: automated phone agent for common member requests such as membership changes and cancellations; identifies members by phone number or barcode, speaks 16 languages, works 24/7, with call recordings, transcripts and automation logs in a dashboard",
+  "With DRB Patheon, cancellations, plan switches and other service tickets can be handled automatically",
+  "POS integrations including DRB Patheon and SiteWatch (Rinsed is a DRB Certified Interface Developer) and NXT Wash",
+  "Quarterly car wash industry reports built from data across 3,000+ locations"
+ ],
+ "pricing": {
+  "text": "No published prices since May 2026; the pricing page is now a custom quote form. Before that, Rinsed listed The Car Wash CRM at $765 per location per month plus a $599 one-time implementation fee per location and a 4% recurring commission on new online sales, Salespath at $900 per location per month and Support Agent at $449 per month, billed month-to-month with no long-term contract.",
+  "source": "https://pricingsaas.com/companies/rinsed",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: rinsed.co, carwash.org and capterra.com could not be fetched from this session (blocked by the network proxy), so facts come from search results of rinsed.co, trade press (carwash.org, carwash.com), PR Newswire and the PricingSaaS change log. Independent: no acquisition of Rinsed found; it acquired Ignite Wash (May 2024). An earlier $12M Series A (May 2022) appears only in search summaries, not used. Historical prices come from a PricingSaaS snapshot of rinsed.co/pricing (also quoted by guideflow.com); one third-party guide gives Support Agent a $499 implementation fee, the pricing snapshot does not list one; current prices need a quote. The implementation fee exists because setup integrates with the wash's POS (rinsed.co/pricing via search). Sonny's, ICS, Micrologic, Washify and AMP appear as Rinsed POS integrations only in third-party listings (welcome.ai) and search summaries of rinsed.co, so only DRB and NXT are listed as features. Support Agent launch year not confirmed (announcement mentions a January 28 demo). Customer count: 3,000+ car washes (carwash.org) and 5,000,000+ active members (rinsed.co) are vendor figures, not used as claims. Dropped vendor results: Camel Express '98% of tickets automated' and '18% downsell capture'. No native review management or review inbox found on Rinsed's pages; Birdeye and ReviewFlowz sell review-request integrations for Rinsed users. Rinsed's Q2 2026 report (July 22, 2026) said member churn reached a new high (carwash.com). No rating: Capterra page could not be read and no score/count seen in snippets.",
+ "pros": [
+  "Built only for car wash memberships: online sign-up, retail-to-member conversion, loyalty rewards and member app",
+  "Connects to the wash's POS, including DRB Patheon and SiteWatch as a DRB Certified Interface Developer",
+  "Support Agent takes membership change and cancellation calls 24/7 in 16 languages",
+  "Salespath adds in-driveway sales tracking for wash staff",
+  "Earlier pricing page described month-to-month billing with no long-term contract"
+ ],
+ "cons": [
+  {
+   "text": "Prices were taken off the site in May 2026; you now ask for a quote",
+   "source": "https://pricingsaas.com/companies/rinsed/diffs/2026W20"
+  },
+  {
+   "text": "The last published price included a 4% recurring commission on new online membership sales on top of $765 per location per month",
+   "source": "https://pricingsaas.com/companies/rinsed"
+  },
+  {
+   "text": "Each location paid a one-time implementation fee because setup integrates with the wash's POS",
+   "source": "https://www.rinsed.co/pricing"
+  },
+  {
+   "text": "Salespath and Support Agent were priced as separate products on top of the CRM",
+   "source": "https://pricingsaas.com/companies/rinsed"
+  },
+  {
+   "text": "No review inbox of its own found; review and survey requests run through integrations such as Birdeye",
+   "source": "https://birdeye.com/integration/rinsed/"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote since May 2026 (previously per location per month, month-to-month)",
+  "list": [],
+  "note": "Last published list (removed May 2026): The Car Wash CRM $765 per location per month + $599 implementation per location + 4% of new online sales; Salespath $900 per location per month; Support Agent $449 per month",
+  "source": "https://pricingsaas.com/companies/rinsed",
+  "checked": "2026-12"
+ }
+}

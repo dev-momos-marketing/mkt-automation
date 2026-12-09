@@ -1,0 +1,94 @@
+{
+ "name": "Semrush Local",
+ "website": "https://www.semrush.com/features/local-seo/",
+ "oneLiner": "Local SEO toolkit from Semrush (owned by Adobe since April 2026): Google Business Profile management with an AI agent, listing management, review management and map rank tracking, priced per location.",
+ "bestFor": "Small and mid-sized multi-location businesses, and their agencies, that already use Semrush and want listings, Google Business Profile and reviews handled at a published per-location price.",
+ "customers": [
+  {
+   "name": "Sam The Concrete Man (franchise)",
+   "source": "https://www.semrush.com/company/stories/samtheconcreteman/"
+  },
+  {
+   "name": "Taster (300+ locations, through agency LoudLocal)",
+   "source": "https://agencies.semrush.com/loudlocal/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-04-28",
+   "text": "Adobe completed its acquisition of Semrush; Semrush's tools are being tied into Adobe's customer experience products (Adobe CX Enterprise).",
+   "source": "https://news.adobe.com/news/2026/04/adobe-completes-semrush-acquisition"
+  }
+ ],
+ "features": [
+  "AI agent that automates Google Business Profile management, including AI-generated posts and automated photo posting",
+  "Review auto-replies",
+  "Listing management (Pro): 70+ US directories, 40+ international directories and voice platforms including Amazon Alexa, Apple Maps, Bing and Google",
+  "Review management (Pro): monitoring across 44+ platforms such as Google, Facebook and Yelp, review requests by email and SMS, alerts and competitor review monitoring",
+  "Map Rank Tracker (375 credits on Base, 1,225 on Pro)",
+  "Team sharing of locations"
+ ],
+ "featuresSource": [
+  "https://www.semrush.com/pricing/local/",
+  "https://www.semrush.com/listings-management/start/",
+  "https://www.semrush.com/review-management/start/",
+  "https://www.semrush.com/kb/1391-semrush-local"
+ ],
+ "pricing": {
+  "text": "Per location, billed annually: Base $30 per location per month (AI agent for Google Business Profile, review auto-replies, Map Rank Tracker 375 credits; no listing management); Pro $60 per location per month (adds listing management, review management and generation, advanced Google Business Profile management, 1,225 credits); Business is custom-priced, with special pricing for 20+ locations.",
+  "source": "https://www.semrush.com/pricing/local/",
+  "checked": "2026-12"
+ },
+ "status": "acquired",
+ "notes": "December 2026: semrush.com could not be reached from this session; facts come from search results of Semrush's own pricing, product and knowledge-base pages and Adobe's newsroom. Semrush's 2026 blog and older articles describe a $50 'Local Essentials' tier that adds listing management; the current pricing page shows Base/Pro/Business, which is used. Directory counts differ by page (70+ US and 40+ international vs '150+ globally'). Deal value of the Adobe acquisition not stated in the sources read. No G2 rating specific to Semrush Local (Semrush overall is 4.4 on G2, not used). Sam The Concrete Man story gives no metrics; the Taster story is on Semrush's agency directory.",
+ "pros": [
+  "Published per-location prices",
+  "AI agent for Google Business Profile posts, photos and review replies on the entry plan",
+  "Listings sync to 70+ US and 40+ international directories plus voice platforms on Pro",
+  "Sits inside the wider Semrush SEO toolkit"
+ ],
+ "cons": [
+  {
+   "text": "Listing management and full review management need the Pro plan at $60 per location per month",
+   "source": "https://www.semrush.com/pricing/local/"
+  },
+  {
+   "text": "Price is per location, so cost grows with every location; special pricing is offered only from 20 locations",
+   "source": "https://www.semrush.com/listings-management/start/"
+  },
+  {
+   "text": "Owned by Adobe since April 2026, so its roadmap now follows Adobe's CX Enterprise plans",
+   "source": "https://news.adobe.com/news/2026/04/adobe-completes-semrush-acquisition"
+  },
+  {
+   "text": "Built around search visibility; no social publishing beyond Google Business Profile posts and no customer surveys",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "per location per month, billed annually",
+  "list": [
+   {
+    "name": "Base",
+    "price": "$30",
+    "unit": "per location per month, billed annually",
+    "note": "no listing management"
+   },
+   {
+    "name": "Pro",
+    "price": "$60",
+    "unit": "per location per month, billed annually",
+    "note": "adds listing and review management"
+   },
+   {
+    "name": "Business",
+    "price": null,
+    "unit": null,
+    "note": "custom; special pricing for 20+ locations"
+   }
+  ],
+  "source": "https://www.semrush.com/pricing/local/",
+  "checked": "2026-12"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "name": "GuestRevu",
+ "website": "https://www.guestrevu.com/",
+ "oneLiner": "London-based guest feedback and online reputation platform for hotels: pre-, in- and post-stay surveys sent through the PMS, review monitoring with AI-drafted replies, review generation and AI analytics.",
+ "bestFor": "Independent hotels and small groups that want guest surveys and review management in one hotel-specific tool, including a free entry plan.",
+ "customers": [],
+ "updates": [
+  {
+   "date": "2026",
+   "text": "Named best guest survey software in the 2026 HotelTechAwards, based on reviews from 489 hotels.",
+   "source": "https://www.hospitalitynet.org/news/4130664.html"
+  },
+  {
+   "date": "2026-03-25",
+   "text": "RMS announced an integration with GuestRevu to send feedback surveys automatically and turn responses into AI insights.",
+   "source": "https://www.rmscloud.com/news/rms-integrates-with-guestrevu-to-automate-guest-feedback"
+  },
+  {
+   "date": "2026-10",
+   "text": "Hosted its 2026 GREAT Awards for client hotels in Europe, the Americas and APAC, in London.",
+   "source": "https://www.hospitalitynet.org/news/4135076/celebrating-hospitality-excellence-2026-guestrevu-great-awards-europe-america-apac-winners-announced"
+  }
+ ],
+ "features": [
+  "Customizable pre-stay, in-stay and post-stay guest surveys",
+  "Surveys sent automatically after checkout through the PMS integration",
+  "Online reviews in one place, with AI-drafted replies the team edits or approves before posting",
+  "Review generation: happy survey respondents are invited to post on Google and Tripadvisor",
+  "Sentiment analysis and AI Analytics that sums up feedback into themes",
+  "Integrations with Cloudbeds, Apaleo, Guesty, RMS and NightsBridge"
+ ],
+ "featuresSource": [
+  "https://www.guestrevu.com/",
+  "https://www.guestrevu.com/surveys",
+  "https://www.guestrevu.com/reputation-management",
+  "https://www.capterra.com/p/186975/GuestRevu",
+  "https://hub.guestrevu.com/guestrevu-nightsbridge"
+ ],
+ "pricing": {
+  "text": "A free plan, GuestRevu LITE ('free forever'). Paid plans are per property per month with a 30-day free trial (as listed on the Apaleo store); prices are not published.",
+  "source": "https://hub.guestrevu.com/get-guestrevu-lite",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: guestrevu.com and hoteltechreport.com could not be fetched, so facts come from search-result text of GuestRevu's own pages, its Apaleo and Capterra listings and Hospitality Net. No named customers were found in the sources read (GREAT Awards winners were not listed in the results), so customers is empty. Languages supported were not found. Hotel Tech Report ranks it 1 of 25 in guest survey software and #3 in reputation management (search snippet); GuestRevu says it has won the HotelTechAwards six times. A Hotel Tech Report summary says reviewers want stronger multi-property reporting. No acquisition or funding news found; independent. No rating with a confirmed score and count.",
+ "pros": [
+  "Free plan (GuestRevu LITE) and a 30-day free trial",
+  "Surveys and reviews in one hotel-specific tool, with AI-drafted replies you approve",
+  "Turns happy survey respondents into Google and Tripadvisor reviews",
+  "Best guest survey software in the 2026 HotelTechAwards"
+ ],
+ "cons": [
+  {
+   "text": "Reviewers on Hotel Tech Report want stronger multi-property reporting",
+   "source": "https://hoteltechreport.com/marketing/reputation-review-management/guestrevu"
+  },
+  {
+   "text": "Paid plan prices aren't published",
+   "source": "https://store.apaleo.com/apps/guestrevu"
+  }
+ ],
+ "plans": {
+  "trial": "30-day free trial",
+  "billing": "per property per month",
+  "list": [
+   {
+    "name": "GuestRevu LITE",
+    "price": "$0",
+    "unit": "free forever",
+    "note": "entry plan"
+   }
+  ],
+  "source": "https://hub.guestrevu.com/get-guestrevu-lite",
+  "checked": "2026-12"
+ }
+}

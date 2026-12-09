@@ -1,0 +1,111 @@
+{
+ "name": "BrightLocal",
+ "website": "https://www.brightlocal.com/",
+ "oneLiner": "Privately held local SEO platform from Brighton, UK, for businesses and agencies: local rank and grid tracking, citation building and listings, Google Business Profile management and review monitoring, with published per-location prices.",
+ "bestFor": "Multi-location businesses and their agencies that care most about local search rankings and listings accuracy and want published per-location prices rather than an enterprise reputation suite.",
+ "customers": [
+  {
+   "name": "Kumon (650 UK and Ireland locations)",
+   "source": "https://www.brightlocal.com/case-studies/kumon/"
+  },
+  {
+   "name": "PuroClean (franchise)",
+   "source": "https://www.brightlocal.com/case-studies/puroclean/"
+  },
+  {
+   "name": "Martindale-Avvo",
+   "source": "https://www.brightlocal.com/case-studies/martindale-avvo/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-04-08",
+   "text": "Launched AI Insights, which turns local search data into recommendations (listed as a live beta on BrightLocal's AI roadmap).",
+   "source": "https://www.prnewswire.com/news-releases/brightlocal-launches-ai-insights-to-help-businesses-navigate-increasingly-complex-local-search-302736885.html"
+  },
+  {
+   "date": "2026-07",
+   "text": "Started rolling out a rebuilt BrightLocal platform, replacing the product piece by piece through the rest of 2026.",
+   "source": "https://help.brightlocal.com/hc/en-us/articles/37802560278034-July-2026-Release-Notes"
+  }
+ ],
+ "features": [
+  "Local rank tracking and geo-grid ranking",
+  "Citation Builder: builds and cleans up citations, with listing logins handed over and per-location reporting",
+  "Listings management and Google Business Profile management",
+  "Reputation Manager: review monitoring across sites",
+  "AI Insights recommendations (beta)"
+ ],
+ "featuresSource": [
+  "https://www.brightlocal.com/platform/",
+  "https://www.brightlocal.com/case-studies/kumon/",
+  "https://www.brightlocal.com/case-studies/martindale-avvo/",
+  "https://brightlocal.com/ai-roadmap"
+ ],
+ "pricing": {
+  "text": "Published per-location pricing on three plans, Track, Manage and Grow. For 1 location: Track $41 a month ($369 a year), Manage $54 a month ($485 a year), Grow $65 a month ($584 a year); annual billing saves about 25%. The monthly price rises in location bands, e.g. 6-10 locations: Track $83, Manage $109, Grow $131; 91-100 locations: Track $524, Manage $769, Grow $989. Above 100 locations, pricing is on request.",
+  "source": "https://www.brightlocal.com/pricing/",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: brightlocal.com could not be reached from this session; prices and features come from search results of BrightLocal's own pricing page, help center, platform page and case studies. Some BrightLocal pages still show older prices (Track $29, Manage $36 billed annually) and the help center's 51-60 location figure differs slightly from the pricing page; the pricing page is used. Exactly which features sit in Track, Manage and Grow was not confirmed, so the sheet does not split features by plan. Private company (BrightLocal Ltd, parent BrightLocal Services Ltd); no acquisition or outside investor found. Case-study results (Kumon +63% position-1 rankings, PuroClean +130% organic sessions) are vendor-reported and dropped. No social publishing or messaging features were found. G2: 4.6 from 230 reviews (some comparison pages show 229).",
+ "pros": [
+  "Published per-location prices for every band up to 100 locations",
+  "Strong on local rankings, citations and listings accuracy",
+  "Franchise case studies such as Kumon (650 locations) and PuroClean",
+  "4.6/5 on G2"
+ ],
+ "cons": [
+  {
+   "text": "Above 100 locations, pricing is on request",
+   "source": "https://www.brightlocal.com/pricing/"
+  },
+  {
+   "text": "Built around local SEO and listings; review tools are lighter than a dedicated reputation platform, and no social publishing was found",
+   "source": "scope"
+  },
+  {
+   "text": "The platform is being rebuilt through 2026, so features and screens are changing",
+   "source": "https://help.brightlocal.com/hc/en-us/articles/37802560278034-July-2026-Release-Notes"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "per location band, monthly or annually (annual saves about 25%)",
+  "list": [
+   {
+    "name": "Track",
+    "price": "$41",
+    "unit": "per month for 1 location",
+    "note": "$369 a year billed annually"
+   },
+   {
+    "name": "Manage",
+    "price": "$54",
+    "unit": "per month for 1 location",
+    "note": "$485 a year billed annually"
+   },
+   {
+    "name": "Grow",
+    "price": "$65",
+    "unit": "per month for 1 location",
+    "note": "$584 a year billed annually; 6-10 locations $131 a month"
+   },
+   {
+    "name": "100+ locations",
+    "price": null,
+    "unit": null,
+    "note": "quote on request"
+   }
+  ],
+  "source": "https://www.brightlocal.com/pricing/",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.6",
+  "reviews": 230,
+  "source": "https://www.g2.com/products/brightlocal/reviews",
+  "checked": "2026-12"
+ }
+}
