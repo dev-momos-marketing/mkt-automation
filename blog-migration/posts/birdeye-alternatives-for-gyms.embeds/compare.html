@@ -1,0 +1,94 @@
+
+<div id="cmp">
+<style>
+#cmp,#cmp *{box-sizing:border-box;margin:0;padding:0}
+#cmp{font-family:'Poppins',sans-serif;color:#15181E;width:100%}
+#cmp input{position:absolute;opacity:0;pointer-events:none}
+#cmp .tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:#F5EFEC;border:1px solid #E3DCDA;border-radius:999px;padding:4px;margin-bottom:12px}
+#cmp .tabs label{cursor:pointer;font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;color:#353D4D;transition:background .15s,color .15s}
+#t-not:checked~.tabs label[for=t-not],#t-feat:checked~.tabs label[for=t-feat],#t-cons:checked~.tabs label[for=t-cons]{background:#D73E33;color:#fff}
+#t-not:focus-visible~.tabs label[for=t-not],#t-feat:focus-visible~.tabs label[for=t-feat],#t-cons:focus-visible~.tabs label[for=t-cons]{outline:2px solid #15181E;outline-offset:2px}
+#cmp .wrap{border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
+#cmp table{width:100%;border-collapse:collapse;font-size:16px}
+#cmp thead tr{background:#D73E33}
+#cmp th{text-align:left;padding:14px 20px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+#cmp th:first-child{width:56px}
+#cmp td{padding:16px 20px;vertical-align:middle}
+#cmp td.n{font-size:15px;font-weight:600;color:#D73E33}
+#cmp tr.pick td.n{font-weight:700}
+#cmp td.p a{color:#15181E;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+#cmp tr.pick td.p a{font-weight:600}
+#cmp td.p{white-space:nowrap}
+#cmp .badge{background:#D73E33;color:#fff;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-left:8px;vertical-align:middle}
+#cmp td.c{font-size:16px;line-height:1.6;color:#15181E}
+#cmp .v-not,#cmp .v-feat,#cmp .v-cons,#cmp .h-not,#cmp .h-feat,#cmp .h-cons{display:none}
+#t-not:checked~.wrap .v-not,#t-feat:checked~.wrap .v-feat,#t-cons:checked~.wrap .v-cons,#t-not:checked~.wrap .h-not,#t-feat:checked~.wrap .h-feat,#t-cons:checked~.wrap .h-cons{display:inline}
+@media (max-width:640px){#cmp .tabs{border-radius:14px}#cmp .tabs label{padding:6px 10px;font-size:12px}#cmp th,#cmp td{padding:12px 12px}#cmp th:first-child{width:40px}#cmp td.p{white-space:normal}#cmp .badge{display:inline-block;margin:4px 0 0}#cmp td.c{font-size:15px}}
+</style>
+<input type="radio" name="cmp-tab" id="t-not" checked>
+<input type="radio" name="cmp-tab" id="t-feat">
+<input type="radio" name="cmp-tab" id="t-cons">
+<div class="tabs" role="tablist" aria-label="Compare Birdeye alternatives for gyms and fitness clubs"><label for="t-not">Notable for</label><label for="t-feat">Key features</label><label for="t-cons">Watch out for</label></div>
+<div class="wrap">
+<table>
+<thead><tr><th>#</th><th>Platform</th><th><span class="h-not">Notable For</span><span class="h-feat">Key Features</span><span class="h-cons">Watch Out For</span></th></tr></thead>
+<tbody>
+<tr style="background:#FEF2F2;border-bottom:1px solid #FECACA" class="pick">
+<td class="n">01</td>
+<td class="p"><a href="#th-3">Momos</a><span class="badge">Best Pick</span></td>
+<td class="c"><span class="v-not">Member Recovery · Issues By Club</span><span class="v-feat">Alfie, the service agent · Hand-off for hard cases · Rockie, the intelligence agent · Member surveys · Return tracking</span><span class="v-cons">Quote only · No fitness proof yet · Club software to confirm</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">02</td>
+<td class="p"><a href="#th-4">ABC Fitness</a></td>
+<td class="c"><span class="v-not">Club Software With An AI Agent</span><span class="v-feat">Replify · ABC Ignite Engagement · ABC Glofox · ABC Trainerize and GymSales · Club management and billing</span><span class="v-cons">No published prices · No reviews · New AI pieces</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">03</td>
+<td class="p"><a href="#th-5">Club OS</a></td>
+<td class="c"><span class="v-not">Gym Sales &amp; Follow-Up CRM</span><span class="v-feat">Automated follow-ups · In-house email and text · Sales engagement tools · Retention workflows · Integrations</span><span class="v-cons">No published prices · No review management · Thin public detail</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">04</td>
+<td class="p"><a href="#th-6">Hapana</a></td>
+<td class="c"><span class="v-not">Studio Booking &amp; Member App</span><span class="v-feat">Classes and booking · Memberships and billing · Branded member app · Multi-location control · Workflow automation</span><span class="v-cons">No review module · CRM limits · Phased move</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">05</td>
+<td class="p"><a href="#th-7">Podium</a></td>
+<td class="c"><span class="v-not">Texting, Leads &amp; Payments</span><span class="v-feat">AI Employee · Voice AI agent · Review invitations by text · Shared inbox · Bulk text campaigns</span><span class="v-cons">Quoted pricing · No member billing · Other trades first</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">06</td>
+<td class="p"><a href="#th-8">Reputation</a></td>
+<td class="c"><span class="v-not">Published Per-Location Prices</span><span class="v-feat">Review inbox · Requests by SMS, email or QR code · Surveys · Theme analytics · AI Reputation Manager</span><span class="v-cons">Surveys by plan · Unpriced add-ons · Demo first</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">07</td>
+<td class="p"><a href="#th-9">SOCi</a></td>
+<td class="c"><span class="v-not">Fitness Franchise Control</span><span class="v-feat">Genius Reviews · Review Solicitation and Customer Surveys · 24/7 Chatbots · Listings and local search · Role-based controls</span><span class="v-cons">Custom quotes · No free trial · Package limits</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">08</td>
+<td class="p"><a href="#th-10">Cloutly</a></td>
+<td class="c"><span class="v-not">Mindbody-Triggered Review Requests</span><span class="v-feat">Booking-triggered requests · Front-desk QR codes · One inbox · Draft with AI · Growth extras</span><span class="v-cons">Thin Starter plan · Text limits · Larger groups get a call</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">09</td>
+<td class="p"><a href="#th-11">Pluspoint</a></td>
+<td class="c"><span class="v-not">One Price Per Location</span><span class="v-feat">QR codes and WhatsApp asks · Negative feedback alerts · Surveys by club · Coupons and campaigns · MCP connector</span><span class="v-cons">Listings sync costs extra · Few seats included · Custom price above 30</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">10</td>
+<td class="p"><a href="#th-12">NiceJob</a></td>
+<td class="c"><span class="v-not">Single-Club Reviews &amp; Referrals</span><span class="v-feat">Review requests with reminders · AI review replies · Referral campaigns · Repeat campaigns and broadcasts · Review widgets</span><span class="v-cons">No fitness integrations · Extras on Pro · Priced by customer count</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">11</td>
+<td class="p"><a href="#th-13">Yext</a></td>
+<td class="c"><span class="v-not">Listings &amp; AI Search Visibility</span><span class="v-feat">Knowledge Graph · Listings sync · Yext Pages · Review monitoring and AI replies · Scout</span><span class="v-cons">Custom, annual pricing · No free trial · Small gyms go through partners</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
