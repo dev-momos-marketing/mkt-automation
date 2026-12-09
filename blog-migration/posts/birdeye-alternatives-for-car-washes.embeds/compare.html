@@ -1,0 +1,94 @@
+
+<div id="cmp">
+<style>
+#cmp,#cmp *{box-sizing:border-box;margin:0;padding:0}
+#cmp{font-family:'Poppins',sans-serif;color:#15181E;width:100%}
+#cmp input{position:absolute;opacity:0;pointer-events:none}
+#cmp .tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:#F5EFEC;border:1px solid #E3DCDA;border-radius:999px;padding:4px;margin-bottom:12px}
+#cmp .tabs label{cursor:pointer;font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;color:#353D4D;transition:background .15s,color .15s}
+#t-not:checked~.tabs label[for=t-not],#t-feat:checked~.tabs label[for=t-feat],#t-cons:checked~.tabs label[for=t-cons]{background:#D73E33;color:#fff}
+#t-not:focus-visible~.tabs label[for=t-not],#t-feat:focus-visible~.tabs label[for=t-feat],#t-cons:focus-visible~.tabs label[for=t-cons]{outline:2px solid #15181E;outline-offset:2px}
+#cmp .wrap{border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
+#cmp table{width:100%;border-collapse:collapse;font-size:16px}
+#cmp thead tr{background:#D73E33}
+#cmp th{text-align:left;padding:14px 20px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+#cmp th:first-child{width:56px}
+#cmp td{padding:16px 20px;vertical-align:middle}
+#cmp td.n{font-size:15px;font-weight:600;color:#D73E33}
+#cmp tr.pick td.n{font-weight:700}
+#cmp td.p a{color:#15181E;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+#cmp tr.pick td.p a{font-weight:600}
+#cmp td.p{white-space:nowrap}
+#cmp .badge{background:#D73E33;color:#fff;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-left:8px;vertical-align:middle}
+#cmp td.c{font-size:16px;line-height:1.6;color:#15181E}
+#cmp .v-not,#cmp .v-feat,#cmp .v-cons,#cmp .h-not,#cmp .h-feat,#cmp .h-cons{display:none}
+#t-not:checked~.wrap .v-not,#t-feat:checked~.wrap .v-feat,#t-cons:checked~.wrap .v-cons,#t-not:checked~.wrap .h-not,#t-feat:checked~.wrap .h-feat,#t-cons:checked~.wrap .h-cons{display:inline}
+@media (max-width:640px){#cmp .tabs{border-radius:14px}#cmp .tabs label{padding:6px 10px;font-size:12px}#cmp th,#cmp td{padding:12px 12px}#cmp th:first-child{width:40px}#cmp td.p{white-space:normal}#cmp .badge{display:inline-block;margin:4px 0 0}#cmp td.c{font-size:15px}}
+</style>
+<input type="radio" name="cmp-tab" id="t-not" checked>
+<input type="radio" name="cmp-tab" id="t-feat">
+<input type="radio" name="cmp-tab" id="t-cons">
+<div class="tabs" role="tablist" aria-label="Compare Birdeye alternatives for car washes and auto service"><label for="t-not">Notable for</label><label for="t-feat">Key features</label><label for="t-cons">Watch out for</label></div>
+<div class="wrap">
+<table>
+<thead><tr><th>#</th><th>Platform</th><th><span class="h-not">Notable For</span><span class="h-feat">Key Features</span><span class="h-cons">Watch Out For</span></th></tr></thead>
+<tbody>
+<tr style="background:#FEF2F2;border-bottom:1px solid #FECACA" class="pick">
+<td class="n">01</td>
+<td class="p"><a href="#th-3">Momos</a><span class="badge">Best Pick</span></td>
+<td class="c"><span class="v-not">Member &amp; Customer Recovery · Issues By Site</span><span class="v-feat">Alfie, the service agent · Damage claim escalation · Rockie, the intelligence agent · Post-visit surveys · Return tracking</span><span class="v-cons">No public prices · Restaurant proof so far · Ask about your system</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">02</td>
+<td class="p"><a href="#th-4">Rinsed</a></td>
+<td class="c"><span class="v-not">Car Wash Membership CRM</span><span class="v-feat">The Car Wash CRM · Online membership sales · Support Agent · Salespath · POS integrations</span><span class="v-cons">Quote only since May 2026 · Extras priced apart · No review inbox</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">03</td>
+<td class="p"><a href="#th-5">Podium</a></td>
+<td class="c"><span class="v-not">Auto Shop Texting &amp; Payments</span><span class="v-feat">AI Employee · Voice AI agent · Review invitations by text · Text-to-pay · Automotive AI operating system</span><span class="v-cons">Quoted pricing · No wash memberships · Older customer stories</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">04</td>
+<td class="p"><a href="#th-6">DRB</a></td>
+<td class="c"><span class="v-not">Car Wash POS &amp; Member Marketing</span><span class="v-feat">Patheon, SiteWatch and Washify · Catalyst · Member notices · Branded member apps · Interface program</span><span class="v-cons">Quoted pricing · Tied to Patheon · AI still in preview</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">05</td>
+<td class="p"><a href="#th-7">Quivio by Sonny's</a></td>
+<td class="c"><span class="v-not">Churn Tools From Sonny's</span><span class="v-feat">Quivio CRM · Card-decline recovery · Cancel-downsell offers · QuivioMetrix · RealTime app</span><span class="v-cons">No published prices · Little track record · No reviews</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">06</td>
+<td class="p"><a href="#th-8">Reputation</a></td>
+<td class="c"><span class="v-not">Published Per-Location Prices</span><span class="v-feat">Review inbox · Event-triggered requests · Surveys · Theme analytics · Reputation IQ</span><span class="v-cons">Surveys cost more · Ticketing is extra · No free trial</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">07</td>
+<td class="p"><a href="#th-9">SOCi</a></td>
+<td class="c"><span class="v-not">Franchise Control · AI Agents</span><span class="v-feat">Genius Reviews · Listings and local search · Genius Social Agent · Customer surveys · Role-based controls</span><span class="v-cons">No public prices · No free trial · Usage limits</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">08</td>
+<td class="p"><a href="#th-10">Cloutly</a></td>
+<td class="c"><span class="v-not">Low-Cost Review Requests</span><span class="v-feat">Triggered review requests · QR codes and links · Shared inbox · Draft with AI · Ask</span><span class="v-cons">Narrow Starter plan · SMS allowances · Bigger groups get a call</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">09</td>
+<td class="p"><a href="#th-11">NiceJob</a></td>
+<td class="c"><span class="v-not">Single-Shop Reviews &amp; Rebooking</span><span class="v-feat">Automatic review requests · AI review replies · Rebooking campaigns · Referral campaigns · Review widgets</span><span class="v-cons">Home-service focus · Pro for the extras · Priced by volume</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">10</td>
+<td class="p"><a href="#th-12">Pluspoint</a></td>
+<td class="c"><span class="v-not">One Price Per Location</span><span class="v-feat">Review requests · Negative feedback alerts · Surveys by site · Campaigns and coupons · MCP connector</span><span class="v-cons">Listings sync is extra · Small allowances · Quotes above 30</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">11</td>
+<td class="p"><a href="#th-13">Yext</a></td>
+<td class="c"><span class="v-not">Listings &amp; AI Search Visibility</span><span class="v-feat">Knowledge Graph · Listings sync · Review monitoring and AI replies · Balanced review requests · Scout</span><span class="v-cons">Custom, annual pricing · No free trial · Small shops go to resellers</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
