@@ -41,3 +41,35 @@ export function checkPost(html, { embeds, paths }) {
 export function embedLines(html) {
     return [...String(html ?? "").matchAll(/⟦embed:([A-Za-z0-9_-]+)⟧/g)].map(m => m[1])
 }
+
+// The fields of a new post, from posts/<slug>.json: { title, description, author, tag, publish }.
+// author and tag are the names of cases of the Author Name and Tags fields, publish a date
+// (YYYY-MM-DD). `fields` are the Blog collection's fields. Returns { fieldData, problems }; the
+// caller adds Content and Embeds, and the post is created as a draft.
+export const META_FIELDS = { title: "Title", description: "Description", author: "Author Name", tag: "Tags", publish: "Publish", migrated: "Migrated" }
+export function newPostFields(meta, fields) {
+    const problems = []
+    const fieldData = {}
+    const field = name => fields.find(f => f.name === name) ?? (problems.push(`the collection has no "${name}" field`), null)
+    const text = (key, max) => {
+        const value = String(meta?.[key] ?? "").trim()
+        if (!value) problems.push(`"${key}" is missing`)
+        else if (value.length > max) problems.push(`"${key}" is ${value.length} characters (at most ${max})`)
+        const f = field(META_FIELDS[key])
+        if (f && value) fieldData[f.id] = { type: "string", value }
+    }
+    text("title", 120)
+    text("description", 200)
+    for (const key of ["author", "tag"]) {
+        const f = field(META_FIELDS[key])
+        const found = f?.cases?.find(c => c.name === meta?.[key])
+        if (f && !found) problems.push(`"${key}" must be one of: ${(f.cases ?? []).map(c => c.name).join(", ")}`)
+        if (found) fieldData[f.id] = { type: "enum", value: found.id }
+    }
+    const date = String(meta?.publish ?? "")
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) problems.push(`"publish" must be a date like 2026-12-09`)
+    else { const f = field(META_FIELDS.publish); if (f) fieldData[f.id] = { type: "date", value: `${date}T00:00:00.000Z` } }
+    const migrated = field(META_FIELDS.migrated)
+    if (migrated) fieldData[migrated.id] = { type: "boolean", value: true }
+    return { fieldData, problems }
+}

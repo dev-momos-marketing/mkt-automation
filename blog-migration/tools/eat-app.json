@@ -1,0 +1,117 @@
+{
+ "name": "Eat App",
+ "website": "https://eatapp.co/",
+ "oneLiner": "Dubai-based restaurant reservation, table management and guest CRM platform with email, SMS and WhatsApp marketing, review management, surveys and loyalty, sold per venue with published prices.",
+ "bestFor": "Restaurants and multi-venue groups that want reservations, a guest CRM and marketing in one system at a published per-venue price.",
+ "customers": [
+  {
+   "name": "Emaar Hospitality Group",
+   "source": "https://restaurant.eatapp.co/blog/eat-app-launches-reservation-technology-emaar-hospitality-group"
+  },
+  {
+   "name": "The Maine Group",
+   "source": "https://www.zawya.com/en/press-release/eat-app-launches-unique-restaurant-reservation-technology-for-emaar-hospitality-group-s05wozho"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2025-06",
+   "text": "Acquired ReserveGo, an Indian table reservation platform serving more than 1,000 restaurants (acquisition dated June 2025 by PitchBook; announced publicly in January 2026).",
+   "source": "https://restaurant.eatapp.co/blog/eat-app-acquires-reservego"
+  },
+  {
+   "date": "2026-01",
+   "text": "Raised a $10M Series B extension led by PSG Equity through its portfolio company Zenchef, and announced a Swiggy partnership in India selling Eat App's growth suite as GroMax.",
+   "source": "https://restaurant.eatapp.co/blog/eat-app-accelerates-global-growth-with-swiggy-partnership-reservego-acquisition-and-10m-funding-round"
+  }
+ ],
+ "features": [
+  "Online reservations, deposits and reminders; guests can confirm, change or cancel by WhatsApp",
+  "Table management with drag-and-drop seating, availability by shift, events and seating preferences, and a waitlist with SMS alerts",
+  "Guest CRM: profiles that update with visit counts, preferences, notes and tags, with segmentation",
+  "Marketing campaigns by email, SMS and WhatsApp, with templates and automated emails triggered by guest behavior",
+  "Review management (Core and up): Google and other reviews in one dashboard with replies, AI summaries and rules",
+  "Post-dining surveys (Core and up); loyalty and Review at table QR codes (Pro and up)",
+  "Multi-venue management with role-based access, group-level reporting and cross-property guest recognition",
+  "Bookings from partner channels such as Tripadvisor flow into the same system"
+ ],
+ "featuresSource": [
+  "https://restaurant.eatapp.co/crm-restaurants",
+  "https://restaurant.eatapp.co/marketing",
+  "https://restaurant.eatapp.co/pricing",
+  "https://restaurant.eatapp.co/blog/best-reservation-system-for-multi-location-restaurants"
+ ],
+ "pricing": {
+  "text": "Per venue, billed monthly or yearly: Free plan (up to 100 guests a month); Lite $99 a month ($69 billed yearly); Core $199 ($159 yearly) adds review management, surveys and reports; Pro $389 ($299 yearly) adds loyalty, Review at table and POS integration; Enterprise for groups of 8 or more venues by quote. 14-day free trial of any plan. Prices shown in USD and may vary by region.",
+  "source": "https://restaurant.eatapp.co/pricing",
+  "checked": "2026-11"
+ },
+ "status": "active",
+ "notes": "Covers the whole Eat App platform; tools/eat-app-review-management.json covers only its review module. Pricing, customers, updates and rating are carried over from that sheet (pricing page read with curl in November 2026). December 2026: eatapp.co could not be fetched from this session; the CRM, marketing, WhatsApp and multi-venue features come from search results of Eat App's own pages and blog. A search snippet mentioned a '$39/mo' tier with email campaigns, which doesn't match the November 2026 pricing table, so it is not used. Which plan includes email, SMS and WhatsApp campaigns wasn't confirmed, so the review doesn't tie campaigns to a plan. Customer names come from 2021 press materials. G2 rating (4.7 from 40 reviews) is for the whole platform.",
+ "pros": [
+  "Published per-venue prices, a free plan and a 14-day free trial",
+  "Reservations, guest CRM, campaigns, reviews and surveys in one system",
+  "WhatsApp for booking changes and marketing, alongside email and SMS",
+  "Rated 4.7 out of 5 on G2 from 40 reviews"
+ ],
+ "cons": [
+  {
+   "text": "Review management and surveys start on Core ($199 a month, or $159 billed yearly)",
+   "source": "https://restaurant.eatapp.co/pricing"
+  },
+  {
+   "text": "Loyalty and POS integration need Pro ($389 a month, or $299 billed yearly)",
+   "source": "https://restaurant.eatapp.co/pricing"
+  },
+  {
+   "text": "Groups of 8 or more venues move to Enterprise pricing by quote",
+   "source": "https://restaurant.eatapp.co/pricing"
+  }
+ ],
+ "plans": {
+  "trial": "14-day free trial of any plan",
+  "billing": "per month, billed monthly or yearly (yearly saves up to 30%)",
+  "list": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "unit": "per month",
+    "note": "Limited to 100 guests monthly; no review management"
+   },
+   {
+    "name": "Lite",
+    "price": "$99",
+    "unit": "per month ($69 billed yearly)",
+    "note": "No review management"
+   },
+   {
+    "name": "Core",
+    "price": "$199",
+    "unit": "per month ($159 billed yearly)",
+    "note": "Includes review management, surveys, reports"
+   },
+   {
+    "name": "Pro",
+    "price": "$389",
+    "unit": "per month ($299 billed yearly)",
+    "note": "Adds Review at table, loyalty, POS and payments integration"
+   },
+   {
+    "name": "Enterprise",
+    "price": "Custom",
+    "unit": "quote",
+    "note": "Groups with 8 or more venues"
+   }
+  ],
+  "source": "https://restaurant.eatapp.co/pricing",
+  "checked": "2026-11"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.7",
+  "reviews": 40,
+  "product": "Eat App",
+  "source": "https://www.g2.com/products/eat-app-eat-app/reviews",
+  "checked": "2026-11"
+ }
+}

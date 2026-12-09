@@ -4,6 +4,9 @@
 // are kept and marked "needs review" in Framer's localization, since the English text has changed.
 // New or changed embeds go in posts/<slug>.embeds/<id>.html: each is added to the post's Embeds field
 // (or replaces the embed with that id there); the other embeds stay as they are.
+// A post that isn't in Framer yet is created as a draft when posts/<slug>.json gives its title,
+// description, author, tag and publish date (see newPostFields in posts.mjs); a person turns Draft
+// off and publishes it in Framer.
 // A dry run unless --apply is given; never publishes.
 //
 // Usage: npm run write -- --posts restaurant-intelligence [--apply]
@@ -11,7 +14,7 @@ import { readFile, readdir } from "node:fs/promises"
 import { COLLECTION, FIELD_NAMES } from "./lib.mjs"
 import { embedsField as serializeEmbeds, parseEmbedsField } from "./merge.mjs"
 import { SITE } from "./live.mjs"
-import { checkPost, embedLines } from "./posts.mjs"
+import { checkPost, embedLines, newPostFields } from "./posts.mjs"
 import { openBlogSession } from "./session.mjs"
 
 const args = process.argv.slice(2)
@@ -22,6 +25,7 @@ const say = text => console.log(`${apply ? "" : "[dry run] "}${text}`)
 
 const bodies = new Map()
 const newEmbeds = new Map()
+const metas = new Map()
 for (const slug of chosen) {
     const html = await readFile(new URL(`../posts/${slug}.html`, import.meta.url), "utf8").catch(() => {
         throw new Error(`No posts/${slug}.html in blog-migration.`)
@@ -30,6 +34,8 @@ for (const slug of chosen) {
     bodies.set(slug, html.trim().replace(/>\s*\n\s*</g, "><"))
     const dir = new URL(`../posts/${slug}.embeds/`, import.meta.url)
     const files = (await readdir(dir).catch(() => [])).filter(f => /^[A-Za-z0-9_-]+\.html$/.test(f))
+    const meta = await readFile(new URL(`../posts/${slug}.json`, import.meta.url), "utf8").catch(() => null)
+    if (meta) metas.set(slug, JSON.parse(meta))
     newEmbeds.set(slug, new Map(await Promise.all(files.map(async f => [f.replace(/\.html$/, ""), (await readFile(new URL(f, dir), "utf8")).trim()]))))
 }
 
@@ -49,8 +55,21 @@ try {
     const problems = []
     for (const slug of chosen) {
         const item = items.find(i => i.slug === slug)
-        if (!item) { problems.push(`${slug}: no post with this slug`); continue }
         const html = bodies.get(slug)
+        if (!item) {
+            // A new post: created as a draft from posts/<slug>.json.
+            if (!metas.has(slug)) { problems.push(`${slug}: no post with this slug (add posts/${slug}.json to create it as a draft)`); continue }
+            const { fieldData, problems: wrong } = newPostFields(metas.get(slug), fields)
+            const added = newEmbeds.get(slug)
+            const found = [...wrong, ...checkPost(html, { embeds: added, paths })]
+            if (found.length) { problems.push(...found.map(p => `${slug}: ${p}`)); continue }
+            const words = html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length
+            say(`${apply ? "Creating" : "Would create"} ${slug} as a draft: "${metas.get(slug).title}", ${words} words, ${(html.match(/<h2\b/g) ?? []).length} sections, ${(html.match(/<a\b/g) ?? []).length} links, embeds ${embedLines(html).join(", ") || "none"}.`)
+            fieldData[content.id] = { type: "formattedText", value: html, contentType: "html" }
+            if (added.size) fieldData[embedsField.id] = { type: "string", value: serializeEmbeds([...added].map(([id, code]) => ({ id, html: code }))) }
+            updates.push({ slug, create: true, embeds: embedLines(html).length, added: [...added.keys()], item: { slug, draft: true, fieldData } })
+            continue
+        }
         const existing = parseEmbedsField(item.fieldData[embedsField.id]?.value)
         const added = newEmbeds.get(slug)
         const embeds = new Map([...existing, ...added])
@@ -73,15 +92,16 @@ try {
         }
         // Translated Embeds values are left alone: the translated text has the old embed lines.
         if (added.size) fieldData[embedsField.id] = { type: "string", value: serializeEmbeds([...embeds].map(([id, code]) => ({ id, html: code }))) }
-        updates.push({ id: item.id, slug, embeds: embedLines(html).length, added: [...added.keys()], fieldData })
+        updates.push({ slug, embeds: embedLines(html).length, added: [...added.keys()], item: { id: item.id, fieldData } })
     }
     if (problems.length) throw new Error(`Fix these first, nothing was written:\n- ${problems.join("\n- ")}`)
 
     if (apply && updates.length) {
-        await session.save(updates.map(({ id, fieldData }) => ({ id, fieldData })))
-        const after = await session.readBack()
-        const wrong = updates.filter(u => embedLines(after.get(u.id)?.fieldData[content.id]?.value).length !== u.embeds ||
-            u.added.some(id => !parseEmbedsField(after.get(u.id)?.fieldData[embedsField.id]?.value).has(id)))
+        await session.save(updates.map(u => u.item))
+        const bySlug = new Map([...(await session.readBack()).values()].map(i => [i.slug, i]))
+        const wrong = updates.filter(u => !bySlug.get(u.slug) || (u.create && !bySlug.get(u.slug).draft) ||
+            embedLines(bySlug.get(u.slug).fieldData[content.id]?.value).length !== u.embeds ||
+            u.added.some(id => !parseEmbedsField(bySlug.get(u.slug).fieldData[embedsField.id]?.value).has(id)))
         if (wrong.length) throw new Error(`Saved, but some embed lines or embeds are missing in ${wrong.map(u => u.slug).join(", ")}. Check those posts.`)
         console.log("Checked: the saved posts have all their embed lines and embeds.")
     }

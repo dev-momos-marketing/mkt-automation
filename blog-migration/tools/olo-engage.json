@@ -1,0 +1,136 @@
+{
+ "name": "Olo Engage",
+ "website": "https://www.olo.com/engage",
+ "oneLiner": "Olo's guest engagement suite for restaurant brands: a Guest Data Platform, marketing automation and Sentiment (reviews and surveys), built on Wisely, which Olo bought in 2021. Olo has been owned by Thoma Bravo since September 2025.",
+ "bestFor": "Multi-unit quick-service and fast-casual brands, especially on Olo ordering, that want one guest record across digital and in-store orders and automated marketing from it.",
+ "customers": [
+  {
+   "name": "Five Guys",
+   "source": "https://www.olo.com/case-studies/five-guys-engage"
+  },
+  {
+   "name": "Ted's Montana Grill",
+   "source": "https://www.olo.com/case-studies/teds-montana-grill"
+  },
+  {
+   "name": "Sonny's BBQ",
+   "source": "https://www.olo.com/case-studies/sonnys-bbq"
+  },
+  {
+   "name": "California Fish Grill",
+   "source": "https://www.olo.com/case-studies/california-fish-grill"
+  },
+  {
+   "name": "Thompson Restaurants",
+   "source": "https://www.olo.com/case-studies/thompson-restaurants"
+  },
+  {
+   "name": "P.F. Chang's",
+   "source": "https://www.olo.com/case-studies/p-f-changs"
+  },
+  {
+   "name": "First Watch",
+   "source": "https://www.olo.com/customers/first-watch/"
+  },
+  {
+   "name": "BRIX Holdings (Red Mango, Smoothie Factory, Clean Juice and other brands; Engage rollout planned from early 2027)",
+   "source": "https://www.qsrmagazine.com/news/brix-holdings-expands-partnership-with-olo-across-200-plus-restaurants/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2021-11-04",
+   "text": "Olo completed its acquisition of Wisely, a customer intelligence and engagement platform for restaurants, for about $187 million in cash and stock.",
+   "source": "https://www.restaurantdive.com/news/olo-buys-wisely-for-187m/608726/"
+  },
+  {
+   "date": "2025-09-12",
+   "text": "Thoma Bravo completed its all-cash acquisition of Olo, valued at about $2.0 billion in equity ($10.25 per share); Olo left the NYSE.",
+   "source": "https://www.thomabravo.com/press-releases/thoma-bravo-completes-acquisition-of-olo"
+  },
+  {
+   "date": "2025-12-22",
+   "text": "Olo completed its acquisition of Spendgo, now offered as Olo Loyalty.",
+   "source": "https://www.businesswire.com/news/home/20251222826702/en/Olo-Completes-Acquisition-of-Spendgo-to-Expand-Platform-with-Loyalty-Solution"
+  },
+  {
+   "date": "2026",
+   "text": "Winter 2026 release added guest-facing personalization, showing each guest offers matched to their own profile.",
+   "source": "https://www.olo.com/winter-release-2026"
+  },
+  {
+   "date": "2026",
+   "text": "Summer 2026 release added Olo Guest Intelligence Signals, which turns guest data into a monthly plain-English action plan, and brand-trained AI agents for review responses, listings and local content.",
+   "source": "https://webinars.olo.com/olo-2026-summer-release/"
+  },
+  {
+   "date": "2026-12",
+   "text": "BRIX Holdings expanded its Olo partnership to deploy Ordering, Catering, Loyalty, Engage and Olo Pay across more than 200 locations, with the rollout expected to begin in early 2027.",
+   "source": "https://www.qsrmagazine.com/news/brix-holdings-expands-partnership-with-olo-across-200-plus-restaurants/"
+  }
+ ],
+ "features": [
+  "Guest Data Platform: a restaurant-specific customer data platform that builds a unified view of each guest, with Computed Properties for custom segment attributes",
+  "Marketing automation: segmented campaigns and automated journeys triggered by purchase behavior and order frequency",
+  "Sentiment: reviews from more than 10 sources plus automated surveys for first-party feedback",
+  "AI sentiment analysis that shows where store training may be needed, and AI-suggested replies to reviews",
+  "Guest-facing personalization of offers by profile (Winter 2026 release)",
+  "Works with Olo's ordering, payments and Olo Loyalty",
+  "Guest Data Platform sources listed on olo.com/gdp: ordering, loyalty programs, payment processors, reservations, surveys and reviews; unified data is pushed into the Engage suite and other destinations",
+  "Marketing: email, SMS/MMS and push campaigns from one dashboard, with generative AI help writing copy",
+  "Olo Guest Intelligence Signals (summer 2026): a monthly plain-English action plan from guest data",
+  "Olo Loyalty (from Spendgo) is designed to work with the Guest Data Platform"
+ ],
+ "featuresSource": [
+  "https://www.olo.com/engage",
+  "https://www.olo.com/gdp",
+  "https://olo.com/marketing",
+  "https://www.olo.com/sentiment",
+  "https://www.olo.com/winter-release-2026",
+  "https://webinars.olo.com/olo-2026-summer-release/"
+ ],
+ "pricing": {
+  "text": "No published prices found for Engage; brands request a demo.",
+  "source": "https://www.olo.com/engage",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: olo.com could not be fetched from this session; facts come from search results of Olo's own pages, press releases and trade press. 'Olo Engage' is the current name for the guest data, marketing and sentiment products that grew out of Wisely. Wisely's Host reservation product is not described on current Olo pages found, so Engage is treated as having no reservations. Five Guys' '$2M revenue increase in six months' is from Olo's own case study (vendor-reported) and is not used. Whether Engage requires Olo ordering wasn't confirmed, so the review doesn't say it does. No pricing page was found, so 'no published prices' reflects what was found, not a vendor statement. No G2 rating found for Engage. Added by the bikky-alternatives writer (December 2026, search results only): Five Guys case study on Olo's page describes an initial 150 restaurants on GDP and Marketing; in six months the platform ingested 9M+ orders and created 4.5M guest profiles (descriptive vendor figures, used). The casestudies.com summary's $16M email revenue and 7.4% sales figures were not confirmed, not used. Guest Intelligence Signals and the AI review-response agents come from Olo's summer 2026 release webinar page. BRIX expansion from QSR Magazine (December 2026). P.F. Chang's and First Watch have Olo case-study pages; whether they use Engage specifically wasn't confirmed beyond P.F. Chang's appearing in a Loyalty360 Q&A about the Guest Data Platform.",
+ "pros": [
+  "Built for restaurant brands, with a guest data platform made for restaurant orders",
+  "Guest data, campaigns and review sentiment in one suite",
+  "Case studies from multi-unit brands such as Five Guys, Sonny's BBQ and California Fish Grill",
+  "Connects with Olo ordering and Olo Loyalty",
+  "The Guest Data Platform takes in surveys and reviews as well as orders, loyalty, payments and reservations",
+  "Email, SMS/MMS and push campaigns run from the same suite"
+ ],
+ "cons": [
+  {
+   "text": "No published prices; Engage is sold after a demo",
+   "source": "https://www.olo.com/engage"
+  },
+  {
+   "text": "No reservations or table management",
+   "source": "scope"
+  },
+  {
+   "text": "Olo went private under Thoma Bravo in September 2025, so it no longer publishes public-company results",
+   "source": "https://www.thomabravo.com/press-releases/thoma-bravo-completes-acquisition-of-olo"
+  },
+  {
+   "text": "Guest Data Platform, Marketing and Sentiment are presented as separate products within Engage, so check which ones a quote includes",
+   "source": "https://www.olo.com/engage"
+  },
+  {
+   "text": "Olo Loyalty is new: it came from the Spendgo acquisition completed in December 2025, with deeper integration with Olo's other products planned for early 2026",
+   "source": "https://www.businesswire.com/news/home/20251222826702/en/Olo-Completes-Acquisition-of-Spendgo-to-Expand-Platform-with-Loyalty-Solution"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "quote after a demo",
+  "list": [],
+  "source": "https://www.olo.com/engage",
+  "checked": "2026-12"
+ }
+}

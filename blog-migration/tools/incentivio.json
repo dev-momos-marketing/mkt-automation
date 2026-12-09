@@ -1,0 +1,90 @@
+{
+ "name": "Incentivio",
+ "website": "https://incentivio.com/",
+ "oneLiner": "AI-powered guest engagement platform for multi-unit restaurants that combines branded app and web ordering, loyalty, marketing, a built-in CRM and CDP, and guest intelligence with its AI assistant, Vio.",
+ "bestFor": "Emerging and mid-sized multi-unit restaurant brands that want commission-free first-party ordering, loyalty and guest marketing on one guest record.",
+ "customers": [
+  {
+   "name": "Huey Magoo's",
+   "source": "https://incentivio.com/customer-stories/huey-magoos/"
+  },
+  {
+   "name": "Port City Java",
+   "source": "https://incentivio.com/"
+  },
+  {
+   "name": "Wing It On!",
+   "source": "https://incentivio.com/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-06",
+   "text": "Incentivio and Square announced an integration covering menus, ordering, loyalty, marketing, gift cards and reporting across digital and in-store.",
+   "source": "https://www.restaurantnews.com/incentivio-square-restaurant-ordering-loyalty-062926/"
+  },
+  {
+   "date": "2026-07",
+   "text": "Published The State of Restaurant Loyalty & Guest Engagement 2026, based on more than 4,000 restaurant locations and 19 cuisines.",
+   "source": "https://www.restaurantnews.com/incentivio-restaurant-loyalty-guest-engagement-report-071426/"
+  },
+  {
+   "date": "2026-11",
+   "text": "Launched a new Guest Journey (November 16, 2026): brand-defined journey stages, guest movement analysis, retention reporting, Cuisine Benchmarks and AI-generated insights from Vio, available to Incentivio clients.",
+   "source": "https://www.restaurantdive.com/press-release/20261116-incentivio-launches-new-guest-journey-to-help-restaurant-brands-build-recur-1/"
+  }
+ ],
+ "features": [
+  "Branded mobile app and web ordering, commission-free, for pickup, curbside and delivery, with upsell recommendations at checkout",
+  "Loyalty and marketing on the same first-party guest data as ordering",
+  "Built-in CRM and CDP with at-risk guest insights",
+  "Guest Journey: guests sorted into stages by visit frequency and spend, with movement analysis, retention reporting and Cuisine Benchmarks (2026)",
+  "Vio, an AI assistant that scans guest data and flags trends",
+  "Gift card pooling across locations (Toast partner listing)",
+  "Location-level reporting",
+  "POS integrations including Toast, Square, PAR Brink, Clover, Lightspeed, Qu, SpotOn and Revel; post-order survey emails through Tattle"
+ ],
+ "pricing": {
+  "text": "Not confirmed. Third-party directories (Toolradar, GetApp) list a starting price of $249 per month on a 'For Growing Brands' plan, but the incentivio.com/pricing text found in search did not show plan prices, and the page couldn't be opened. Ask Incentivio for a quote.",
+  "source": "https://incentivio.com/pricing",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "incentivio.com could not be opened from this session; facts come from search-result text of incentivio.com pages, Toast's partner directory, and trade press releases. The $249/month starting price appears only on third-party directories, so it is left out of reviews. The June 2026 Square release exists (restaurantnews.com), but Incentivio and Square also partnered in 2021 (PYMNTS), so the 2026 item may be a relaunch; reviews say only that Incentivio integrates with Square. Huey Magoo's case study: 250,000+ loyalty members in the first year after its January 2025 launch, loyalty 14.5% of system sales (vendor-reported). Homepage claim of $2B+ in loyalty-driven recurring revenue not verified, not used. Points, tier and punch program types come from third-party listings, not used. No G2 rating found with enough reviews to cite.",
+ "featuresSource": [
+  "https://incentivio.com/",
+  "https://incentivio.com/feature/online-ordering/",
+  "https://incentivio.com/guest-journey",
+  "https://pos.toasttab.com/partners/directory/incentivio",
+  "https://incentivio.com/integrations"
+ ],
+ "pros": [
+  "Ordering, loyalty, marketing and guest data share one first-party record",
+  "Commission-free branded app and web ordering",
+  "Guest Journey stages show guests moving between visit-frequency and spend stages, with retention reporting",
+  "Vio flags trends in guest data so teams don't read every report",
+  "Integrates with many POS systems, including Toast, Square, PAR Brink and Clover"
+ ],
+ "cons": [
+  {
+   "text": "Prices could not be confirmed on Incentivio's own site; ask for a quote",
+   "source": "https://incentivio.com/pricing"
+  },
+  {
+   "text": "Built around Incentivio's own ordering and app, so a brand that keeps another ordering provider would run two systems",
+   "source": "scope"
+  },
+  {
+   "text": "Review management and guest messaging aren't among its listed product areas",
+   "source": "https://incentivio.com/"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "not confirmed",
+  "list": [],
+  "source": "https://incentivio.com/pricing",
+  "checked": "2026-12"
+ },
+ "checked": "2026-12"
+}

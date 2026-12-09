@@ -1,0 +1,91 @@
+{
+ "name": "Zenchef",
+ "website": "https://www.zenchef.com/",
+ "oneLiner": "European restaurant reservation, table management, guest CRM, marketing and payments platform, majority-owned by PSG Equity, that merged with Formitable and Resengo (2023) and with CoverManager (2025).",
+ "bestFor": "Restaurants and groups in Europe that want commission-free reservations, guest profiles and email and SMS campaigns from one system.",
+ "customers": [
+  {
+   "name": "Maison Guéret (Rouen; brasseries and a fine-dining venue, 200+ staff)",
+   "source": "https://www.zenchef.com/customer-stories/maison-gueret"
+  },
+  {
+   "name": "Château St. Gerlach",
+   "source": "https://www.zenchef.com/customer-stories/st-gerlach"
+  },
+  {
+   "name": "Aux Pieds Sous La Table (Toulouse)",
+   "source": "https://www.zenchef.com/customer-stories/aux-pieds-sous-la-table"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2023-09",
+   "text": "Zenchef, Formitable and Resengo combined into one European restaurant tech group.",
+   "source": "https://www.maddyness.com/2023/09/12/foodtech-zenchef-resengo/"
+  },
+  {
+   "date": "2025-07",
+   "text": "Zenchef merged with Spanish rival CoverManager, backed by PSG Equity.",
+   "source": "https://www.maddyness.com/2025/07/15/foodtech-zenchef-fusionne-avec-son-rival-espagnol-covermanager/"
+  },
+  {
+   "date": "2026-01",
+   "text": "PSG Equity, through Zenchef, led a $10M Series B extension in Eat App.",
+   "source": "https://restaurant.eatapp.co/blog/eat-app-accelerates-global-growth-with-swiggy-partnership-reservego-acquisition-and-10m-funding-round"
+  },
+  {
+   "date": "2026",
+   "text": "Release notes added a Tag Assistant that tags bookings automatically.",
+   "source": "https://zenchef.com/release-notes"
+  }
+ ],
+ "features": [
+  "Reservations with no commission on bookings made across Zenchef's platform, including the Zenchef app",
+  "Guest profiles (CRM) with notes, preferences and dining history",
+  "Marketing Suite email campaigns segmented by reservation history, reviews and tags, and by venue for groups",
+  "SMS campaigns using the same segments, charged per message",
+  "Group-level insights across venues",
+  "Tag Assistant that adds tags to bookings automatically"
+ ],
+ "featuresSource": [
+  "https://www.zenchef.com/solution/guest-profiles-restaurant",
+  "https://help.zenchef.com/hc/en-gb/articles/203727442",
+  "https://help.zenchef.com/hc/en-gb/articles/360000077338-How-to-create-and-send-a-SMS-campaign-to-my-customers",
+  "https://zenchef.com/role/group-owner",
+  "https://zenchef.com/release-notes"
+ ],
+ "pricing": {
+  "text": "No published prices; the plans page doesn't show amounts and Zenchef quotes after a demo. Each SMS in a campaign costs extra, even if email campaigns are already paid for.",
+  "source": "https://www.zenchef.com/plans",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: zenchef.com could not be fetched from this session; facts come from search results of Zenchef's site and help center and French trade press. Zenchef's own scale claims (over 25,000 restaurants across Europe, or 11,000 in about 20 countries) conflict and are not used. The Table Booker and Billee acquisitions have unclear dates and are not used. Eleni Group's 'nearly 20% revenue increase' is a testimonial and not used. A competitor's €69/€129 prices are not Zenchef's and are not used. No G2 rating cited.",
+ "pros": [
+  "No commission on reservations made through Zenchef",
+  "Email and SMS campaigns segmented by guest history, reviews and tags",
+  "Group-level view across venues",
+  "Backed by PSG Equity and growing through mergers across Europe"
+ ],
+ "cons": [
+  {
+   "text": "No published prices; you get a quote after a demo",
+   "source": "https://www.zenchef.com/plans"
+  },
+  {
+   "text": "SMS campaigns are charged per message on top of the plan",
+   "source": "https://help.zenchef.com/hc/en-gb/articles/360000077338-How-to-create-and-send-a-SMS-campaign-to-my-customers"
+  },
+  {
+   "text": "Focused on Europe; it isn't built for North American chains",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "quote after a demo",
+  "list": [],
+  "source": "https://www.zenchef.com/plans",
+  "checked": "2026-12"
+ }
+}

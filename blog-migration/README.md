@@ -182,6 +182,14 @@ A post's body can be written in this repo: `posts/<slug>.html`, from the first H
 
 New interactive embeds (calculators and the like) go in `posts/<slug>.embeds/<id>.html`, with a `<p>⟦embed:<id>⟧</p>` line in the post. The run adds each one to the post's Embeds field, or replaces the embed with that id, and keeps the others. An embed with a `<script>` runs in a sandboxed frame that grows to fit, so scope its CSS to an element id, load Poppins in it, and put the initial result in the HTML.
 
+**A new post** (one that isn't in Framer yet) also needs `posts/<slug>.json` with its other fields:
+
+```json
+{ "title": "14 Best Tattle Alternatives for Restaurant Guest Feedback (2027)", "description": "One or two sentences for search results.", "author": "Vincent Nguyen", "tag": "Software Recommendations", "publish": "2026-12-09" }
+```
+
+`author` and `tag` are the names of an Author Name and a Tags option in Framer. Blog write then creates the post as a **draft** with Migrated on; a person adds the banner (or runs Featured images), turns Draft off and publishes.
+
 A post saved this way is overwritten from the file the next time it's written, so make later edits in the file. The Blog links run doesn't change the file: add links to it by hand.
 
 ## FAQs

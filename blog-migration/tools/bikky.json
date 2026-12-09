@@ -1,0 +1,143 @@
+{
+ "name": "Bikky",
+ "website": "https://www.bikky.com/",
+ "oneLiner": "Restaurant customer data platform for multi-unit brands that unifies guest data from POS, payments, online ordering, loyalty and reservations, measures retention, frequency and lifetime value, builds segments for marketing tools, and answers questions through its AI Data Assistant.",
+ "bestFor": "Multi-unit restaurant brands with marketing and insights teams that want to measure how marketing, menu and operational decisions change guest behavior, and that already run separate loyalty, CRM and messaging tools.",
+ "customers": [
+  {
+   "name": "Freddy's Frozen Custard & Steakburgers",
+   "source": "https://bikky.com/press-release/freddys-validates-marketing-investments-with-guest-insights-from-bikky"
+  },
+  {
+   "name": "Sonny's BBQ",
+   "source": "https://www.fsrmagazine.com/industry-news/bikky-announces-partnership-with-sonnys-bbq/"
+  },
+  {
+   "name": "Bubbakoo's Burritos",
+   "source": "https://bikky.com/press-release/bubbakoos-burritos-powers-personalization-and-data-driven-growth-with-bikky"
+  },
+  {
+   "name": "Mellow Mushroom",
+   "source": "https://www.globenewswire.com/news-release/2025/09/02/3142606/0/en/Mellow-Mushroom-powers-data-driven-marketing-and-expansion-with-Bikky.html"
+  },
+  {
+   "name": "Protein Bar & Kitchen",
+   "source": "https://www.qsrmagazine.com/news/protein-bar-kitchen-chooses-bikky-customer-data-and-analytics-partner"
+  },
+  {
+   "name": "City Barbeque",
+   "source": "https://www.bikky.com/case-studies/city-barbeque"
+  },
+  {
+   "name": "Condado Tacos",
+   "source": "https://bikky.com/case-studies/condado-tacos"
+  },
+  {
+   "name": "Postino",
+   "source": "https://www.fsrmagazine.com/industry-news/postino-taps-bikky-to-power-personalized-hospitality-with-data-driven-insights/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2025-09",
+   "text": "Mellow Mushroom announced it uses Bikky for data-driven marketing and expansion.",
+   "source": "https://www.globenewswire.com/news-release/2025/09/02/3142606/0/en/Mellow-Mushroom-powers-data-driven-marketing-and-expansion-with-Bikky.html"
+  },
+  {
+   "date": "2026-04",
+   "text": "Bubbakoo's Burritos announced a partnership (April 13, 2026), using Bikky's segmentation to improve its new-guest onboarding journey and to target guests looking for plant-based options.",
+   "source": "https://bikky.com/press-release/bubbakoos-burritos-powers-personalization-and-data-driven-growth-with-bikky"
+  },
+  {
+   "date": "2026-07",
+   "text": "Freddy's announced a partnership; it used Bikky to track senior guests' behavior and brought back the single steakburger as a permanent menu item, and it is using Bikky's AI Data Assistant to speed up analysis.",
+   "source": "https://www.qsrmagazine.com/news/bikky-partners-with-freddys-to-better-understand-guest-behavior/"
+  },
+  {
+   "date": "2026-09",
+   "text": "Bikky blog post describing operators using Bikky AI, positioning Bikky as the data layer other AI tools reason over.",
+   "source": "https://bikky.com/blog/how-operators-are-using-bikky-ai"
+  },
+  {
+   "date": "2026-11",
+   "text": "Sonny's BBQ (about 90 units) announced it uses Bikky to combine sales, menu and guest data and see how promotions perform across demographics.",
+   "source": "https://www.fastcasual.com/news/sonnys-bbq-smokes-out-what-really-draws-younger-guests/"
+  },
+  {
+   "date": "2026-12",
+   "text": "Bikky announced Business Intelligence, bringing labor, COGS and revenue data into the same platform as guest data.",
+   "source": "https://www.bikky.com/pressroom"
+  }
+ ],
+ "features": [
+  "Guest profiles built from every connected platform, including non-loyalty POS and third-party delivery orders (Protein Bar & Kitchen says this gives it data on over 80% of its guests)",
+  "Data from point of sale, payments, online ordering, loyalty and reservation systems combined into one guest view",
+  "Guest Lifecycle reporting: acquisition, engagement and churn, with retention and frequency by segment and lifetime value",
+  "Menu item retention analysis: which items bring guests back and how often loyal guests order specials",
+  "Segmentation engine with more than 80 restaurant-specific attributes; segments sync to Klaviyo and stay updated as behavior changes",
+  "Marketing automation through integrations with loyalty, offer management and CRM systems (for example, City Barbeque sends segment-specific SMS through Attentive)",
+  "Data Assistant (Bikky AI) for asking questions of restaurant data in plain language",
+  "Business Intelligence (December 2026): labor, COGS and revenue data alongside guest data",
+  "Integrations with POS, ordering and loyalty platforms, including Olo, Clover, Qu and Punchh; typical integration takes 2 to 4 weeks"
+ ],
+ "pricing": {
+  "text": "No published pricing. TrustRadius lists no pricing plans and says there is no free version or free trial; G2 says Bikky hasn't published pricing and directs buyers to contact the vendor.",
+  "source": "https://www.trustradius.com/products/bikky/pricing",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "bikky.com, globenewswire.com, qsrmagazine.com and g2.com could not be opened from this session (network blocked); every fact comes from search-result text of those pages, with the page URL as source. No acquisition, shutdown or rebrand found as of December 2026: Bikky is privately held and still announcing customers (Sonny's BBQ, November 2026). Funding: $5.25M seed led by Equal Ventures, Gutter Capital and Version One Ventures (https://www.qsrmagazine.com/news/customer-data-platform-bikky-announces-525m-seed-round/, https://bikky.com/press-release/announcing-our-5-25m-seed-round); an $8M Series A is reported for late 2023 (dates vary: November or December 2023; one tracker says September 2024), and reported totals range from about $9M to $21M, so only the seed round is stated with confidence. Fika Ventures' role in the Series A is unconfirmed. Homepage says 'The brands behind 10,000+ locations run on Bikky' (vendor claim). Homepage headline in search results reads 'The restaurant data platform for your entire team'. The Business Intelligence date (December 1, 2026) comes from a search summary of Bikky's site and was not opened directly. Condado Tacos is also a Momos customer. City Barbeque's '7x revenue per message' and the FSR brand's '300 orders per month' are vendor case-study figures, not used. G2 shows 22 reviews in one heading and 23 in another; 23 is used. Bikky's listed data sources (POS, payments, online ordering, loyalty, reservations) don't include reviews, surveys or guest messages, and no review or survey integration was found; this is stated as 'not listed', not as a confirmed gap.",
+ "featuresSource": [
+  "https://bikky.com/",
+  "https://bikky.com/guest-profiles",
+  "https://bikky.com/guest-lifecycle",
+  "https://www.bikky.com/marketing-automation",
+  "https://www.bikky.com/integrations",
+  "https://marketplace.klaviyo.com/en-us/apps/01kgp07dmm7q0dw61rna7s2vfy/"
+ ],
+ "pros": [
+  "Built only for multi-unit restaurant brands",
+  "Builds guest profiles from POS and delivery orders as well as loyalty, so it covers guests who never join the program",
+  "Measures retention, frequency and lifetime value by segment, menu item and campaign",
+  "Segments sync to marketing tools such as Klaviyo and stay current as behavior changes",
+  "AI Data Assistant answers questions about the data in plain language",
+  "Well rated: 4.9/5 on G2 from 23 reviews"
+ ],
+ "cons": [
+  {
+   "text": "No published pricing, and no free version or free trial listed",
+   "source": "https://www.trustradius.com/products/bikky/pricing"
+  },
+  {
+   "text": "Messages and offers go out through other tools: segments are sent to Klaviyo, Attentive or the loyalty, offer management and CRM systems Bikky integrates with",
+   "source": "https://www.bikky.com/marketing-automation"
+  },
+  {
+   "text": "Its listed data sources are POS, payments, online ordering, loyalty and reservations; reviews, surveys and guest messages aren't among them",
+   "source": "https://bikky.com/"
+  },
+  {
+   "text": "Integration typically takes 2 to 4 weeks, depending on your tech stack",
+   "source": "https://www.bikky.com/integrations"
+  },
+  {
+   "text": "G2 reviewers mention a learning curve, and say reports can be hard to filter without the Data Assistant",
+   "source": "https://www.g2.com/products/bikky/reviews"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote",
+  "list": [],
+  "source": "https://www.trustradius.com/products/bikky/pricing",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.9",
+  "reviews": 23,
+  "source": "https://www.g2.com/products/bikky/reviews",
+  "checked": "2026-12"
+ },
+ "checked": "2026-12"
+}

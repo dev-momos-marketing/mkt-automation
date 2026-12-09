@@ -1,0 +1,127 @@
+{
+ "name": "SevenRooms",
+ "website": "https://sevenrooms.com/",
+ "oneLiner": "Reservation, waitlist, guest CRM, marketing automation, direct online ordering and guest feedback platform for restaurants, hotels and venues; owned by DoorDash since June 2025.",
+ "bestFor": "Full-service restaurant groups, hotel F&B and nightlife venues that take reservations and want guest profiles, marketing and direct ordering in the same system.",
+ "customers": [
+  {
+   "name": "José Andrés' ThinkFoodGroup (December 2021 announcement: reservations, waitlist, table management, online ordering, review aggregation and marketing automation)",
+   "source": "https://sevenrooms.com/press/jose-andres-thinkfoodgroup-selects-sevenrooms-to-power-guest-experience-joins-company-as-industry-advisor/"
+  },
+  {
+   "name": "Fire & Vine Hospitality (Seattle, 8 restaurants)",
+   "source": "https://go.sevenrooms.com/rs/519-YNM-008/images/SevenRooms%20Case%20Study%20-%20Fire%20%2B%20Vine%20in%20Seattle.pdf"
+  },
+  {
+   "name": "ALH Group (300+ venues, Australia)",
+   "source": "https://eu.sevenrooms.com/press/alh-partnership-2024"
+  },
+  {
+   "name": "Wolfgang Puck",
+   "source": "https://www.sevenrooms.com/clients"
+  },
+  {
+   "name": "Major Food Group",
+   "source": "https://www.sevenrooms.com/clients"
+  },
+  {
+   "name": "Marriott International (preferred restaurant technology provider)",
+   "source": "https://lodgingmagazine.com/sevenrooms-becomes-marriott-international-restaurant-technology-provider/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2025-05",
+   "text": "DoorDash announced it would buy SevenRooms for about $1.2 billion in cash, alongside its $3.9 billion Deliveroo deal.",
+   "source": "https://www.restaurantbusinessonline.com/technology/doordash-completes-acquisition-reservations-platform-sevenrooms"
+  },
+  {
+   "date": "2025-06-13",
+   "text": "DoorDash completed the acquisition. DoorDash's SEC filings record the acquisition-date fair value of the consideration as $1,152 million ($902 million cash plus $250 million deferred cash consideration). DoorDash says SevenRooms' CRM, reservations, guest experience and marketing tools will be integrated into the DoorDash Commerce Platform.",
+   "source": "https://about.doordash.com/en-us/news/doordash-completes-acquisition-of-sevenrooms"
+  },
+  {
+   "date": "2026-06-16",
+   "text": "Launched Channel Connect, a free desktop app that syncs reservations from OpenTable, Resy, Yelp and other booking channels into a restaurant's preferred platform, offered under an open license to restaurants that don't use SevenRooms.",
+   "source": "https://sevenrooms.com/press/channel-connect-by-sevenrooms/"
+  },
+  {
+   "date": "2026-06-18",
+   "text": "Published a post answering restaurant partners' questions about guest data after the DoorDash deal: SevenRooms says restaurants still solely own first-party guest data, that it does not flow back to DoorDash's marketplace, and that DoorDash signals (such as whether a guest is a Local or Elite Orderer) are now added to guest profiles.",
+   "source": "https://sevenrooms.com/blog/guest-data-sevenrooms/"
+  },
+  {
+   "date": "2026-07-21",
+   "text": "Launched guest intelligence tools, including Global Guest Search, which lets restaurants search eligible DoorDash and Deliveroo consumers to recognize guests at booking, and Client Insights.",
+   "source": "https://sevenrooms.com/press/guest-intelligence-tools-launch/"
+  },
+  {
+   "date": "2026-09",
+   "text": "DoorDash introduced DashOS, which links a restaurant's customer records across the DoorDash Marketplace, direct online ordering, SevenRooms reservations, loyalty, guest management and marketing; every DoorDash reservation flows into SevenRooms.",
+   "source": "https://ir.doordash.com/news/news-details/2026/DoorDash-Introduces-DashOS-One-Platform-to-Help-Restaurants-Grow/default.aspx"
+  }
+ ],
+ "features": [
+  "Reservations and waitlist, including a virtual waitlist guests join by QR code, and commission-free direct bookings",
+  "Guest CRM with profiles linked to POS order history, custom auto-tags and segmentation (for example by dietary preference)",
+  "Marketing automation: email campaigns that link to the restaurant's own booking channel, segmented by guest data and auto-tags",
+  "Commission-free direct online ordering for delivery and takeout",
+  "Feedback surveys after reservations, waitlist and takeout visits, with ratings on food, drinks, service and ambiance",
+  "Review aggregation from Google, Facebook and Yelp in one dashboard, with an AI Feedback Summary and reviews linked to orders or guest profiles",
+  "POS integrations with 30+ systems, including Toast, Oracle Simphony, Lightspeed and NCR Aloha",
+  "Global Guest Search over eligible DoorDash and Deliveroo consumers (July 2026); DoorDash reservations flow into SevenRooms guest profiles"
+ ],
+ "featuresSource": [
+  "https://sevenrooms.com/platform/reservations-waitlist/",
+  "https://sevenrooms.com/platform/crm/",
+  "https://sevenrooms.com/platform/marketing-automation/",
+  "https://sevenrooms.com/platform/reputation-management/",
+  "https://sevenrooms.com/blog/restaurant-tech-stack/",
+  "https://sevenrooms.com/press/guest-intelligence-tools-launch/"
+ ],
+ "pricing": {
+  "text": "No published prices. The pricing page describes 'purpose-built packages' and each ends in a request for a quote. Under SevenRooms' Main Services Agreement, Setup (account provisioning and floorplan digitization) is billed separately from the services license; its client terms include up to three hours of virtual training with the Implementation and allow a rescheduling fee of up to 10% of the Implementation Fee.",
+  "source": "https://sevenrooms.com/pricing/",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: sevenrooms.com, doordash.com and g2.com could not be reached from this session (blocked by the network proxy), so every fact comes from search results of those pages and from trade press. Third-party price estimates ($499/month, $700-$1,000/month, about $15,000 a year) conflict and are not used. Package names (Starter, Growth, Premium) come only from secondary sources and are not used. The SEC fair value ($1,152M) differs from the $1.2B headline; both are stated with their sources. DashOS date (September 30, 2026) comes from secondary coverage of DoorDash's release; the plan to extend SevenRooms profiles to 80,000+ restaurants from 2027 comes only from Technobezz and is not used. Client counts (10,000 vs 15,000 restaurants) conflict and are not used. Square as a POS integration appears only on a SevenRooms blog and is not used. A Trustpilot complaint about auto-renewal is a single review and is not used. SevenRooms lists its segments as restaurants, restaurant groups, hotels, membership clubs, nightclubs and bars, sports and entertainment, and breweries and wineries; no quick-service or fast-casual page was found. G2 rating from search snippets (4.7 from 76 reviews; other snapshots show 71 or 52 reviews).",
+ "pros": [
+  "Reservations, guest CRM, marketing, direct ordering and feedback share one guest profile",
+  "Profiles pull in POS spend and order history through 30+ POS integrations",
+  "Commission-free direct bookings and direct online ordering",
+  "Strong user rating: 4.7 out of 5 on G2"
+ ],
+ "cons": [
+  {
+   "text": "No published prices; packages are quoted, and Setup is billed separately from the license",
+   "source": "https://sevenrooms.com/msa/"
+  },
+  {
+   "text": "Owned by DoorDash since June 2025; SevenRooms had to answer partners' questions about who owns guest data, and its newest tools use DoorDash and Deliveroo consumer data",
+   "source": "https://sevenrooms.com/blog/guest-data-sevenrooms/"
+  },
+  {
+   "text": "Built around reservations at full-service venues, hotels and nightlife; no quick-service or fast-casual segment is listed",
+   "source": "https://sevenrooms.com/who-we-serve/restaurants"
+  },
+  {
+   "text": "Rescheduling the implementation can cost up to 10% of the Implementation Fee",
+   "source": "https://sevenrooms.com/generalterms/"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote; Setup billed separately",
+  "list": [],
+  "source": "https://sevenrooms.com/pricing/",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.7",
+  "reviews": 76,
+  "source": "https://www.g2.com/products/sevenrooms/reviews",
+  "checked": "2026-12"
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "name": "Yelp Guest Manager",
+ "website": "https://business.yelp.com/restaurants/",
+ "oneLiner": "Yelp's waitlist, reservation and table management system for restaurants, sold with Yelp Host (an AI phone assistant), Yelp Kiosk and Yelp Ads under Yelp for Restaurants.",
+ "bestFor": "Walk-in-heavy and casual restaurants that get much of their discovery from Yelp and want a waitlist and reservations without cover fees.",
+ "customers": [
+  {
+   "name": "Cafe 21 (2022)",
+   "source": "https://restauranttechnologynews.com/2022/04/cafe-21-seats-more-diners-while-improving-the-overall-customer-experience-with-yelp-guest-manager/"
+  },
+  {
+   "name": "Buttermilk Ranch (Yelp Host with Guest Manager, sponsored story)",
+   "source": "https://www.restaurantdive.com/spons/how-a-nashville-bakery-restaurant-captured-7500-missed-calls-and-unlocked/827175/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-06",
+   "text": "Yelp for Restaurants described as Guest Manager, Yelp Host, Yelp Ads, guest communication features, Yelp Kiosk and integrations, with AI-powered guest management for reservations, waitlists and front-of-house work.",
+   "source": "https://restauranttechnologynews.com/2026/06/yelp-for-restaurants-brings-ai-powered-guest-management-to-reservations-waitlists-and-front-of-house-operations/"
+  },
+  {
+   "date": "2026-07",
+   "text": "Yelp Host expanded to counter-service restaurants (quick-service, fast-casual and takeout-focused) and added an OpenTable integration.",
+   "source": "https://www.barchart.com/story/news/3496595/yelp-host-surpasses-1-million-calls-expands-into-food-ordering-and-adds-opentable"
+  }
+ ],
+ "features": [
+  "Waitlist, reservations and table management in one system, with takeout orders tracked beside dine-in parties",
+  "Online waitlist and reservations bookable from the restaurant's Yelp page",
+  "Text messages to guests when they're added to the waitlist and when the table is ready",
+  "Yelp Kiosk for in-store waitlist sign-up",
+  "Yelp Host, an AI phone assistant that adds callers to the waitlist or books them (separate subscription)"
+ ],
+ "featuresSource": [
+  "https://business.yelp.com/restaurants/",
+  "https://business.yelp.com/restaurants/yelp-restaurants-pricing/"
+ ],
+ "pricing": {
+  "text": "Basic $159 a month, or $129 a month billed annually, with up to 500 covers a month; Plus $349 a month, or $279 a month billed annually, with unlimited covers. No cover fees on either plan. Yelp Host is a separate subscription.",
+  "source": "https://business.yelp.com/restaurants/yelp-restaurants-pricing/",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: business.yelp.com could not be fetched from this session; prices come from search results of Yelp's own pricing page and agree with a September 2026 aggregator (frontdeskreview.com). Older listings ($99 Basic, $299 Plus) are outdated. Yelp Host prices conflict ($149, or $249/$399) and are not used. Guest CRM and marketing campaign features are not described on Yelp's pages found; a Punchh loyalty partnership appears in an undated article and is not used. The Cafe 21 figures are from a 2022 submitted announcement and the Buttermilk Ranch story is sponsored, so their numbers are not used. G2 rating from a search snippet (4.2 from 47 reviews).",
+ "pros": [
+  "Published prices and no cover fees",
+  "Guests find and join the waitlist from Yelp, where many already look for restaurants",
+  "Waitlist, reservations, table management and takeout tracking in one system",
+  "Yelp Host can answer calls and add guests to the waitlist"
+ ],
+ "cons": [
+  {
+   "text": "Basic is capped at 500 covers a month; unlimited covers need Plus at $349 a month",
+   "source": "https://business.yelp.com/restaurants/yelp-restaurants-pricing/"
+  },
+  {
+   "text": "Yelp Host is a separate subscription",
+   "source": "https://business.yelp.com/restaurants/yelp-restaurants-pricing/"
+  },
+  {
+   "text": "Built for front-of-house flow; guest CRM and marketing campaigns aren't part of what Yelp describes",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "per month, billed monthly or annually",
+  "list": [
+   {
+    "name": "Basic",
+    "price": "$159",
+    "unit": "per month ($129 billed annually)",
+    "note": "up to 500 covers a month"
+   },
+   {
+    "name": "Plus",
+    "price": "$349",
+    "unit": "per month ($279 billed annually)",
+    "note": "unlimited covers"
+   }
+  ],
+  "source": "https://business.yelp.com/restaurants/yelp-restaurants-pricing/",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.2",
+  "reviews": 47,
+  "source": "https://www.g2.com/products/yelp-guest-manager/reviews",
+  "checked": "2026-12"
+ }
+}
