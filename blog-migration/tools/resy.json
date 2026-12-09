@@ -1,0 +1,99 @@
+{
+ "name": "Resy",
+ "website": "https://resy.com/resyos/",
+ "oneLiner": "American Express's restaurant reservation platform and ResyOS management software, combined with Tock in 2026, with a guest CRM, waitlist, events, ticketing and a diner app.",
+ "bestFor": "Full-service and destination restaurants that want reservations, guest profiles and events with no per-cover fees, and access to Amex cardmembers.",
+ "customers": [
+  {
+   "name": "Lyons Group (Boston, 17+ restaurants moved to Resy in 2022)",
+   "source": "https://blog.resy.com/for-restaurants/how-bostons-lyons-group-successfully-transitioned-17-restaurants-to-resy/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-02-24",
+   "text": "American Express announced that Tock (bought in 2024) would merge into Resy; the Tock app and exploretock.com are being retired, while Tock's restaurant software keeps running as part of Resy. Amex acquired Resy in 2019.",
+   "source": "https://www.restaurantbusinessonline.com/technology/reservation-services-resy-tock-are-merging"
+  },
+  {
+   "date": "2026-04",
+   "text": "Resy reservations became bookable in Toast's Toast Local app, and Resy's two-way Toast Digital Chits integration shows guest notes, preferences and visit history on Toast devices.",
+   "source": "https://blog.resy.com/newsroom/resy-toast-integration-digital-chits/"
+  },
+  {
+   "date": "2026",
+   "text": "Tock's restaurants, wineries and experiences became bookable on Resy, taking it to more than 25,000 venues.",
+   "source": "https://upgradedpoints.com/news/resy-merges-with-tock-adds-25k-venues/"
+  },
+  {
+   "date": "2026",
+   "text": "Fast Company reports Amex will combine Resy and Tock's restaurant-facing software, and that restaurants were told to expect the change in 2027.",
+   "source": "https://www.fastcompany.com/91496951/amex-resy-tock-restaurant-reservation-wars"
+  }
+ ],
+ "features": [
+  "Reservations, table management and a mobile waitlist that notifies guests when a spot opens (Resy Notify)",
+  "CRM included as standard: a central guest database with POS connectivity and profiles holding preferences, visit history and spending",
+  "Events, experiences, ticketing and deposits in one system",
+  "Automated SMS confirmations",
+  "Two-way Toast Digital Chits integration and bookings from the Toast Local app",
+  "Listing on the Resy app, with Tock's venues added in 2026"
+ ],
+ "featuresSource": [
+  "https://resy.com/resyos/plans-and-pricing/",
+  "https://resy.com/resyos/integrations",
+  "https://resy.com/resyos/features/on-premise"
+ ],
+ "pricing": {
+  "text": "ResyOS plans: Platform $249 a month, Platform 360 $399 a month (unlimited users, devices and covers, ticketing and deposits, table and waitlist management, Resy Notify, automated SMS confirmations), Full-Stack $899 a month (adds custom reporting and POS integration). Resy says it charges no per-reservation fees; standard payment processing fees may apply.",
+  "source": "https://resy.com/resyos/plans-and-pricing/",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: resy.com could not be fetched from this session; facts come from search results of Resy's pages and trade press. A newer Resy/Tock plans page lists Essential and Premium tiers 'powered by Tock' whose prices weren't visible; not used. The Full-Stack contents (custom reporting, POS integration) come from Resy's page and Capterra. Email marketing is not confirmed on Resy's own pages, so it is left out. Tock is not reviewed separately because it is being folded into Resy. G2 has only 7 ResyOS reviews (4.1), too few to cite. American Express also completed its purchase of TheFork in November 2026, which it runs separately.",
+ "pros": [
+  "No per-reservation or per-cover fees",
+  "Guest CRM comes standard on every plan",
+  "Published monthly prices",
+  "Tock's experiences and ticketing joining Resy, plus visibility to Amex cardmembers"
+ ],
+ "cons": [
+  {
+   "text": "POS integration and custom reporting need the $899 Full-Stack plan",
+   "source": "https://resy.com/resyos/plans-and-pricing/"
+  },
+  {
+   "text": "Resy and Tock's restaurant software is being combined, with changes expected in 2027",
+   "source": "https://www.fastcompany.com/91496951/amex-resy-tock-restaurant-reservation-wars"
+  },
+  {
+   "text": "Marketing tools are lighter than its reservation tools; email marketing isn't described on Resy's own pages",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "per month",
+  "list": [
+   {
+    "name": "Platform",
+    "price": "$249",
+    "unit": "per month"
+   },
+   {
+    "name": "Platform 360",
+    "price": "$399",
+    "unit": "per month",
+    "note": "unlimited users, devices and covers; ticketing and deposits; Resy Notify; automated SMS"
+   },
+   {
+    "name": "Full-Stack",
+    "price": "$899",
+    "unit": "per month",
+    "note": "adds custom reporting and POS integration"
+   }
+  ],
+  "source": "https://resy.com/resyos/plans-and-pricing/",
+  "checked": "2026-12"
+ }
+}

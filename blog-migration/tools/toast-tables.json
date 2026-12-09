@@ -1,0 +1,83 @@
+{
+ "name": "Toast Tables",
+ "website": "https://pos.toasttab.com/products/toast-tables",
+ "oneLiner": "Reservation, waitlist, events and table management add-on for the Toast restaurant POS, with guest profiles that feed Toast's marketing and loyalty tools.",
+ "bestFor": "Restaurants already on Toast POS that want reservations and waitlist on the same system as orders, payments and guest marketing.",
+ "customers": [],
+ "updates": [
+  {
+   "date": "2026-05",
+   "text": "Spring 2026 release: guests can book a table or join a waitlist from the Toast Local app's discovery map or search, across Toast Tables restaurants and the Resy network.",
+   "source": "https://support.toasttab.com/en/article/Everything-Toast-announced-in-our-Spring-26-Release"
+  },
+  {
+   "date": "2026-05-05",
+   "text": "Toast launched Toast IQ Grow, a premium package with an AI Marketing Agent that builds audiences and automates campaigns, a Marketing Success Manager and Marketing Essentials.",
+   "source": "https://pos.toasttab.com/news/toast-debuts-toast-iq-grow-spring-release-2026"
+  }
+ ],
+ "features": [
+  "Reservations, waitlist, events and experiences, and table management in one product",
+  "Online waitlist guests join from the restaurant's website, a QR code or Google; bookings from Google Search and Maps",
+  "Guest profiles with preferences, allergies, seating preferences and notes visible only to the restaurant",
+  "Guest tags that staff can use to build targeted campaigns in Toast's marketing tools",
+  "Prepayments for reservations and ticketed events (Tables Plus)",
+  "Host app on an iPad or Android tablet, synced with Toast Web for settings and reports"
+ ],
+ "featuresSource": [
+  "https://pos.toasttab.com/products/toast-tables",
+  "https://support.toasttab.com/en/article/Getting-Started-Toast-Waitlist",
+  "https://support.toasttab.com/en/article/Toast-Tables-The-Guest-Experience"
+ ],
+ "pricing": {
+  "text": "Toast lists Toast Tables Plus at $199 a month with unlimited direct reservations and no per-cover fees; Plus includes unlimited reservations, Experiences and ticketed events. The base Toast Tables tier covers the waitlist and table management with up to 25 reservations a month.",
+  "source": "https://pos.toasttab.com/blog/on-the-line/restaurant-reservation-software",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: toasttab.com could not be fetched from this session; facts come from search results of Toast's product pages, blog and support articles. The base tier's price ($50 a month) comes from a 2023 Restaurant Dive report and another source gives $50-$75, so it is not used. SevenRooms' comparison guide lists Basic/Core/Pro prices with cover fees for Toast Tables that match OpenTable's plans, so it was treated as an error and not used. No named restaurant customer story for Toast Tables was found. Toast's support FAQ says upcoming reservations aren't visible in the Toast app on a POS terminal or handheld. Toast prohibits using reservation SMS for marketing. No G2 rating specific to Toast Tables.",
+ "pros": [
+  "Reservations, waitlist and guest profiles sit in the same system as Toast orders and payments",
+  "Flat monthly price for Tables Plus with no per-cover fees",
+  "Guests can book from Google and the Toast Local app",
+  "Guest tags feed Toast's marketing and loyalty tools"
+ ],
+ "cons": [
+  {
+   "text": "Built for restaurants on Toast POS",
+   "source": "scope"
+  },
+  {
+   "text": "The base tier allows only 25 reservations a month; unlimited reservations need Tables Plus",
+   "source": "https://support.toasttab.com/en/article/Getting-Started-Toast-Waitlist"
+  },
+  {
+   "text": "Email and SMS campaigns come from Toast's separate marketing products, and reservation SMS can't be used for marketing",
+   "source": "https://support.toasttab.com/en/article/Toast-Tables-The-Guest-Experience"
+  },
+  {
+   "text": "Upcoming reservations aren't shown in the Toast app on POS terminals or handhelds",
+   "source": "https://support.toasttab.com/en/article/Troubleshooting-FAQ-Toast-Tables-Waitlist"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "per month",
+  "list": [
+   {
+    "name": "Toast Tables",
+    "price": null,
+    "unit": null,
+    "note": "waitlist and table management, up to 25 reservations a month; price not confirmed"
+   },
+   {
+    "name": "Toast Tables Plus",
+    "price": "$199",
+    "unit": "per month",
+    "note": "unlimited reservations, Experiences and ticketed events; no per-cover fees"
+   }
+  ],
+  "source": "https://pos.toasttab.com/blog/on-the-line/restaurant-reservation-software",
+  "checked": "2026-12"
+ }
+}

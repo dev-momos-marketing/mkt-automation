@@ -1,0 +1,84 @@
+{
+ "name": "TheFork Manager",
+ "website": "https://www.theforkmanager.com/en/",
+ "oneLiner": "Reservation, table management and guest CRM software from TheFork, the European restaurant booking network that American Express bought from Tripadvisor in 2026.",
+ "bestFor": "Restaurants and groups in Europe that want bookings from TheFork's diner network with a guest database and targeted promotions.",
+ "customers": [],
+ "updates": [
+  {
+   "date": "2026-06-15",
+   "text": "Tripadvisor agreed to sell TheFork to American Express for $700 million in cash; TheFork works with more than 50,000 restaurants in 11 European countries and had $232 million in revenue in the 12 months to March 31, 2026.",
+   "source": "https://tripadvisor.mediaroom.com/2026-06-15-Tripadvisor-Enters-into-Agreement-to-Sell-TheFork-to-American-Express-for-700-Million"
+  },
+  {
+   "date": "2026-11",
+   "text": "American Express completed the acquisition; TheFork keeps its existing leadership and runs separately from Resy.",
+   "source": "https://www.marketscreener.com/news/american-express-completes-acquisition-of-thefork-ce785fd8d18ef22d"
+  }
+ ],
+ "features": [
+  "Bookings from TheFork's diner network, phone and walk-ins in one reservation book with floor plans and table assignments",
+  "Centralized guest database: profiles created automatically at online booking, holding allergies, seating and meal preferences and average spend",
+  "Built-in CRM with segmentation and tailored promotions",
+  "Shared customer database for groups, for promotions across venues",
+  "Yums loyalty program on TheFork app for participating restaurants",
+  "Integrations with POS systems such as Lightspeed and hotel PMS such as Mews"
+ ],
+ "featuresSource": [
+  "https://www.theforkmanager.com/en/",
+  "https://www.theforkmanager.com/en/restaurant-customer-retention",
+  "https://www.theforkmanager.com/en/restaurant-group-marketing-software",
+  "https://www.theforkmanager.com/en/blog/restaurant-loyalty-engage-customers-thefork-manager",
+  "https://www.mews.com/en/products/marketplace/thefork-manager"
+ ],
+ "pricing": {
+  "text": "The pricing page shows three plans (Visibility, Performance and Enterprise) with prices on request. Bookings that come through TheFork carry a commission calculated as a percentage of the average ticket per guest; the percentage isn't published.",
+  "source": "https://www.theforkmanager.com/en/restaurant-software-price",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: theforkmanager.com could not be fetched from this session; features and the pricing structure come from search results of TheFork Manager's own pages and from comparison sites describing its pricing page. Third-party price estimates (€39 a month for Visibility, €69-€249, €2-€4 per cover, a €400 setup fee) conflict and are not used. Reports that bookings from a restaurant's own website and social pages carry no commission come only from third parties and are not used. Closing date: The Hospitality Tribune reports completion announced on November 2, 2026; MarketScreener carries 'American Express completes acquisition of TheFork'. No named restaurant customer found on vendor pages. Capterra and GetApp show no user reviews, so no rating.",
+ "pros": [
+  "Bookings from TheFork's network of diners across 11 European countries",
+  "Guest profiles build automatically from online bookings",
+  "Shared guest database and promotions for groups",
+  "Now owned by American Express, alongside Resy"
+ ],
+ "cons": [
+  {
+   "text": "Commission on bookings through TheFork, as a share of the average ticket per guest",
+   "source": "https://www.theforkmanager.com/en/restaurant-software-price"
+  },
+  {
+   "text": "No published plan prices",
+   "source": "https://www.theforkmanager.com/en/restaurant-software-price"
+  },
+  {
+   "text": "Network and support are centered on 11 European countries",
+   "source": "https://tripadvisor.mediaroom.com/2026-06-15-Tripadvisor-Enters-into-Agreement-to-Sell-TheFork-to-American-Express-for-700-Million"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "prices on request, plus commission on TheFork bookings",
+  "list": [
+   {
+    "name": "Visibility",
+    "price": null,
+    "unit": null
+   },
+   {
+    "name": "Performance",
+    "price": null,
+    "unit": null
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "unit": null
+   }
+  ],
+  "source": "https://www.theforkmanager.com/en/restaurant-software-price",
+  "checked": "2026-12"
+ }
+}

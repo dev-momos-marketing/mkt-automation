@@ -1,0 +1,125 @@
+{
+ "name": "OpenTable",
+ "website": "https://www.opentable.com/restaurant-solutions/",
+ "oneLiner": "Restaurant reservation network and guest management system, part of Booking Holdings, with table management, a guest CRM, email marketing and paid visibility on its diner network.",
+ "bestFor": "Full-service restaurants and groups that want reservations from a large diner network plus guest profiles and marketing tied to those bookings.",
+ "customers": [
+  {
+   "name": "Garces Group (12 locations in PA, NJ and NY)",
+   "source": "https://www.opentable.com/restaurant-solutions/"
+  },
+  {
+   "name": "Boka Restaurant Group (23 properties)",
+   "source": "https://www.opentable.com/restaurant-solutions/?p=95888"
+  },
+  {
+   "name": "Edwardian Hotel Group",
+   "source": "https://www.opentable.co.uk/restaurant-solutions/?p=76362"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-04",
+   "text": "Updated client agreement asking partners to make OpenTable their 'system of record'. After pushback, OpenTable clarified that restaurants can keep using several platforms, but asks that the same inventory also appear on OpenTable and that OpenTable be the booking link on restaurant websites.",
+   "source": "https://www.restaurantdive.com/news/restaurants-respond-opentable-client-agreement-updates-concerns/817594/"
+  },
+  {
+   "date": "2026-04-20",
+   "text": "Acquired Libro, a Canadian reservation and table management platform, which keeps running as a standalone brand.",
+   "source": "https://www.globenewswire.com/news-release/2026/04/20/3277506/0/en/OpenTable-Acquires-Canadian-Reservation-Platform-Libro-Expanding-Presence-in-Quebec-and-Beyond.html"
+  },
+  {
+   "date": "2026-08-18",
+   "text": "Expanded its preferred partnership with Square to link reservations, payments and guest data.",
+   "source": "https://squareup.com/us/en/press/opentable"
+  },
+  {
+   "date": "2026-08-26",
+   "text": "Launched its largest suite of new and updated features, many AI-powered, including enhanced Guest Relationship Management tools and email signup forms that match new contacts to existing OpenTable guest profiles.",
+   "source": "https://finviz.com/news/385748/opentable-launches-its-largest-suite-of-new-and-updated-product-features-for-restaurants"
+  },
+  {
+   "date": "2026-11-12",
+   "text": "Extended its Marqii integration so U.S. restaurants can manage menu data at no cost.",
+   "source": "https://www.opentable.com/blog/?p=153547"
+  }
+ ],
+ "features": [
+  "Reservations from the OpenTable diner network, the restaurant's website and partners, with table management in Guest Center",
+  "Guest Relationship Management: guest profiles built on OpenTable's dining data, with tags and notes",
+  "Email marketing and signup forms that match new contacts to OpenTable guest profiles",
+  "Experiences: prepaid and ticketed events",
+  "Multi-location ad campaigns on the OpenTable network from one budget (September 2026 feature drop)",
+  "Integrations with POS systems such as Square, and with Klaviyo for reservation and guest data"
+ ],
+ "featuresSource": [
+  "https://www.opentable.com/restaurant-solutions/products/guestcenter/",
+  "https://www.opentable.com/restaurant-solutions/plans/",
+  "https://finviz.com/news/385748/opentable-launches-its-largest-suite-of-new-and-updated-product-features-for-restaurants"
+ ],
+ "pricing": {
+  "text": "U.S. plans: Basic $149 a month after a 30-day free trial, plus $1.50 per network cover, and website reservations at $0.25 per cover or a $49 monthly flat fee; Core $299 a month plus $1 per network cover; Pro $499 a month plus $1 per network cover. Website reservations are free on Core and Pro, restaurants pay only for seated diners, and prepaid Experiences carry a 2% service fee. The Core page says the standard contract is one year, renewing automatically each year.",
+  "source": "https://www.opentable.com/restaurant-solutions/plans/",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: opentable.com could not be fetched from this session; prices and contract terms come from search results of OpenTable's own plans pages (/plans/, /plans/basic/, /plans/core/). Canadian per-cover fees differ ($1.25 on Core and Pro). The status of OpenTable's 'system of record' terms after April 2026 is unclear (Wikipedia says the start was pushed back, uncorroborated), so only Restaurant Dive's report of the clarification is used. Boka's story URL comes from search results whose title didn't name the group; Kimpton and Pho stories were found but not used. 'Over 70,000 restaurants' and '25+ years of dining data' are OpenTable claims, not used. OpenTable's own 'OpenTable vs SevenRooms' page is marketing and not used. G2 rating from search snippets (4.4 from 284 reviews; other snapshots 281-305).",
+ "pros": [
+  "Large diner network that brings new guests to the reservation book",
+  "Published U.S. prices and a 30-day free trial of Basic",
+  "Guest CRM, email marketing and Experiences in the same system as reservations",
+  "Rated 4.4 out of 5 on G2 from 284 reviews"
+ ],
+ "cons": [
+  {
+   "text": "Network covers cost $1 to $1.50 each on top of the monthly fee",
+   "source": "https://www.opentable.com/restaurant-solutions/plans/"
+  },
+  {
+   "text": "Standard contract is one year and renews automatically",
+   "source": "https://www.opentable.com/restaurant-solutions/plans/core/"
+  },
+  {
+   "text": "2026 client terms ask that inventory also be on OpenTable and that OpenTable be the website booking link",
+   "source": "https://www.restaurantdive.com/news/restaurants-respond-opentable-client-agreement-updates-concerns/817594/"
+  },
+  {
+   "text": "Built around reservations; online ordering, delivery feedback and review replies need other tools",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": "30-day free trial of Basic (network cover fees waived during the trial)",
+  "billing": "per month plus per-cover fees; standard one-year contract, auto-renewing",
+  "list": [
+   {
+    "name": "Basic",
+    "price": "$149",
+    "unit": "per month",
+    "note": "plus $1.50 per network cover; website reservations $0.25 per cover or $49 a month"
+   },
+   {
+    "name": "Core",
+    "price": "$299",
+    "unit": "per month",
+    "note": "plus $1 per network cover; website reservations free"
+   },
+   {
+    "name": "Pro",
+    "price": "$499",
+    "unit": "per month",
+    "note": "plus $1 per network cover; website reservations free"
+   }
+  ],
+  "source": "https://www.opentable.com/restaurant-solutions/plans/",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.4",
+  "reviews": 284,
+  "product": "OpenTable for Restaurants",
+  "source": "https://www.g2.com/products/opentable-for-restaurants/reviews",
+  "checked": "2026-12"
+ }
+}
