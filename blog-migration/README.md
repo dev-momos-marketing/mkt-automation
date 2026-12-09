@@ -188,7 +188,7 @@ New interactive embeds (calculators and the like) go in `posts/<slug>.embeds/<id
 { "title": "14 Best Tattle Alternatives for Restaurant Guest Feedback (2027)", "description": "One or two sentences for search results.", "author": "Vincent Nguyen", "tag": "Software Recommendations", "publish": "2026-12-09" }
 ```
 
-`author` and `tag` are the names of an Author Name and a Tags option in Framer. Blog write then creates the post as a **draft** with Migrated on; a person adds the banner (or runs Featured images), turns Draft off and publishes.
+`author` and `tag` are the names of an Author Name and a Tags option in Framer. Blog write then creates the post as a **draft** with Migrated on; a person adds the banner (or runs Featured images), turns Draft off and publishes. For a post that already exists, the same file replaces its Title and Description (the other fields stay).
 
 A post saved this way is overwritten from the file the next time it's written, so make later edits in the file. The Blog links run doesn't change the file: add links to it by hand.
 
