@@ -30,3 +30,39 @@ test("every post in posts/ is well-formed", async () => {
         assert.deepEqual(problems, [], file)
     }
 })
+
+test("newPostFields maps posts/<slug>.json to the Blog fields and names what's wrong", async () => {
+    const { newPostFields } = await import("../scripts/posts.mjs")
+    const fields = [
+        { id: "t", name: "Title" }, { id: "d", name: "Description" }, { id: "p", name: "Publish" }, { id: "m", name: "Migrated" },
+        { id: "a", name: "Author Name", cases: [{ id: "a1", name: "Vincent Nguyen" }] },
+        { id: "g", name: "Tags", cases: [{ id: "g1", name: "Software Recommendations" }] },
+    ]
+    const ok = newPostFields({ title: "T", description: "D", author: "Vincent Nguyen", tag: "Software Recommendations", publish: "2026-12-09" }, fields)
+    assert.deepEqual(ok.problems, [])
+    assert.deepEqual(ok.fieldData, {
+        t: { type: "string", value: "T" }, d: { type: "string", value: "D" },
+        a: { type: "enum", value: "a1" }, g: { type: "enum", value: "g1" },
+        p: { type: "date", value: "2026-12-09T00:00:00.000Z" }, m: { type: "boolean", value: true },
+    })
+    const bad = newPostFields({ title: "", author: "Nobody", tag: "Software Recommendations", publish: "Dec 9" }, fields)
+    assert.equal(bad.problems.length, 4)
+})
+
+test("every posts/<slug>.json describes a new post the Blog collection can take", async () => {
+    const { newPostFields } = await import("../scripts/posts.mjs")
+    // The Author Name and Tags cases in Framer (December 2026); Blog write checks the live ones.
+    const cases = names => names.map((name, i) => ({ id: `c${i}`, name }))
+    const fields = [
+        { id: "t", name: "Title" }, { id: "d", name: "Description" }, { id: "p", name: "Publish" }, { id: "m", name: "Migrated" },
+        { id: "a", name: "Author Name", cases: cases(["Sai Alluri & Andrew Liu, Co-Founders", "Sai Alluri, CEO & Co-Founder", "Andrew Liu, Co-Founder", "Amanda Jacob", "John Lim", "Vincent Nguyen", "Thy Pham", "Bailey Liu"]) },
+        { id: "g", name: "Tags", cases: cases(["Tech & Product Updates", "Restaurant Marketing", "BI & Analytics", "Customer Feedback", "Software Recommendations", "AI for Restaurants", "Restaurant Management Playbook"]) },
+    ]
+    const dir = new URL("../posts/", import.meta.url)
+    const files = await readdir(dir)
+    for (const file of files.filter(f => f.endsWith(".json"))) {
+        const meta = JSON.parse(await readFile(new URL(file, dir), "utf8"))
+        assert.deepEqual(newPostFields(meta, fields).problems, [], file)
+        assert.ok(files.includes(file.replace(/\.json$/, ".html")), `${file} has no matching .html`)
+    }
+})
