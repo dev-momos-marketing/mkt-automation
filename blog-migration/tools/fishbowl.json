@@ -1,0 +1,83 @@
+{
+ "name": "Fishbowl by GoTab",
+ "website": "https://www.fishbowl.com/",
+ "oneLiner": "Restaurant guest relationship management (GRM) platform that combines a CDP and CRM with loyalty, email and SMS marketing, owned by GoTab since 2026, with a Guest Feedback & Reviews add-on launched in September 2026.",
+ "bestFor": "Single-unit to multi-unit restaurant brands that want guest profiles, loyalty and email and SMS marketing in one restaurant-specific platform.",
+ "customers": [
+  {
+   "name": "In-N-Out Burger",
+   "source": "https://gotab.com/latest/gotab-acquires-fishbowl-to-transform-guest-marketing-loyalty-and-repeat-revenue-for-hospitality-operators"
+  },
+  {
+   "name": "Twin Peaks",
+   "source": "https://gotab.com/latest/gotab-acquires-fishbowl-to-transform-guest-marketing-loyalty-and-repeat-revenue-for-hospitality-operators"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2023-04",
+   "text": "Personica changed its name back to Fishbowl and made its GRM platform the flagship product.",
+   "source": "https://www.qsrmagazine.com/news/marketing-solutions-firm-personica-change-name-back-fishbowl/"
+  },
+  {
+   "date": "2026-06",
+   "text": "GoTab, a commerce platform for restaurants, breweries, food halls and entertainment venues, acquired the Fishbowl guest relationship management platform; existing customers keep uninterrupted service and support. Terms not disclosed.",
+   "source": "https://gotab.com/latest/gotab-acquires-fishbowl-to-transform-guest-marketing-loyalty-and-repeat-revenue-for-hospitality-operators"
+  },
+  {
+   "date": "2026-09",
+   "text": "Launched Guest Feedback & Reviews (September 14, 2026) as an add-on: first-party feedback plus Google, Yelp, TripAdvisor and OpenTable reviews in one dashboard, with replies from Fishbowl.",
+   "source": "https://www.fishbowl.com/news/introducing-guest-feedback-and-reviews-from-fishbowl-by-gotab"
+  }
+ ],
+ "features": [
+  "CDP and CRM in one GRM platform: guest data from connected platforms organized into profiles",
+  "Audience segmentation with scheduled or triggered email and SMS campaigns",
+  "Multi-channel journeys that trigger on guest attributes, interactions and behavior",
+  "Loyalty, rewards and offer campaigns",
+  "Guest Feedback & Reviews add-on (2026): surveys and public reviews in one dashboard, with sentiment analysis and replies",
+  "Integrations with ordering partners such as Olo"
+ ],
+ "pricing": {
+  "text": "Fishbowl's pricing page lists per-location plans, but search snippets of the page show conflicting figures (Essential $125 or $150, Complete $250, Premium $250 or $400 per location), and the page couldn't be opened, so no price is confirmed. Loyalty and Guest Feedback & Reviews are arranged through a demo or account manager.",
+  "source": "https://www.fishbowl.com/pricing",
+  "checked": "2026-12"
+ },
+ "status": "active (acquired by GoTab in 2026; still sold as Fishbowl by GoTab)",
+ "notes": "fishbowl.com and gotab.com could not be opened from this session; facts come from search-result text of those pages and trade press. Acquisition date: GoTab's announcement and most sources give June 2026 (June 9); a SaaS Rise deal summary says July 1, 2026. The product continues under the Fishbowl by GoTab name and gained a new add-on in September 2026, so it is treated as active. Older records show Symphony Technology Group as a previous owner. Per-location prices conflict in search snippets, so none are used. SMS package prices ($89 for 5,000 texts) come from a third-party listing, not used. G2 shows 3.7/5 from only 6 reviews, too few to cite.",
+ "featuresSource": [
+  "https://fishbowl.com/guest-relationship-management",
+  "https://www.fishbowl.com/guides/cdp-and-crm",
+  "https://fishbowl.com/loyalty",
+  "https://www.fishbowl.com/news/introducing-guest-feedback-and-reviews-from-fishbowl-by-gotab",
+  "https://www.olo.com/partners/fishbowl"
+ ],
+ "pros": [
+  "Restaurant-specific CDP and CRM with loyalty, email and SMS in one platform",
+  "Triggered journeys based on guest behavior",
+  "Optional feedback and review module brings surveys and public reviews next to guest profiles",
+  "Long track record with restaurant brands, from single units to chains such as In-N-Out and Twin Peaks"
+ ],
+ "cons": [
+  {
+   "text": "Guest Feedback & Reviews is an add-on to the core platform",
+   "source": "https://www.fishbowl.com/news/introducing-guest-feedback-and-reviews-from-fishbowl-by-gotab"
+  },
+  {
+   "text": "New owner in 2026: GoTab bought Fishbowl, so the roadmap now sits with a POS and commerce company",
+   "source": "https://gotab.com/latest/gotab-acquires-fishbowl-to-transform-guest-marketing-loyalty-and-repeat-revenue-for-hospitality-operators"
+  },
+  {
+   "text": "Per-location prices on the pricing page are inconsistent, so confirm the quote for your plan",
+   "source": "https://www.fishbowl.com/pricing"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "per location per month (figures not confirmed)",
+  "list": [],
+  "source": "https://www.fishbowl.com/pricing",
+  "checked": "2026-12"
+ },
+ "checked": "2026-12"
+}

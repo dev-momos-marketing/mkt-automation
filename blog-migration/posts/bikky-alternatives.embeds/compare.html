@@ -1,0 +1,94 @@
+
+<div id="cmp">
+<style>
+#cmp,#cmp *{box-sizing:border-box;margin:0;padding:0}
+#cmp{font-family:'Poppins',sans-serif;color:#15181E;width:100%}
+#cmp input{position:absolute;opacity:0;pointer-events:none}
+#cmp .tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:#F5EFEC;border:1px solid #E3DCDA;border-radius:999px;padding:4px;margin-bottom:12px}
+#cmp .tabs label{cursor:pointer;font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;color:#353D4D;transition:background .15s,color .15s}
+#t-not:checked~.tabs label[for=t-not],#t-feat:checked~.tabs label[for=t-feat],#t-cons:checked~.tabs label[for=t-cons]{background:#D73E33;color:#fff}
+#t-not:focus-visible~.tabs label[for=t-not],#t-feat:focus-visible~.tabs label[for=t-feat],#t-cons:focus-visible~.tabs label[for=t-cons]{outline:2px solid #15181E;outline-offset:2px}
+#cmp .wrap{border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
+#cmp table{width:100%;border-collapse:collapse;font-size:16px}
+#cmp thead tr{background:#D73E33}
+#cmp th{text-align:left;padding:14px 20px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+#cmp th:first-child{width:56px}
+#cmp td{padding:16px 20px;vertical-align:middle}
+#cmp td.n{font-size:15px;font-weight:600;color:#D73E33}
+#cmp tr.pick td.n{font-weight:700}
+#cmp td.p a{color:#15181E;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+#cmp tr.pick td.p a{font-weight:600}
+#cmp td.p{white-space:nowrap}
+#cmp .badge{background:#D73E33;color:#fff;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-left:8px;vertical-align:middle}
+#cmp td.c{font-size:16px;line-height:1.6;color:#15181E}
+#cmp .v-not,#cmp .v-feat,#cmp .v-cons,#cmp .h-not,#cmp .h-feat,#cmp .h-cons{display:none}
+#t-not:checked~.wrap .v-not,#t-feat:checked~.wrap .v-feat,#t-cons:checked~.wrap .v-cons,#t-not:checked~.wrap .h-not,#t-feat:checked~.wrap .h-feat,#t-cons:checked~.wrap .h-cons{display:inline}
+@media (max-width:640px){#cmp .tabs{border-radius:14px}#cmp .tabs label{padding:6px 10px;font-size:12px}#cmp th,#cmp td{padding:12px 12px}#cmp th:first-child{width:40px}#cmp td.p{white-space:normal}#cmp .badge{display:inline-block;margin:4px 0 0}#cmp td.c{font-size:15px}}
+</style>
+<input type="radio" name="cmp-tab" id="t-not" checked>
+<input type="radio" name="cmp-tab" id="t-feat">
+<input type="radio" name="cmp-tab" id="t-cons">
+<div class="tabs" role="tablist" aria-label="Compare Bikky alternatives"><label for="t-not">Notable for</label><label for="t-feat">Key features</label><label for="t-cons">Watch out for</label></div>
+<div class="wrap">
+<table>
+<thead><tr><th>#</th><th>Platform</th><th><span class="h-not">Notable For</span><span class="h-feat">Key Features</span><span class="h-cons">Watch Out For</span></th></tr></thead>
+<tbody>
+<tr style="background:#FEF2F2;border-bottom:1px solid #FECACA" class="pick">
+<td class="n">01</td>
+<td class="p"><a href="#th-3">Momos</a><span class="badge">Best Pick</span></td>
+<td class="c"><span class="v-not">Guest data · Reviews and surveys · AI replies and offers</span><span class="v-feat">Customer data platform · Alfie, the Experience Agent · Recovery offers · Direct marketing · Surveys and reviews</span><span class="v-cons">Quote after a demo · First-week onboarding · Sized for multi-unit brands</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">02</td>
+<td class="p"><a href="#th-4">Olo Engage</a></td>
+<td class="c"><span class="v-not">Closest to Bikky · Built-in campaigns · Reviews and surveys</span><span class="v-feat">Guest Data Platform · Marketing · Sentiment · Guest Intelligence Signals · Olo Loyalty</span><span class="v-cons">Custom pricing · Sold in pieces · Newer loyalty</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">03</td>
+<td class="p"><a href="#th-5">Thanx</a></td>
+<td class="c"><span class="v-not">Card-linked loyalty · AI segments · Owned ordering</span><span class="v-feat">Card-linked loyalty · SegmentAI · RecoveryAI · Lifecycle campaigns · First-party ordering</span><span class="v-cons">Quote-based · USA and Canada only · No review tools</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">04</td>
+<td class="p"><a href="#th-6">PAR Punchh</a></td>
+<td class="c"><span class="v-not">Enterprise loyalty · Wallet passes · 275+ brands</span><span class="v-feat">Program types · Offers engine · Smart Passes · PAR Games · Channel integrations</span><span class="v-cons">No price list · Enterprise depth · Loyalty-first</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">05</td>
+<td class="p"><a href="#th-7">Paytronix</a></td>
+<td class="c"><span class="v-not">Loyalty · Gift cards · Online ordering</span><span class="v-feat">Loyalty programs · Journey Builder · Rewards Hub · Gift cards · 450+ integrations</span><span class="v-cons">Quote-only pricing · Enterprise budgets · Rewards Hub limits</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">06</td>
+<td class="p"><a href="#th-8">Fishbowl by GoTab</a></td>
+<td class="c"><span class="v-not">Restaurant CDP and CRM · Email and SMS · Feedback add-on</span><span class="v-feat">CDP and CRM · Triggered journeys · Loyalty and offers · Guest Feedback &amp; Reviews · Ordering integrations</span><span class="v-cons">Feedback is extra · New owner · Confirm the price</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">07</td>
+<td class="p"><a href="#th-9">Incentivio</a></td>
+<td class="c"><span class="v-not">Branded ordering · Guest stages · AI assistant</span><span class="v-feat">Branded ordering · Guest Journey · Vio AI assistant · Loyalty and marketing · POS integrations</span><span class="v-cons">Price unconfirmed · Two ordering systems · No review tools</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">08</td>
+<td class="p"><a href="#th-10">Lunchbox</a></td>
+<td class="c"><span class="v-not">Online ordering · Catering · Built-in loyalty</span><span class="v-feat">Ordering and catering · Tiered loyalty · Marketing CRM · Surveys · OPA! marketplace</span><span class="v-cons">Price unconfirmed · Toast sign-up gap · Ordering-first</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">09</td>
+<td class="p"><a href="#th-11">Toast Loyalty</a></td>
+<td class="c"><span class="v-not">Built into Toast · Card-linked earning · No points cap</span><span class="v-feat">Enrollment options · Earning rules · Bonus offers · Toast Marketing · Toast Local app</span><span class="v-cons">Toast only · No list price · Delivery gap</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">10</td>
+<td class="p"><a href="#th-12">SpotOn Loyalty</a></td>
+<td class="c"><span class="v-not">$65 a month · Win-back deals · SpotOn POS</span><span class="v-feat">Sign-up anywhere · Automated deals · Email and SMS · Loyalty dashboard · Connected systems</span><span class="v-cons">SpotOn POS required · No free trial · Contract terms</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">11</td>
+<td class="p"><a href="#th-13">Fivestars by SumUp</a></td>
+<td class="c"><span class="v-not">Phone check-in · Automatic texts · Published prices</span><span class="v-feat">Phone check-in · Points and rewards · AutoPilot · Customer directory · Text-to-join</span><span class="v-cons">Plan limits · No trial · Small-business focus</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>

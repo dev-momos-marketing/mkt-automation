@@ -1,0 +1,82 @@
+{
+ "name": "Lunchbox",
+ "website": "https://lunchbox.io/",
+ "oneLiner": "Enterprise restaurant ordering platform (online ordering, catering and order aggregation) with built-in loyalty and a marketing CRM that builds guest data from every order.",
+ "bestFor": "Multi-unit restaurant brands that want first-party online ordering, catering, loyalty and marketing from one vendor.",
+ "customers": [
+  {
+   "name": "Torchy's Tacos",
+   "source": "https://lunchbox.io/clients/torchys-tacos"
+  },
+  {
+   "name": "Bareburger",
+   "source": "https://lunchbox.io/clients/bareburger"
+  },
+  {
+   "name": "Island Fin Poké",
+   "source": "https://www.prnewswire.com/news-releases/lunchbox-and-opa-partner-to-redefine-marketplace-ordering-for-restaurants-302659934.html"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2022-06",
+   "text": "Lunchbox acquired enterprise ordering provider NovaDine.",
+   "source": "https://foodondemand.com/06092022/lunchbox-acquires-enterprise-ordering-provider-novadine/"
+  },
+  {
+   "date": "2026-01",
+   "text": "Lunchbox and OPA! partnered (January 13, 2026) so Lunchbox brands can list on OPA!'s commission-free marketplace, where guests earn loyalty points and all guest and order data goes back to the restaurant. Island Fin Poké was the first brand live.",
+   "source": "https://www.prnewswire.com/news-releases/lunchbox-and-opa-partner-to-redefine-marketplace-ordering-for-restaurants-302659934.html"
+  }
+ ],
+ "features": [
+  "Online ordering, catering and order aggregation",
+  "Loyalty connected directly to the ordering system, including tiered programs",
+  "Marketing CRM: every order adds to the brand's email database",
+  "Triggered campaigns based on guest actions, with reporting breakdowns and filters",
+  "Survey management on the loyalty product",
+  "Toast in-store guest lookup and reward redemption",
+  "OPA! marketplace listing that returns guest and order data to the brand (2026)"
+ ],
+ "pricing": {
+  "text": "Not confirmed. No lunchbox.io pricing page was found; third-party listings (Capterra, SoftwareSuggest) give per-restaurant figures such as $300 a month for the first product, but these weren't confirmed with Lunchbox. Ask for a quote.",
+  "source": "https://lunchbox.io/",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "lunchbox.io could not be opened from this session; facts come from search-result text of lunchbox.io pages, Lunchbox's help center, and press releases. Third-party prices not used. '5,000+ locations' (January 2026) and SOC 2 compliance (October 2025) come from a third-party profile, not used. One source says CEO James Walker left in May 2026 to join Woworks; not confirmed, not used. 'Segment using over 40 data points' comes from a reseller listing, not used. Vendor case-study growth figures (Torchy's 18% GMV growth, 12% average sales growth, Bareburger 41%) not used. The 'Lunchbox Loyalty patrons order at least 3x more' claim is vendor data, not used. No G2 rating with enough reviews found.",
+ "featuresSource": [
+  "https://lunchbox.io/marketing",
+  "https://www.lunchbox.io/loyalty",
+  "https://support.lunchbox.io/en/articles/8684393-2v-toast-in-store-guest-lookup-reward-redemption-guide-lb-2-0",
+  "https://platform.softwareone.com/product/marketing-crm/PCP-9366-7431"
+ ],
+ "pros": [
+  "Ordering, catering, loyalty and marketing from one vendor, so every digital order builds the guest record",
+  "Loyalty is wired into ordering, with tiered programs",
+  "Triggered campaigns from guest actions",
+  "OPA! marketplace orders return guest data to the brand (2026)"
+ ],
+ "cons": [
+  {
+   "text": "Prices could not be confirmed with Lunchbox; ask for a quote",
+   "source": "https://lunchbox.io/"
+  },
+  {
+   "text": "On Toast, staff can look up members and redeem rewards in store, but loyalty sign-up isn't integrated with Toast",
+   "source": "https://support.lunchbox.io/en/articles/8684393-2v-toast-in-store-guest-lookup-reward-redemption-guide-lb-2-0"
+  },
+  {
+   "text": "Ordering-first: guest data centers on digital orders, and review management isn't part of the product",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "not confirmed",
+  "list": [],
+  "source": "https://lunchbox.io/",
+  "checked": "2026-12"
+ },
+ "checked": "2026-12"
+}
