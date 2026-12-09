@@ -1,0 +1,114 @@
+
+<div id="cmp">
+<style>
+#cmp,#cmp *{box-sizing:border-box;margin:0;padding:0}
+#cmp{font-family:'Poppins',sans-serif;color:#15181E;width:100%}
+#cmp input{position:absolute;opacity:0;pointer-events:none}
+#cmp .tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:#F5EFEC;border:1px solid #E3DCDA;border-radius:999px;padding:4px;margin-bottom:12px}
+#cmp .tabs label{cursor:pointer;font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;color:#353D4D;transition:background .15s,color .15s}
+#t-not:checked~.tabs label[for=t-not],#t-feat:checked~.tabs label[for=t-feat],#t-cons:checked~.tabs label[for=t-cons]{background:#D73E33;color:#fff}
+#t-not:focus-visible~.tabs label[for=t-not],#t-feat:focus-visible~.tabs label[for=t-feat],#t-cons:focus-visible~.tabs label[for=t-cons]{outline:2px solid #15181E;outline-offset:2px}
+#cmp .wrap{border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
+#cmp table{width:100%;border-collapse:collapse;font-size:16px}
+#cmp thead tr{background:#D73E33}
+#cmp th{text-align:left;padding:14px 20px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+#cmp th:first-child{width:56px}
+#cmp td{padding:16px 20px;vertical-align:middle}
+#cmp td.n{font-size:15px;font-weight:600;color:#D73E33}
+#cmp tr.pick td.n{font-weight:700}
+#cmp td.p a{color:#15181E;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+#cmp tr.pick td.p a{font-weight:600}
+#cmp td.p{white-space:nowrap}
+#cmp .badge{background:#D73E33;color:#fff;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-left:8px;vertical-align:middle}
+#cmp td.c{font-size:16px;line-height:1.6;color:#15181E}
+#cmp .v-not,#cmp .v-feat,#cmp .v-cons,#cmp .h-not,#cmp .h-feat,#cmp .h-cons{display:none}
+#t-not:checked~.wrap .v-not,#t-feat:checked~.wrap .v-feat,#t-cons:checked~.wrap .v-cons,#t-not:checked~.wrap .h-not,#t-feat:checked~.wrap .h-feat,#t-cons:checked~.wrap .h-cons{display:inline}
+@media (max-width:640px){#cmp .tabs{border-radius:14px}#cmp .tabs label{padding:6px 10px;font-size:12px}#cmp th,#cmp td{padding:12px 12px}#cmp th:first-child{width:40px}#cmp td.p{white-space:normal}#cmp .badge{display:inline-block;margin:4px 0 0}#cmp td.c{font-size:15px}}
+</style>
+<input type="radio" name="cmp-tab" id="t-not" checked>
+<input type="radio" name="cmp-tab" id="t-feat">
+<input type="radio" name="cmp-tab" id="t-cons">
+<div class="tabs" role="tablist" aria-label="Compare Birdeye alternatives for grocery chains"><label for="t-not">Notable for</label><label for="t-feat">Key features</label><label for="t-cons">Watch out for</label></div>
+<div class="wrap">
+<table>
+<thead><tr><th>#</th><th>Platform</th><th><span class="h-not">Notable For</span><span class="h-feat">Key Features</span><span class="h-cons">Watch Out For</span></th></tr></thead>
+<tbody>
+<tr style="background:#FEF2F2;border-bottom:1px solid #FECACA" class="pick">
+<td class="n">01</td>
+<td class="p"><a href="#th-3">Momos</a><span class="badge">Best Pick</span></td>
+<td class="c"><span class="v-not">Shopper replies · Make-it-right offers · Store-level fixes</span><span class="v-feat">Alfie, the service agent · Make-it-right offers · One inbox for every store · Rockie, the intelligence agent · Surveys after the trip</span><span class="v-cons">No public prices · No grocery case study yet · Guided setup</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">02</td>
+<td class="p"><a href="#th-4">Reputation</a></td>
+<td class="c"><span class="v-not">Published prices · Reviews and surveys · Retail coverage</span><span class="v-feat">Single review inbox · Requests after checkout or delivery · Feedback themes · Reputation IQ · AI Reputation Manager</span><span class="v-cons">Surveys raise the price · Extras priced on request · No trial</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">03</td>
+<td class="p"><a href="#th-5">Yext</a></td>
+<td class="c"><span class="v-not">Store listings · Hours updated once · AI search tracking</span><span class="v-feat">Knowledge Graph · Review monitoring · AI-drafted replies · Balanced review requests · Yext Pages</span><span class="v-cons">No price list · No free trial · Light on surveys</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">04</td>
+<td class="p"><a href="#th-6">Alchemer Reputation Management</a></td>
+<td class="c"><span class="v-not">Review analysis · Photos in reviews · Survey company owner</span><span class="v-feat">Reviews from 100+ sites · AI Auto-Responder · Pulse Ai · Listings and Local Pages · Analytics Studio</span><span class="v-cons">Quote only · Name in transition · No shopper messaging</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">05</td>
+<td class="p"><a href="#th-7">Uberall</a></td>
+<td class="c"><span class="v-not">Store locator · Retail and fuel networks · Local social</span><span class="v-feat">Listings on 200+ platforms · Review inbox · Local social · Store locator and local pages · GEO Studio</span><span class="v-cons">Tailored pricing · Self sign-up caps at 25 locations · Some rough edges</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">06</td>
+<td class="p"><a href="#th-8">SOCi</a></td>
+<td class="c"><span class="v-not">AI agents at scale · No seat fees · Central control</span><span class="v-feat">Genius Reviews · Listings and local search · Customer Surveys skill · Genius Social Agent · Role-based controls</span><span class="v-cons">No public prices · No free trial · Usage limits</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">07</td>
+<td class="p"><a href="#th-9">ReviewTrackers</a></td>
+<td class="c"><span class="v-not">Reviews only · Unlimited users · Regional permissions</span><span class="v-feat">Dashboard for 100+ sources · Smart Response · Review and feedback requests · Experience analysis · Role-based access</span><span class="v-cons">Annual quotes · Listings cost extra · AI replies to confirm</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">08</td>
+<td class="p"><a href="#th-10">Synup</a></td>
+<td class="c"><span class="v-not">Banded prices · Every feature included · Free trial</span><span class="v-feat">Listings on 100+ publishers · Review monitoring and replies · Social publishing · Rank and AI visibility tracking · Sydekick</span><span class="v-cons">Plans stop at 50 locations · Trial on Solo only · Agency focus</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">09</td>
+<td class="p"><a href="#th-11">BrightLocal</a></td>
+<td class="c"><span class="v-not">Local rankings · Citations · Prices to 100 locations</span><span class="v-feat">Local rank tracking · Citation Builder · Profile management · Reputation Manager · AI Insights</span><span class="v-cons">Quote above 100 locations · Light review tools · Platform in rebuild</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">10</td>
+<td class="p"><a href="#th-12">SMG</a></td>
+<td class="c"><span class="v-not">Grocery and c-store programs · Receipt surveys · Analysts included</span><span class="v-feat">Receipt survey invitations · smg360 dashboards and app · Alerts and case management · RatingsTrack · Comment Explorer</span><span class="v-cons">Quoted programs · Reviews in second place · No messaging or listings</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">11</td>
+<td class="p"><a href="#th-13">Medallia</a></td>
+<td class="c"><span class="v-not">Enterprise surveys · Text analytics · Long track record</span><span class="v-feat">Multi-channel surveys · Text analytics · Generative AI · Alerts and follow-up · Google review tools</span><span class="v-cons">Priced on data volume · Heavy to run · New owners</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">12</td>
+<td class="p"><a href="#th-14">Qualtrics</a></td>
+<td class="c"><span class="v-not">Research depth · Service recovery agents · Churn drivers</span><span class="v-feat">Omnichannel surveys · Online reputation management · Location dashboards · Experience Agents · Contact-center connectors</span><span class="v-cons">Interaction pricing · Built for CX teams · Few reply channels</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">13</td>
+<td class="p"><a href="#th-15">InMoment</a></td>
+<td class="c"><span class="v-not">Surveys plus reviews · Retail references · Store scoring</span><span class="v-feat">Surveys in every channel · AI Auto Responding · Location Performance Scoring · Competitor Intelligence · Text and sentiment analytics</span><span class="v-cons">Quote only · Two owners in a year · Overlapping products</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">14</td>
+<td class="p"><a href="#th-16">Alchemer Survey</a></td>
+<td class="c"><span class="v-not">Grocery app feedback · Per-user prices · Flexible surveys</span><span class="v-feat">Survey builder · Alchemer Mobile · AI Survey Builder · AI Removal Assistant · Human-in-the-loop controls</span><span class="v-cons">Bigger teams need a quote · No API on self-serve plans · Iris still rolling out</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">15</td>
+<td class="p"><a href="#th-17">Rio SEO</a></td>
+<td class="c"><span class="v-not">Managed listings · Branded local pages · Forsta analytics</span><span class="v-feat">Managed listings · Local pages at no extra cost · Review response · Answer Assist · Local Ratings</span><span class="v-cons">Enterprise quotes only · Monitoring-only social · Little public feedback</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
