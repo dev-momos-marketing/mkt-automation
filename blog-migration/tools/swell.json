@@ -1,0 +1,100 @@
+{
+ "name": "Swell",
+ "website": "https://www.swellcx.com/",
+ "oneLiner": "Reputation management and patient experience platform for multi-location healthcare groups (SocialSwell, Inc., founded 2016, Holladay, Utah): review requests, AI-drafted review replies, private surveys, ticketing, listings, webchat and patient texting.",
+ "bestFor": "Dental support organizations (DSOs), orthodontic and specialty groups that want review requests triggered from their practice management system, practice-by-practice review links and group-level reporting.",
+ "customers": [
+  {
+   "name": "Smile Doctors",
+   "source": "https://www.swellcx.com/industries/dental-reputation-management"
+  },
+  {
+   "name": "MB2 Dental",
+   "source": "https://www.swellcx.com/industries/dental-reputation-management"
+  },
+  {
+   "name": "Specialty1 Partners",
+   "source": "https://www.swellcx.com/industries/dental-reputation-management"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2021",
+   "text": "Raised an $8 million round led by SkyLab Ventures, with Teamworthy and existing investors including Cultivation Capital. No later funding round, acquisition or merger was found.",
+   "source": "https://pulse2.com/swell-raises-8-million/"
+  }
+ ],
+ "features": [
+  "Review requests by text or email after each visit, using the review link of the practice the patient saw, triggered automatically from the practice management system or EHR",
+  "AI-drafted review replies that a team member reviews before posting, written so they don't reveal whether the reviewer is a patient",
+  "Private surveys, including NPS; group rules can send a low score, with the patient's comment, to the practice manager",
+  "Ticketing that reads a review or survey, identifies the location and provider, and routes it to the patient experience lead, office manager or regional director who owns recovery at that site",
+  "Group reporting that compares every practice and shows whether each is improving or slipping",
+  "One inbox for Facebook messages, webchat, direct texts and reviews, with one-to-one patient texting, message assignment and archived chat history",
+  "Website chat widget with forms and automated responses that lets patients request appointment times",
+  "Listings management and local SEO for healthcare locations",
+  "Private Google API for review attribution (listed on the pricing page)",
+  "Direct dental integrations with Open Dental, Dentrix, Dentrix Ascend, Denticon, Cloud 9, Dolphin and Ortho2 Edge; CareStack, Sikka, NexHealth and others are handled case by case",
+  "HIPAA: Swell's pricing FAQ answers 'Is Swell HIPAA and SOC2 compliant?' with 'Yes', and its dental page says it signs a business associate agreement (BAA) with healthcare customers"
+ ],
+ "featuresSource": [
+  "https://www.swellcx.com/industries/dental-reputation-management",
+  "https://www.swellcx.com/pricing",
+  "https://www.swellcx.com/ticketing",
+  "https://www.swellcx.com/swellplatform/message",
+  "https://www.swellcx.com/the-swell-solution",
+  "https://www.swellcx.com/listings"
+ ],
+ "pricing": {
+  "text": "No dollar prices published. Products are priced per location and can be bought individually or bundled, with discounts for multi-location groups and for taking several products. Every option includes 3,000 text messages a month, unlimited users and unlimited email sends. Swell walks you through pricing on a short call.",
+  "source": "https://www.swellcx.com/pricing",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: swellcx.com could not be reached from this session (host blocked), so every fact comes from WebSearch result text of swellcx.com pages, cited by URL. Customer names (Smile Doctors, MB2 Dental, Specialty1 Partners) come from search text of Swell's dental group page. Swell now positions itself for multi-location healthcare groups (dental, orthodontics, dermatology, plastic surgery, pain management, mental health), no longer for local businesses in general. HIPAA: the claim is Swell's own (pricing page FAQ and dental page); several Swell pages also say it completed a SOC 2 Type II examination covering January to December 2025, with documents in its Trust Center. No dedicated recall or appointment reminder product was found; review and survey requests are triggered after appointments from the PMS/EHR, with a follow-up reminder if the patient doesn't respond. A 'Pay' product page exists (swellcx.com/swellplatform/pay) but its features weren't confirmed, so payments are left out. Dropped vendor claims: '5x more reviews', 'respond 1,000% more often', 'average 4.92 stars across 500+ locations', '1 in 4 completed reviews'. Dropped price: $199/month annual or $249/month monthly appears only on a Neil Patel Digital partner page and looks like an old promotion. Funding totals conflict (PitchBook $19.7M vs. $8M elsewhere), so only the 2021 $8M round is used; its month wasn't confirmed. A single GetApp complaint about auto-renewal is not used. G2 rating from search snippets of the 'Swell' (SocialSwell, Inc.) listing; G2 has unrelated listings named Swell AI and Swell Fundraising.",
+ "pros": [
+  "Built for multi-location healthcare groups, with dental customers such as Smile Doctors, MB2 Dental and Specialty1 Partners",
+  "Review requests fire from the practice management system and use each practice's own review link",
+  "Direct integrations with Open Dental, Dentrix, Dentrix Ascend, Denticon, Cloud 9, Dolphin and Ortho2 Edge",
+  "Ticketing routes negative reviews and low survey scores to the person who owns recovery at that location",
+  "Says it is HIPAA and SOC 2 compliant and signs a BAA with healthcare customers",
+  "Rated 4.5 out of 5 on G2 from 372 reviews"
+ ],
+ "cons": [
+  {
+   "text": "No published prices; pricing is per location and explained on a sales call",
+   "source": "https://www.swellcx.com/pricing"
+  },
+  {
+   "text": "Each option includes 3,000 text messages a month, which large groups sending reviews, surveys and chats can use up",
+   "source": "https://www.swellcx.com/pricing"
+  },
+  {
+   "text": "CareStack, Sikka and NexHealth connections are handled case by case instead of as direct integrations",
+   "source": "https://www.swellcx.com/industries/dental-reputation-management"
+  },
+  {
+   "text": "No recall or appointment reminder product; it starts after the visit, so practices still need another tool to fill the schedule",
+   "source": "scope"
+  },
+  {
+   "text": "Some G2 reviewers report syncing problems that needed support and interface bugs",
+   "source": "https://www.g2.com/products/socialswell-inc-swell/reviews"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "per location; products individually or bundled, with multi-location and multi-product discounts",
+  "list": [],
+  "note": "Every option includes 3,000 monthly text messages, unlimited users and unlimited email sends",
+  "source": "https://www.swellcx.com/pricing",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.5",
+  "reviews": 372,
+  "source": "https://www.g2.com/products/socialswell-inc-swell/reviews",
+  "checked": "2026-12"
+ }
+}

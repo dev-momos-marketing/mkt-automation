@@ -1,0 +1,89 @@
+{
+ "name": "NexHealth",
+ "website": "https://www.nexhealth.com/",
+ "oneLiner": "Patient experience platform for dental and medical practices: online booking (including from Google search), automated recalls and reminders, patient messaging, review requests and payments, synced with the practice's records.",
+ "bestFor": "Dental practices and growing dental groups that want online booking and one-click recalls tied to their practice management system, with review requests in the same tool.",
+ "customers": [
+  {
+   "name": "The Smilist (grew from 18 to 68 locations on NexHealth)",
+   "source": "https://nexhealth.com/resources/the-smilist?customer-stories="
+  },
+  {
+   "name": "Bright Direction Dental (20+ locations)",
+   "source": "https://www.nexhealth.com/resources/bright-direction"
+  },
+  {
+   "name": "Allen Dental Group",
+   "source": "https://www.nexhealth.com/resources/allen-dental-group"
+  },
+  {
+   "name": "Pinecrest Dental",
+   "source": "https://www.nexhealth.com/resources/pinecrest-dental"
+  },
+  {
+   "name": "Perfect Smile Dental Care",
+   "source": "https://www.nexhealth.com/resources/perfect-smile-dental-care"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2022-04",
+   "text": "Raised a $125 million Series C at a $1 billion valuation. No later funding round or acquisition was found.",
+   "source": "https://www.nexhealth.com/resources/series-c"
+  }
+ ],
+ "features": [
+  "One-click recalls: automated recall messages with built-in booking, based on the patient's last appointment date",
+  "Online booking on the practice website and a Book button in Google search results",
+  "Patient messaging by text and email",
+  "Review requests: each evening at 7:30 PM, patients seen that day get a 1-5 rating request (at most once every six months); 4 or 5 leads to a Google review prompt, 1 to 3 leads to private feedback kept in NexHealth",
+  "Review settings: the Google threshold can be changed through support, and requests can be limited by procedure code, appointment type or provider",
+  "Patient payments, including text-to-pay"
+ ],
+ "featuresSource": [
+  "https://www.nexhealth.com/features/one-click-recalls",
+  "https://www.nexhealth.com/features/nexhealth-online-booking",
+  "https://www.nexhealth.com/features/nexhealth-messaging",
+  "https://www.nexhealth.com/features/nexhealth-reviews",
+  "https://help.nexhealth.com/en/articles/10046627-how-do-i-get-more-google-reviews-with-automated-text-and-emails",
+  "https://www.nexhealth.com/features/payments"
+ ],
+ "pricing": {
+  "text": "No published prices; NexHealth quotes pricing.",
+  "source": "https://nexhealth.com/resources/best-dental-scheduling-software?guides=",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: nexhealth.com could not be reached from this session (host blocked) and the web search budget ran out before NexHealth's security, integrations and pricing pages could be checked. Facts come from WebSearch result text of nexhealth.com pages and its help center. HIPAA: not recorded, because the only HIPAA/BAA statement found was in a third-party guide, not on a NexHealth page. Payment processing fees (2.6% + $0.07 in office, 2.9% + $0.30 text-to-pay) appeared in search text of NexHealth pages but the exact page wasn't pinned, so they aren't used. Practice management integrations (NexHealth Synchronizer) weren't confirmed in detail and are left out. Not confirmed: review reply tools, review monitoring across sites, and multi-location review reporting. Dropped vendor stats: '225% increase in review volume per location' (Bright Direction), '85% patient return rate', 'monthly reviews 10x' (Pinecrest headline). Funding: $125M Series C in April 2022 (also MobiHealthNews); totals from CB Insights ($177M) not used. No rating found.",
+ "pros": [
+  "One-click recalls let patients rebook straight from the recall message",
+  "Booking from Google search results and the practice website",
+  "Review requests can be filtered by procedure code, appointment type or provider",
+  "Dental group customers include The Smilist and Bright Direction Dental"
+ ],
+ "cons": [
+  {
+   "text": "No published prices; you get a quote",
+   "source": "https://nexhealth.com/resources/best-dental-scheduling-software?guides="
+  },
+  {
+   "text": "Only patients who rate 4 or 5 are sent to Google; 1 to 3 ratings stay as private feedback, a filtering approach some groups avoid",
+   "source": "https://help.nexhealth.com/en/articles/10046627-how-do-i-get-more-google-reviews-with-automated-text-and-emails"
+  },
+  {
+   "text": "NexHealth doesn't post to Google; the patient has to finish the review there",
+   "source": "https://help.nexhealth.com/en/articles/10046627-how-do-i-get-more-google-reviews-with-automated-text-and-emails"
+  },
+  {
+   "text": "Review features center on requests; reply tools and cross-location review reporting weren't found",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote",
+  "list": [],
+  "source": "https://nexhealth.com/resources/best-dental-scheduling-software?guides=",
+  "checked": "2026-12"
+ }
+}
