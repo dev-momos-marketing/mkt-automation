@@ -1,0 +1,64 @@
+{
+ "name": "Hapana",
+ "website": "https://www.hapana.com/",
+ "oneLiner": "Australian fitness software platform (formerly OneFitStop) for multi-location studios and franchises: scheduling, booking, memberships, billing and a branded member app, rebuilt in 2026 on an AI-enabled foundation.",
+ "bestFor": "Boutique studio brands and fitness franchises that want booking, billing and a branded member app across many locations.",
+ "customers": [],
+ "updates": [
+  {
+   "date": "2024-08",
+   "text": "Raised a $17 million Series A led by OIF Ventures and Bailador.",
+   "source": "https://www.itnews.com.au/news/hapana-to-push-global-expansion-following-17m-series-a-funding-610581"
+  },
+  {
+   "date": "2026-01-08",
+   "text": "Raised $7.25 million led by Microequities, with follow-on investment from OIF Ventures, to launch its new platform and expand globally.",
+   "source": "https://hapana.com/blog/hapana-raises-7-25m-platform-growth"
+  },
+  {
+   "date": "2026-04",
+   "text": "Launched its rebuilt platform with multi-level control across brands and locations, workflow automation and reporting; existing customers move to it in phases.",
+   "source": "https://itbrief.com.au/story/hapana-rebuilds-fitness-platform-after-usd-7-25-million"
+  }
+ ],
+ "features": [
+  "Class scheduling, online booking and waitlists",
+  "Membership management, billing and payment processing",
+  "Branded member app and portal where members book, pay, join waitlists, check in and read the business's news and videos",
+  "Multi-location control for brands and franchises",
+  "Workflow automation and reporting"
+ ],
+ "pricing": {
+  "text": "No published prices found.",
+  "source": "https://capterra.com/p/143341/Hapana/",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "Hapana is club and studio management software; it is listed only as a weaker fit, since no review management or dedicated retention messaging was found. hapana.com and capterra.com could not be fetched; facts from search results of Hapana's blog, IT Brief, iTnews and Capterra. Funding currency is reported as both AUD and USD for the 2026 round. A Capterra reviewer said Hapana's CRM wasn't enough for follow-up and they used a separate platform; another said member-notification customisation felt limited; a third mentioned a 2-year lock-in (single review, not used). Capterra snippet shows 4.4 from 96 reviews, not re-checked on the page, so no rating field. No named customers confirmed.",
+ "pros": [
+  "Branded member app for booking, payments and check-in",
+  "Built for multi-location brands and franchises",
+  "Rebuilt platform in 2026 with workflow automation"
+ ],
+ "cons": [
+  {
+   "text": "A reviewer said its CRM wasn't enough for follow-up, so they used a separate platform",
+   "source": "https://capterra.com/p/143341/Hapana/reviews/"
+  },
+  {
+   "text": "Customers move to the rebuilt platform in phases",
+   "source": "https://itbrief.com.au/story/hapana-rebuilds-fitness-platform-after-usd-7-25-million"
+  },
+  {
+   "text": "No review management found; reviews need a separate tool",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote",
+  "list": [],
+  "source": "https://capterra.com/p/143341/Hapana/",
+  "checked": "2026-12"
+ }
+}

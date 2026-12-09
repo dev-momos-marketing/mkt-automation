@@ -1,0 +1,70 @@
+{
+ "name": "ABC Fitness",
+ "website": "https://abcfitness.com/",
+ "oneLiner": "Fitness club software company (ABC Ignite, ABC Glofox, ABC Trainerize) whose member engagement tools now include Replify, an AI receptionist and sales agent for calls, texts, email and chat, acquired in July 2026.",
+ "bestFor": "Gym chains, health clubs and franchise groups that want club management, member engagement and AI lead and member communication from one vendor.",
+ "customers": [],
+ "updates": [
+  {
+   "date": "2020-07",
+   "text": "Acquired GymSales, a sales and lead management platform for gyms.",
+   "source": "https://clubsolutionsmagazine.com/2020/07/abc-financial-acquires-gymsales/"
+  },
+  {
+   "date": "2022-08",
+   "text": "Acquired Glofox, the boutique studio and gym platform now sold as ABC Glofox.",
+   "source": "https://www.cbinsights.com/company/abc-financial/financials"
+  },
+  {
+   "date": "2026-03",
+   "text": "Announced an expansion of its AI capabilities, positioning itself as AI-powered operating infrastructure for the fitness industry, with plans for an open AI platform for the fitness technology ecosystem.",
+   "source": "https://abcfitness.com/press-release/abc-fitness-ai-infrastructure/"
+  },
+  {
+   "date": "2026-07-27",
+   "text": "Acquired Replify (formerly heyLibby), a Seattle AI sales and customer service platform for gyms; terms not disclosed.",
+   "source": "https://abcfitness.com/press-release/abc-fitness-acquires-replify-agentic-ai/"
+  }
+ ],
+ "features": [
+  "Replify AI receptionist and sales agent, 24/7: answers calls, texts, emails and chat, qualifies leads, books tours and follows up on billing",
+  "ABC Ignite Engagement: enterprise engagement software that runs retention strategies consistently across every club, with automated engagement triggers",
+  "ABC Glofox for boutique studios and gyms, with an AI receptionist and sales agent",
+  "ABC Trainerize coaching app and GymSales lead management",
+  "Club management and member billing"
+ ],
+ "pricing": {
+  "text": "No published prices for ABC's club software. Replify's page advertises no setup fees and cancel anytime, without a price.",
+  "source": "https://abcfitness.com/replify-announcement/",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "Included because it competes on member engagement and retention (Ignite Engagement, Replify), not only as club management software. abcfitness.com could not be fetched (network proxy); facts from search results of abcfitness.com, GeekWire, AthleTech News and CB Insights. Glofox is an ABC product (ABC Glofox), so it shares this sheet. ABC Ignite Engagement Coach's AI capability is marked 'coming soon' on ABC's pages, not listed as a feature. Not used, source page unclear: an AI Churn Predictor for ABC Glofox ('16+ signals, 41 million members'). Not used, third-party only: Replify Core plan at $300 per location per month (AI tool directory) and Replify customer names (F45 Training, Gold's Gym, UFC Gym, Zoom Tan) and their results. Trainerize acquisition (2021) from search summaries only. No review management module found. Ownership by a private equity firm not re-checked. No rating.",
+ "pros": [
+  "AI agent answers calls, texts, emails and chat around the clock and books tours",
+  "Retention workflows run the same way across every club through Ignite Engagement",
+  "Club management, billing, coaching app and lead management from one vendor",
+  "Glofox covers boutique studios as well as large clubs"
+ ],
+ "cons": [
+  {
+   "text": "No published prices for its club software",
+   "source": "https://abcfitness.com/replify-announcement/"
+  },
+  {
+   "text": "No review management module found; reviews need a separate tool",
+   "source": "scope"
+  },
+  {
+   "text": "Replify joined ABC in July 2026, so its integration into ABC's products is new",
+   "source": "https://abcfitness.com/press-release/abc-fitness-acquires-replify-agentic-ai/"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote",
+  "list": [],
+  "source": "https://abcfitness.com/replify-announcement/",
+  "checked": "2026-12"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "name": "Club OS",
+ "website": "https://www.club-os.com/",
+ "oneLiner": "Sales and marketing automation CRM for gyms and fitness clubs: lead follow-up, member and prospect messaging by email and text, and retention workflows.",
+ "bestFor": "Gyms and fitness franchises that want sales staff and automated follow-ups to turn leads into members and keep members engaged, alongside their club management software.",
+ "customers": [],
+ "updates": [
+  {
+   "date": "2018-04",
+   "text": "Acquired Lead Dolphin, another fitness industry CRM.",
+   "source": "https://www.prnewswire.com/news-releases/club-os-acquires-lead-dolphin-combines-fitness-industry-crm-forces-300626020.html"
+  }
+ ],
+ "features": [
+  "Automated follow-ups for members and prospects",
+  "In-house email marketing and text messaging",
+  "Sales engagement tools for gym sales teams",
+  "Member retention workflows",
+  "Integrations with club software and other tools, such as MotionSoft and HubSpot"
+ ],
+ "pricing": {
+  "text": "No published prices; pricing on request. Software directories list a free trial.",
+  "source": "https://www.softwareadvice.com/fitness/club-os-profile",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "club-os.com could not be fetched and was not in search results, so every fact comes from software directories (Software Advice, SourceForge, Capterra) and PR Newswire; treat the feature list as unconfirmed on the vendor's site. Independent: no acquisition of Club OS found; it sponsored the 2025 Fitness Technology Summit (LinkedIn). Integration lists differ between directories (some add Brivo, Passport, EGYM), so only MotionSoft and HubSpot are listed. No customers, prices, 2026 news or rating confirmed. Needs a vendor-page check before publishing.",
+ "pros": [
+  "Built for gym sales and member follow-up",
+  "Email and text from one CRM",
+  "Works alongside existing club management software"
+ ],
+ "cons": [
+  {
+   "text": "No published prices",
+   "source": "https://www.softwareadvice.com/fitness/club-os-profile"
+  },
+  {
+   "text": "No review management found; reviews need a separate tool",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": "free trial listed in software directories",
+  "billing": "custom quote",
+  "list": [],
+  "source": "https://www.softwareadvice.com/fitness/club-os-profile",
+  "checked": "2026-12"
+ }
+}

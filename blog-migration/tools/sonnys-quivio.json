@@ -1,0 +1,65 @@
+{
+ "name": "Quivio by Sonny's",
+ "website": "https://www.sonnysdirect.com/",
+ "oneLiner": "Software and hardware suite from Sonny's, The CarWash Factory, launched in November 2025, that combines a membership CRM, branded consumer apps, QuivioMetrix business insights and on-site infrastructure with POS connectivity.",
+ "bestFor": "Car wash operators already buying Sonny's tunnel equipment who want membership marketing, apps and reporting from the same supplier.",
+ "customers": [],
+ "updates": [
+  {
+   "date": "2025-08-20",
+   "text": "Sonny's Enterprises acquired WashMetrix, a Dallas-based business insight and performance platform for car wash operators, to add analytics and integrations (POS, HRIS, accounting) to Quivio.",
+   "source": "https://www.businesswire.com/news/home/20250820965548/en"
+  },
+  {
+   "date": "2025-11-03",
+   "text": "Sonny's launched Quivio as an integrated software and hardware suite for car washes, including Quivio CRM for membership growth and retention.",
+   "source": "https://www.businesswire.com/news/home/20251103242942/en"
+  }
+ ],
+ "features": [
+  "Quivio CRM for membership growth and retention: automated SMS and email campaigns, card-decline recovery, cancel-downsell offers, advanced triggers, tag management and ROI analytics",
+  "Branded consumer apps for the wash",
+  "QuivioMetrix business insights, built on WashMetrix, with POS, HRIS and accounting integrations",
+  "RealTime mobile app for live car wash operations data (Quivio's first module)",
+  "On-site infrastructure with POS connectivity, sold with Sonny's hardware",
+  "Every package includes implementation, training, ongoing support and software upgrades"
+ ],
+ "pricing": {
+  "text": "No published prices. Sonny's says every Quivio package includes implementation, training, ongoing support and software upgrades.",
+  "source": "https://markets.financialcontent.com/stocks/article/bizwire-2025-11-3-sonnys-enterprises-launches-quivio-the-only-integrated-software-hardware-suite-built-for-car-wash-growth",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "Sonny's competes with Rinsed on membership CRM through Quivio CRM, so it is included; its equipment business is not covered. Sonny's own site and businesswire.com could not be fetched (network proxy); facts come from search results of the Business Wire releases and the FinancialContent mirror. Website set to Sonny's main site (sonnysdirect.com) because no Quivio product URL was confirmed; check the preferred link. No named Quivio customers, case studies or 2026 Quivio announcements found. The Quivio app on the App Store has too few ratings to show a score. No review management module found. No rating.",
+ "pros": [
+  "Membership CRM with card-decline recovery and cancel-downsell offers aimed at churn",
+  "Software, hardware and support from one supplier",
+  "Implementation, training, support and upgrades included in every package",
+  "Business insights from the WashMetrix acquisition"
+ ],
+ "cons": [
+  {
+   "text": "No published prices",
+   "source": "https://markets.financialcontent.com/stocks/article/bizwire-2025-11-3-sonnys-enterprises-launches-quivio-the-only-integrated-software-hardware-suite-built-for-car-wash-growth"
+  },
+  {
+   "text": "Launched in November 2025, with no published customer stories found",
+   "source": "https://www.businesswire.com/news/home/20251103242942/en"
+  },
+  {
+   "text": "Sold as a suite with Sonny's hardware, so it fits best if you already buy from Sonny's",
+   "source": "scope"
+  },
+  {
+   "text": "No review management found; reviews need a separate tool",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote; packages include implementation, training and support",
+  "list": [],
+  "source": "https://markets.financialcontent.com/stocks/article/bizwire-2025-11-3-sonnys-enterprises-launches-quivio-the-only-integrated-software-hardware-suite-built-for-car-wash-growth",
+  "checked": "2026-12"
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "name": "SMG (Service Management Group)",
+ "website": "https://smg.com/",
+ "oneLiner": "Kansas City-based experience management company that runs location-level customer, employee and brand experience programs for multi-location brands on its smg360 platform and Ignite AI platform, sold together with research and consulting services.",
+ "bestFor": "Large convenience store, restaurant and retail chains that want a managed, store-level feedback program (survey invitations at the point of sale, store dashboards, alerts and case management) with SMG's analysts alongside the software.",
+ "customers": [
+  {
+   "name": "Casey's General Stores (feedback captured at the point of sale, reported in smg360 and its mobile app; program launched 2019)",
+   "source": "https://chainstoreage.com/technology/caseys-general-stores-gets-specific-about-customer-feedback"
+  },
+  {
+   "name": "CEFCO Convenience Stores",
+   "source": "https://smg.com/news/cefco-partners-with-smg-to-reimagine-its-voice-of-the-customer-program"
+  },
+  {
+   "name": "Enmarket",
+   "source": "https://csnews.com/enmarket-deploys-new-customer-experience-management-program"
+  },
+  {
+   "name": "Refuel (fuel distribution and c-store group, June 2021)",
+   "source": "https://smg.com/news/refuel-looks-to-increase-loyalty-and-fuel-growth-through-new-customer-experience-partnership"
+  },
+  {
+   "name": "National Co+op Grocers",
+   "source": "https://marketing.smg.com/how-national-coop-grocers-worked-with-smg-to-improve-customer-satisfaction"
+  },
+  {
+   "name": "Golden Corral (location-level feedback across 360 restaurants in 39 states)",
+   "source": "https://smg.com/news/golden-corral-partners-with-smg-to-elevate-the-guest-experience"
+  },
+  {
+   "name": "Rubio's Coastal Grill (real-time feedback and online reputation management in smg360)",
+   "source": "https://smg.com/news/rubios-coastal-grill-begins-fresh-relationship-with-customer-experience-partner-smg"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2021-10",
+   "text": "SMG partnered with private equity firms Brentwood Associates and LLR Partners; it is a Brentwood Associates portfolio company.",
+   "source": "https://vistapointadvisors.com/news/bulbshare-announces-acquisition-by-smg"
+  },
+  {
+   "date": "2024-10",
+   "text": "Acquired Bulbshare, a London-based AI customer community and insights platform, to add always-on consumer communities and brand experience research; Bulbshare's CEO joined SMG as SVP of Innovation and GM of Bulbshare.",
+   "source": "https://www.kmworld.com/Articles/News/News/SMG-acquires-Bulbshare-to-expand-its-experience-management-capabilities-166422.aspx"
+  },
+  {
+   "date": "2025-06-03",
+   "text": "Launched Ignite, an AI-native platform built on one data model for brand, customer and employee experience data, as the base of its 'Unified Experience Management' offering, which SMG sells as 'software with a service'.",
+   "source": "https://www.retaildive.com/press-release/20250603-smg-launches-ignite-ai-native-unified-experience-management-transforming-1"
+  },
+  {
+   "date": "2026-01",
+   "text": "Released a native Android app for smg360.",
+   "source": "https://smg.com/platform-resources/jan-2026"
+  },
+  {
+   "date": "2026-03",
+   "text": "Added automatic translation of customer comments into each user's preferred language in Comment Explorer, also applied to its GenAI tools (AI Summary and Knowledge Agent); Knowledge Agent can now compare products, locations and time periods from a typed question.",
+   "source": "https://smg.com/platform-resources/march-2026"
+  },
+  {
+   "date": "2026-09",
+   "text": "Moved Knowledge Agent into a side panel in Comment Explorer, with conversation history kept between sessions.",
+   "source": "https://smg.com/platform-release-details-september-2026"
+  }
+ ],
+ "features": [
+  "Location-level survey programs: feedback captured at the point of sale (receipt invitations) flows into the smg360 platform in real time",
+  "smg360 reporting dashboards and mobile app (iOS and native Android) with role-based reporting from store to head office",
+  "Real-time alerts and case management for closing the loop with unhappy customers",
+  "Online reputation management (RatingsTrack): scans the main ratings and review sites by location, benchmarks competitors' ratings and response rates, and lets teams respond in the platform",
+  "Comment Explorer text analytics with GenAI tools (AI Summary and Knowledge Agent) and automatic comment translation",
+  "In-app feedback channels for brands' mobile apps",
+  "Brand experience research and always-on consumer communities (Bulbshare)",
+  "Employee experience programs on the same platform",
+  "Research and consulting services delivered with the software ('software with a service')"
+ ],
+ "featuresSource": [
+  "https://smg.com/news/cefco-partners-with-smg-to-reimagine-its-voice-of-the-customer-program",
+  "https://smg.com/platform/taking-action/online-reputation-management/",
+  "https://marketing.smg.com/smg-ratingstrack-solution",
+  "https://smg.com/resources/engage-customer-on-their-terms-with-in-app-feedback-channels",
+  "https://smg.com/platform-resources/march-2026",
+  "https://smg.com/experiences/employee-experience-management",
+  "https://smg.com/news/smg-launches-ignite"
+ ],
+ "pricing": {
+  "text": "No published prices found. SMG sells its platform with research and consulting services ('software with a service'), so each program is quoted.",
+  "source": "https://smg.com/news/smg-launches-ignite",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: smg.com, brentwood.com and other vendor sites could not be reached from this session (blocked by the network proxy), so every fact comes from WebSearch result text of the cited pages and from trade press. Name: the company brands itself SMG; its releases call it Service Management Group. Ownership: Brentwood Associates portfolio company (with LLR Partners since October 2021); an older profile says Ridgemont Equity Partners bought it in 2017, not verified. No sale or merger found as of December 2026. About page (smg.com/about): founded 1991 as a unit of Kansas City ad agency Barkley; 550+ brands, 180+ countries; a recent release says installs are supported in 40 languages; older white papers give other figures (46 or 49 languages), not used. The Ignite launch date (June 3, 2025) comes from the Retail Dive copy of the release. A c-store case study on smg.com (a 'global convenience brand' that grew its app feedback sample fivefold) is attributed to Shell only by a search summary; not used. Golden Corral and Rubio's release dates were not shown. Dropped vendor claims: Forrester TEI study commissioned by SMG (551% ROI), case-study score gains. No pricing page found; the 'no published prices' statement rests on search results showing none. G2 rating from search snippets (4.6 from 50 reviews, mostly 2022-2024); g2.com was not fetched. A G2 reviewer wanted more integration between CX data, text and Google reviews (single review, not used as a con).",
+ "pros": [
+  "Long c-store track record: Casey's, CEFCO, Enmarket and Refuel run feedback programs on SMG",
+  "Store-level feedback captured at the point of sale, with role-based dashboards, alerts and case management",
+  "Analysts and consultants come with the software, so a small CX team gets help designing and reading the program",
+  "Surveys, reviews, brand research and employee feedback on one platform",
+  "GenAI tools (AI Summary, Knowledge Agent) with automatic translation of comments",
+  "Rated 4.6 out of 5 on G2 (50 reviews)"
+ ],
+ "cons": [
+  {
+   "text": "No published prices; programs are quoted, and services are part of what you buy",
+   "source": "https://smg.com/news/smg-launches-ignite"
+  },
+  {
+   "text": "Reputation management sits alongside the survey program; public material on RatingsTrack focuses on monitoring and benchmarking, with little detail on reply workflows or AI replies",
+   "source": "https://marketing.smg.com/smg-ratingstrack-solution"
+  },
+  {
+   "text": "Built for large enterprise programs (550+ brands across 180+ countries), so a regional chain may pay for more program than it needs",
+   "source": "https://smg.com/about"
+  },
+  {
+   "text": "None of the SMG pages seen describe customer messaging (texting, webchat) or listings management, so those need another tool",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote; software sold with services",
+  "list": [],
+  "source": "https://smg.com/news/smg-launches-ignite",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.6",
+  "reviews": 50,
+  "source": "https://www.g2.com/products/smg-service-management-group/reviews",
+  "checked": "2026-12"
+ }
+}

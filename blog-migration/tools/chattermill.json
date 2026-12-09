@@ -1,0 +1,77 @@
+{
+ "name": "Chattermill",
+ "website": "https://chattermill.com/",
+ "oneLiner": "London-based AI customer feedback analytics platform that pulls feedback from many touchpoints into one place and analyzes themes and sentiment with its Lyra AI, with an AI agent in Slack, Teams and MCP clients.",
+ "bestFor": "CX and insights teams at consumer brands, including restaurant chains, that already collect feedback in several tools and want one AI view of what customers say across countries and locations.",
+ "customers": [
+  {
+   "name": "Five Guys (UK, France, Germany and Spain)",
+   "source": "https://chattermill.com/blog/five-guys-chooses-chattermill"
+  },
+  {
+   "name": "HelloFresh",
+   "source": "https://chattermill.com/blog/how-hellofresh-drives-customer-satisfaction-and-retention-with-chattermill"
+  },
+  {
+   "name": "Mindful Chef",
+   "source": "https://chattermill.com/customer-stories/how-mindful-chef-boosted-nps-and-retention-through-customer-feedback-analysis"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2022",
+   "text": "Raised a $26 million (about £20 million) Series B led by Beringea, with DN Capital, Ventech, Runa Capital, btov Partners and SVB.",
+   "source": "https://www.research-live.com/article/news/chattermill-secures-26m-investment/id/5106282"
+  }
+ ],
+ "features": [
+  "Unifies customer feedback from many sources and analyzes it with Lyra AI, its in-house model for themes and sentiment",
+  "Lyra Agent (early preview): reports new insights across touchpoints, available in the app, in Slack and Teams, and through an MCP connector for Claude or ChatGPT",
+  "Analysis by country and store, as Five Guys uses it across four European markets",
+  "Enterprise plans with unlimited users, SSO and API access"
+ ],
+ "featuresSource": [
+  "https://chattermill.com/lyra-agent-early-access",
+  "https://chattermill.com/blog/lyra-ai-uncovered-what-customers-always-ask",
+  "https://chattermill.com/blog/five-guys-chooses-chattermill",
+  "https://chattermill.com/blog/chattermill-vs-medallia"
+ ],
+ "pricing": {
+  "text": "No published prices. Chattermill says pricing is custom and scales with feedback volume and sources; Enterprise plans include unlimited users, SSO and API access.",
+  "source": "https://chattermill.com/blog/chattermill-vs-medallia",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: chattermill.com could not be reached from this session, and the shared web-search budget ran out before this sheet was finished, so it is thinner than the others and every fact comes from search result text. Funding totals conflict ($34.8M, $40.5M or $42M); the Series B year (2022) is inferred from the Research Live article ID and the CDP Institute report, not confirmed. A Latka page says Chattermill was acquired, with owner and date undisclosed; no other source confirms it, so status is 'active' and independence is unconfirmed. Lyra Agent launch date not found; one page says early preview, another 'coming soon'. Plan names (Pro, Team, Enterprise) come from PricingSaaS; GetApp shows a 'starting from 2000 per month' figure with no currency; neither used. Tesco and Uber appear as logos on chattermill.com/customers and G2, without stories; not used. No G2 rating collected. Feature list kept short because the product pages could not be read; whether it collects surveys itself or replies to reviews was not confirmed.",
+ "pros": [
+  "One AI view of feedback gathered in many different tools",
+  "Restaurant reference across four countries: Five Guys",
+  "AI agent available in Slack, Teams and through MCP for Claude or ChatGPT",
+  "Enterprise plans include unlimited users, SSO and API access"
+ ],
+ "cons": [
+  {
+   "text": "No published prices; cost scales with feedback volume and sources",
+   "source": "https://chattermill.com/blog/chattermill-vs-medallia"
+  },
+  {
+   "text": "An analytics layer: the pages seen don't describe store-level survey collection, alerts to managers or public review replies",
+   "source": "scope"
+  },
+  {
+   "text": "Lyra Agent is in early preview",
+   "source": "https://chattermill.com/lyra-agent-early-access"
+  },
+  {
+   "text": "Customer stories lean toward digital and subscription brands (HelloFresh, Mindful Chef); Five Guys is the main physical-location reference",
+   "source": "https://chattermill.com/customers"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote, scaled by feedback volume and sources",
+  "list": [],
+  "source": "https://chattermill.com/blog/chattermill-vs-medallia",
+  "checked": "2026-12"
+ }
+}

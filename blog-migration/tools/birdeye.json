@@ -48,7 +48,8 @@
   "Unified inbox for SMS, webchat, social messages and email",
   "Surveys and Insights AI sentiment analysis with location, district and region reporting",
   "Competitor benchmarking",
-  "Search AI for tracking and improving visibility in AI answer engines"
+  "Search AI for tracking and improving visibility in AI answer engines",
+  "Integration with Rinsed, the car wash membership CRM, to send review and survey requests automatically"
  ],
  "pricing": {
   "text": "Custom pricing; Birdeye does not publish prices. Its pricing page says you get 'one platform, one contract' and 'pay only for what you deploy at your locations', and asks for your number of locations to send a quote.",
@@ -56,7 +57,7 @@
   "checked": "2026-11"
  },
  "status": "active",
- "notes": "birdeye.com/pricing and the AI Coworkers release were opened in November 2026; other details come from search snippets of birdeye.com press, case-study and update pages. G2 shows 4.7 out of 5 on every page seen, but the review count differs between snapshots (about 3,900 to 4,300), so no count is cited. Birdeye's AI Coworkers release also says its agents have responded to more than 12 million reviews and that it holds #1 positions in 30 G2 categories; vendor claims, not used. Dropped from the current review: '150,000 businesses', '150+ platforms', '50+ directories' and the ~$299/month Standard plan price (third-party estimate only; third parties list Starter $299, Growth $349, Dominate $449 per location, none published by Birdeye).",
+ "notes": "birdeye.com/pricing and the AI Coworkers release were opened in November 2026; other details come from search snippets of birdeye.com press, case-study and update pages. G2 shows 4.7 out of 5 on every page seen, but the review count differs between snapshots (about 3,900 to 4,300), so no count is cited. Birdeye's AI Coworkers release also says its agents have responded to more than 12 million reviews and that it holds #1 positions in 30 G2 categories; vendor claims, not used. Dropped from the current review: '150,000 businesses', '150+ platforms', '50+ directories' and the ~$299/month Standard plan price (third-party estimate only; third parties list Starter $299, Growth $349, Dominate $449 per location, none published by Birdeye). December 2026: Rinsed integration (automatic review and survey requests for car washes) from search results of https://birdeye.com/integration/rinsed/.",
  "pros": [
   "One platform for reviews, listings, messaging, social, surveys and AI search visibility",
   "AI agents and AI Coworkers carry out routine work such as review replies and listings updates",
