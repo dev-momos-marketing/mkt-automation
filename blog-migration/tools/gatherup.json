@@ -1,0 +1,125 @@
+{
+ "name": "GatherUp",
+ "website": "https://gatherup.com/",
+ "oneLiner": "Review and customer feedback platform for multi-location businesses and agencies: feedback and review requests, NPS surveys, AI-drafted replies and review monitoring across 100+ sites, with Listings and Review Defense add-ons; owned by The Insight Integrity Group since December 2025.",
+ "bestFor": "Multi-location and franchise businesses, and agencies, that want first-party feedback and NPS alongside public review requests and replies, with published prices.",
+ "customers": [
+  {
+   "name": "Clean Juice (franchise, 100+ locations)",
+   "source": "https://go.gatherup.com/hubfs/Q123-GUP-Clean%20Juice%20Case%20Study.pdf"
+  },
+  {
+   "name": "US Storage Centers (120+ locations)",
+   "source": "https://gatherup.com/blog/case-study-us-storage-centers-is-using-reviews-to-edge-out-competitors/"
+  },
+  {
+   "name": "Zoës Kitchen (260 restaurants)",
+   "source": "https://gatherup.com/blog/case-study-how-zoes-kitchen-increased-google-reviews-by-287/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2019-11",
+   "text": "Alpine Software Group (ASG) acquired GatherUp; ASG's martech brands, including Grade.us, were later grouped under the Traject name.",
+   "source": "https://martech.org/reviews-platform-gatherup-acquired-by-martech-holding-company-asg"
+  },
+  {
+   "date": "2025-12-03",
+   "text": "The Insight Integrity Group acquired GatherUp and Grade.us and combined them with The Transparency Company, which works on review verification and fraud detection.",
+   "source": "https://gatherup.com/?p=28940"
+  }
+ ],
+ "features": [
+  "Feedback and review requests, with a multi-location landing page where customers pick the location they visited",
+  "Net Promoter Score and customer surveys",
+  "Review monitoring across 100+ sites",
+  "AI-crafted replies and in-app responding",
+  "Location and regional tagging and reporting",
+  "Toast integration that adds customer details automatically so requests go out after visits",
+  "Listings Management add-on",
+  "Review Defense add-on for review authenticity: flags suspicious reviews",
+  "White-label for agencies"
+ ],
+ "featuresSource": [
+  "https://gatherup.com/pricing/",
+  "https://changelog.gatherup.com/the-multi-location-landing-page-325546",
+  "https://go.gatherup.com/hubfs/Q123-GUP-Clean%20Juice%20Case%20Study.pdf",
+  "https://gatherup.com/solutions/review-defense/",
+  "https://gatherup.com/use-cases/digital-agencies/"
+ ],
+ "pricing": {
+  "text": "$99 a month for one location; multi-location accounts from $60 per location per month billed annually, with rates that vary by location count and billing period, and a quote above ten locations. Listings Management is an add-on at $40 per location per month; Review Defense starts at $45 per location per month (Reveal, billed annually). Agency pricing on request.",
+  "source": "https://gatherup.com/pricing/",
+  "checked": "2026-12"
+ },
+ "status": "acquired",
+ "notes": "December 2026: gatherup.com could not be reached from this session; prices come from search results of gatherup.com/pricing and the Review Defense pricing page. Prices conflict between GatherUp pages: Review Defense Reveal is $45 on the pricing page and $50 on the Review Defense pricing page (possibly annual vs monthly), and a 2024 blog post lists multi-location pricing down to $25 per location at 101+ locations; the current pricing page is used. Free trial length not confirmed (third-party sources say 14 days), so left out. GatherUp is still sold under its own name after the December 2025 Insight Integrity deal; no shutdown found. Case-study results (Zoës Kitchen +287% Google reviews, US Storage +167%) are vendor-reported and dropped. The Clean Juice PDF gives conflicting location counts (about 100 in 2019, 130+ later). GatherUp's own first-party review score (4.5 from 2,400+ reviews) not used. G2: 4.5 from 50 reviews; an older comparison snapshot shows 4.3 from 24. No social publishing found. Third-party sources list Review Defense Illuminate at $125 and Integrity at $300 per location per month and say automated disputes start at Illuminate; not confirmed on GatherUp's pages, so prices not used.",
+ "pros": [
+  "Published prices, including a single-location plan",
+  "First-party feedback and NPS alongside public review requests",
+  "Review monitoring across 100+ sites with AI-crafted replies",
+  "Review Defense add-on that flags suspicious reviews",
+  "Franchise and multi-location case studies (Clean Juice, Zoës Kitchen, US Storage Centers)"
+ ],
+ "cons": [
+  {
+   "text": "Listings management is a paid add-on at $40 per location per month",
+   "source": "https://gatherup.com/pricing/"
+  },
+  {
+   "text": "Multi-location brands above ten locations get a quote",
+   "source": "https://gatherup.com/pricing/"
+  },
+  {
+   "text": "Changed owners in December 2025, when The Insight Integrity Group bought it and merged it with The Transparency Company",
+   "source": "https://gatherup.com/?p=28940"
+  },
+  {
+   "text": "Focused on reviews and feedback; no social publishing",
+   "source": "scope"
+  },
+  {
+   "text": "Some G2 reviewers find it expensive for what it provides when you have many locations",
+   "source": "https://www.g2.com/products/gatherup/reviews"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "per location per month; multi-location rates vary by location count and billing period",
+  "list": [
+   {
+    "name": "Single location",
+    "price": "$99",
+    "unit": "per month",
+    "note": "one location"
+   },
+   {
+    "name": "Multi-location",
+    "price": "$60",
+    "unit": "per location per month, billed annually",
+    "note": "quote above ten locations"
+   },
+   {
+    "name": "Listings Management add-on",
+    "price": "$40",
+    "unit": "per location per month",
+    "note": null
+   },
+   {
+    "name": "Review Defense (Reveal)",
+    "price": "$45",
+    "unit": "per location per month, billed annually",
+    "note": "higher tiers Illuminate and Integrity cost more"
+   }
+  ],
+  "source": "https://gatherup.com/pricing/",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.5",
+  "reviews": 50,
+  "source": "https://www.g2.com/products/gatherup/reviews",
+  "checked": "2026-12"
+ }
+}
