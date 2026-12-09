@@ -1,0 +1,126 @@
+{
+ "name": "Medallia",
+ "website": "https://www.medallia.com/",
+ "oneLiner": "Enterprise experience management platform (Medallia Experience Cloud) for customer and employee feedback: surveys, text and AI analytics, alerts and follow-up, plus Google and Tripadvisor review tools; owned since August 2026 by a lender group led by Blackstone, Apollo and FS KKR.",
+ "bestFor": "Large hotel brands and multi-location enterprises that run guest-survey programs across thousands of properties and have analysts and admins to run an enterprise platform.",
+ "customers": [
+  {
+   "name": "Marriott International (guestVoice program, with Medallia since 2014)",
+   "source": "https://www.medallia.com/customers/marriott"
+  },
+  {
+   "name": "IHG Hotels & Resorts (HeartBeat guest survey program)",
+   "source": "https://www.medallia.com/customers/ihg/"
+  },
+  {
+   "name": "Best Western (Medallia customer for 10 years)",
+   "source": "https://www.medallia.com/resource/how-best-western-uses-feedback-signals-to-make-operational-changes-that-power-guest-loyalty/"
+  },
+  {
+   "name": "Grupo Posadas",
+   "source": "https://www.medallia.com/customers/posadas/"
+  },
+  {
+   "name": "Holiday Inn Club Vacations",
+   "source": "https://medallia.com/customers/holiday-inn-club-vacations"
+  },
+  {
+   "name": "Choice Hotels (call center)",
+   "source": "https://www.medallia.com/solutions/travel-hospitality/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2021",
+   "text": "Thoma Bravo took Medallia private for $6.4 billion, taking on $1.8 billion of existing debt.",
+   "source": "https://www.cmswire.com/customer-experience/medallia-lands-150m-new-owners-and-a-fresh-ai-roadmap-after-thoma-bravos-historic-loss/"
+  },
+  {
+   "date": "2026-01",
+   "text": "Medallia and Ada announced a joint solution in which Ada's AI agents act on Medallia insights and send outcomes back to Medallia.",
+   "source": "https://www.ada.cx/news/medallia-and-ada-announce-strategic-partnership/"
+  },
+  {
+   "date": "2026-02-11",
+   "text": "At Experience '26, Medallia announced generative AI features including Insights Assistant and Smart Topic Builder, wider language support and unified B2B account profiles.",
+   "source": "https://www.medallia.com/press-release/medallia-unveils-latest-innovation-agenda-at-experience-26/"
+  },
+  {
+   "date": "2026-06-17",
+   "text": "Medallia agreed a recapitalization with its lenders: ownership moves from Thoma Bravo to a lender group led by Blackstone, Apollo and FS KKR Capital Corp, debt is cut and $150 million of new capital is added. Thoma Bravo's equity was wiped out.",
+   "source": "https://www.businesswire.com/news/home/20260617496002/en/"
+  },
+  {
+   "date": "2026-08-03",
+   "text": "Medallia completed the recapitalization. Mark Bishof remains CEO.",
+   "source": "https://www.medallia.com/press-release/medallia-closes-150-million-capital-deal/"
+  }
+ ],
+ "features": [
+  "Multi-channel surveys and feedback collection (survey builder, pulse and site-intercept surveys)",
+  "Text analytics that tags themes and sentiment in comments and calculates impact scores",
+  "Generative AI for theme generation, summaries and root-cause analysis; Insights Assistant and Smart Topic Builder announced in February 2026",
+  "Alerts on customer responses that trigger follow-up and service recovery",
+  "Google reviews: flag reviews by score or keyword, respond from the Medallia dashboard and benchmark against local competitors",
+  "Tripadvisor reviews: monitor, analyze, respond to and promote, with review requests built into surveys",
+  "Contact center analytics (used by Choice Hotels for agent performance)",
+  "Employee feedback alongside customer feedback in Medallia Experience Cloud"
+ ],
+ "featuresSource": [
+  "https://www.medallia.com/solutions/travel-hospitality/",
+  "https://docs.medallia.com/en/medallia-experience-cloud/analysis",
+  "https://www.medallia.com/xchange/medallia-for-google-reviews",
+  "https://medallia.com/xchange/medallia-for-tripadvisor-reviews",
+  "https://www.medallia.com/wp-content/uploads/pdf/resources/Medallia-Brochure-Social.pdf"
+ ],
+ "pricing": {
+  "text": "No published prices. Medallia prices on an Experience Data Record (EDR) model that covers the customer and employee data coming into Medallia Experience Cloud, with analytics, workflows and security included; quotes come from sales.",
+  "source": "https://www.medallia.com/pricing/",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: medallia.com, g2.com and capterra.com could not be fetched from this session, so facts come from search-result text of Medallia's own pages, Business Wire, Bloomberg Law and CMSWire. Ownership: lenders led by Blackstone, Apollo and FS KKR Capital Corp (FSK, not KKR itself; Antares Capital also reported as a lender) took control through a debt-for-equity swap agreed in June 2026 and completed August 3, 2026. Reported debt before the deal was about $2.8 billion with annual debt service near $300 million (Bloomberg Law / CMSWire); not quoted in the post. CEO Mark Bishof committed $500 million to product and AI over several years (CMSWire). No layoffs found. SoftwareAdvice and GetApp show 'starting from $5.00', which conflicts with quote-only pricing and is not used. Vendor-reported figures not used ('76% more Tripadvisor reviews' for Best Western; IHG users growing from 7,500 to 40,000). Medallia Google and Tripadvisor review tools are listed as 'xchange' integrations on medallia.com; whether they cost extra was not confirmed. G2 rating from search snippets for 'Medallia Customer Experience' (4.5 from 169 reviews); Capterra shows 4.5 from 33 and Gartner Peer Insights 4.6 from 125 ratings.",
+ "pros": [
+  "Proven at the largest hotel brands, including Marriott, IHG and Best Western",
+  "Deep survey, text analytics and AI analysis across customer and employee feedback",
+  "Alerts and follow-up workflows for service recovery at property level",
+  "Google and Tripadvisor review response and benchmarking inside the same platform",
+  "Good user rating: 4.5 out of 5 on G2"
+ ],
+ "cons": [
+  {
+   "text": "No published prices; quotes are built on Experience Data Record volume",
+   "source": "https://www.medallia.com/pricing/"
+  },
+  {
+   "text": "Reviewers call it expensive and say even simple changes, such as adding touchpoints, rely on Medallia consultancy",
+   "source": "https://www.capterra.com/p/107199/Medallia-Enterprise/reviews"
+  },
+  {
+   "text": "G2's review summary says it can be complex to implement and customize, needing significant time and resources",
+   "source": "https://www.g2.com/products/medallia-customer-experience/reviews"
+  },
+  {
+   "text": "Ownership passed from Thoma Bravo to its lenders in 2026 after a debt restructuring",
+   "source": "https://www.medallia.com/press-release/medallia-closes-150-million-capital-deal/"
+  },
+  {
+   "text": "Built for enterprise survey programs; a single hotel or small group may pay for analytics depth it won't use",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote based on Experience Data Records",
+  "list": [],
+  "source": "https://www.medallia.com/pricing/",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.5",
+  "reviews": 169,
+  "source": "https://www.g2.com/products/medallia-customer-experience/reviews",
+  "checked": "2026-12"
+ }
+}

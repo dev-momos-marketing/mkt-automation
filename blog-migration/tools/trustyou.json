@@ -1,0 +1,75 @@
+{
+ "name": "TrustYou",
+ "website": "https://www.trustyou.com/",
+ "oneLiner": "Hospitality AI platform: the Customer Experience Platform (CXP) for review management and guest surveys, a customer data platform (CDP), and AI Agents that answer guests on web chat, WhatsApp, SMS, email and OTA extranets.",
+ "bestFor": "Hotels and hotel groups that want reviews, guest surveys and AI guest messaging from one hotel-focused vendor, with replies drafted in the brand's voice.",
+ "customers": [
+  {
+   "name": "ST Hotels Malta (six hotels, 880 rooms)",
+   "source": "https://hoteltechreport.com/de/success-stories/guest-experience/trustyou/st-hotels-malta"
+  },
+  {
+   "name": "BATIQA Hotels (eight hotels, since 2022)",
+   "source": "https://hoteltechreport.com/de/success-stories/guest-experience/trustyou/batiqa-hotels"
+  },
+  {
+   "name": "Elite Hospitality Group (since 2014)",
+   "source": "https://www.hospitalitynet.org/news/4083976.html"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2023-01",
+   "text": "TrustYou's management, backed by technology investor Ventech, bought the company back from Japan's Recruit Group, which had acquired it earlier.",
+   "source": "https://www.hospitalitynet.org/news/4114625.html"
+  },
+  {
+   "date": "2026",
+   "text": "HSMAI Europe announced a strategic partnership with TrustYou for 2026-2027 on guest-intelligence insights; TrustYou and HSMAI APAC expanded a similar partnership in Asia-Pacific.",
+   "source": "https://www.hospitalitynet.org/news/4130156/hsmai-europe-announces-strategic-partnership-with-trustyou-for-20262027"
+  }
+ ],
+ "features": [
+  "Review monitoring, response and analysis across 80+ platforms",
+  "ResponseAI drafts personalised review replies in the property's brand voice",
+  "Guest surveys before, during and after the stay",
+  "AI Agents on web chat, email, WhatsApp, SMS and OTA extranets that answer inbound questions and send proactive messages, with Booking, Guest and Staff agents",
+  "Customer data platform (CDP) for guest profiles and behaviour",
+  "Sentiment analysis across reviews and surveys"
+ ],
+ "featuresSource": [
+  "https://trustyou.com/",
+  "https://my.trustyou.com/cxp",
+  "https://hoteltechreport.com/marketing/hotel-chatbots/trustyou-ai-agents"
+ ],
+ "pricing": {
+  "text": "No price list confirmed on TrustYou's own pages; products (CXP, CDP, AI Agents) are sold per property on a quote.",
+  "source": "https://trustyou.com/",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: trustyou.com, hoteltechreport.com and hospitalitynet.org could not be fetched, so facts come from search-result text of TrustYou's site and trade press. Third-party pricing (softwarefinder.com) not used as a primary source: CXP Lite $75, Essential $130, Professional $180 per property per month; CDP One $350; AI Agents (Booking, Guest, Staff) $190 per property per month. Ownership: Recruit acquired TrustYou (Hospitality Net 4083203; date not confirmed) and management bought it back with Ventech in January 2023; a French headline ('repris par son fondateur et un fonds') matches the buyback. Some search pages showed 2026 dates on the old Recruit and Checkmate (live messaging) acquisition articles; these look like scrape dates and are not used. Vendor claims not used: '20,000+ hotels use CXP', '100,000+ businesses since 2008', case-study score gains. A TravelMAX referral partnership for North Cyprus (July 7, 2026) is minor and left out. No rating with a confirmed score and count.",
+ "pros": [
+  "Reviews, surveys and AI guest messaging from one hotel-focused vendor",
+  "Review replies drafted by AI in the property's brand voice",
+  "AI Agents cover OTA extranets as well as WhatsApp, SMS, email and web chat",
+  "Independent and management-owned since the 2023 buyback"
+ ],
+ "cons": [
+  {
+   "text": "No price list published on TrustYou's own pages; quotes per property",
+   "source": "https://trustyou.com/"
+  },
+  {
+   "text": "Sold as separate products (CXP, CDP, AI Agents), so a full setup means buying several",
+   "source": "https://trustyou.com/"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "per property; custom quote",
+  "list": [],
+  "source": "https://trustyou.com/",
+  "checked": "2026-12"
+ }
+}

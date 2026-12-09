@@ -1,0 +1,154 @@
+{
+ "name": "Canary Technologies",
+ "website": "https://www.canarytechnologies.com/",
+ "oneLiner": "Guest management platform for hotels: mobile check-in and checkout, digital authorizations, upsells, AI guest messaging, AI Voice for calls, AI webchat, digital tipping and mobile keys (expanded with the OpenKey acquisition in 2026).",
+ "bestFor": "Branded, franchised and independent hotels and management companies that want check-in, payments, upsells and AI guest communication across calls, texts and web chat from one vendor connected to their PMS.",
+ "customers": [
+  {
+   "name": "Wyndham Hotels & Resorts (global AI Voice rollout, December 2025)",
+   "source": "https://canarytechnologies.com/press/canary-wyndham-global-ai-voice"
+  },
+  {
+   "name": "BWH Hotels (Best Western Hotels & Resorts), 19 brands",
+   "source": "https://www.hospitalitynet.org/news/4123397.html"
+  },
+  {
+   "name": "Arlo Hotels",
+   "source": "https://www.hospitalitynet.org/news/4129370/arlo-hotels-elevates-the-guest-journey-with-canary-technologies"
+  },
+  {
+   "name": "Castle Resorts & Hotels",
+   "source": "https://canarytechnologies.com/press/castle-resorts"
+  },
+  {
+   "name": "Guldsmeden Hotels",
+   "source": "https://www.hospitalitynet.org/news/4124899/guldsmeden-hotels-chooses-canary-technologies-to-transform-the-digital-guest-journey"
+  },
+  {
+   "name": "Embergrove Hospitality Group",
+   "source": "https://www.canarytechnologies.com/press/embergrove-hospitality"
+  },
+  {
+   "name": "NDM Hospitality",
+   "source": "https://www.hospitalitynet.org/news/4131869/ndm-hospitality-selects-canary-technologies-as-its-guest-management-system"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2025-02",
+   "text": "Launched AI Voice, a suite of AI assistants that answer hotel calls, help with bookings and handle guest questions.",
+   "source": "https://ap.canarytechnologies.com/press/ai-voice-platform-hospitality"
+  },
+  {
+   "date": "2025-06-12",
+   "text": "Raised an $80M Series D led by Brighton Park Capital, valuing the company at about $600 million; Canary said it served about 20,000 hotels in more than 100 countries.",
+   "source": "https://techcrunch.com/2025/06/12/hotel-management-platform-canary-nabs-80m-series-d-from-yc-insight-partners"
+  },
+  {
+   "date": "2025-12-10",
+   "text": "Canary and Wyndham Hotels & Resorts announced a global rollout of AI Voice to Wyndham's franchised hotels, after a pilot at more than 700 hotels earlier in 2025.",
+   "source": "https://canarytechnologies.com/press/canary-wyndham-global-ai-voice"
+  },
+  {
+   "date": "2026-02-03",
+   "text": "Announced the asset acquisition of OpenKey, a Dallas-based mobile key provider founded in 2014, to cover more door lock models; the deal closed in January 2026 and terms were not disclosed.",
+   "source": "https://www.canarytechnologies.com/press/canary-technologies-expands-mobile-key-capabilities-with-acquisition-of-openkey"
+  },
+  {
+   "date": "2026-03-03",
+   "text": "Launched Hospitality AI Agent Studio, which lets hotels configure AI agents for front desk, concierge and reservations work without code.",
+   "source": "https://www.canarytechnologies.com/press/hospitality-ai-agent-studio-launched"
+  },
+  {
+   "date": "2026-06-15",
+   "text": "Launched the Agentic Sales Coordinator for hotel group and event sales, debuting at HITEC 2026.",
+   "source": "https://canarytechnologies.com/press/agentic-sales-coordinator"
+  }
+ ],
+ "features": [
+  "Mobile check-in with guest ID capture and digital registration, plus tablet registration at the desk",
+  "Digital authorizations for securing guest card payments",
+  "Upsells and add-ons (early check-in, late checkout, F&B) offered by SMS and email at several stages of the stay",
+  "AI guest messaging over SMS, WhatsApp and other messaging apps, with a unified inbox, automated and broadcast messages and translation into 100+ languages",
+  "AI Voice: AI assistants that answer hotel calls, support bookings and answer guest questions",
+  "AI Webchat on the hotel website that answers questions and guides visitors to book direct",
+  "Contactless checkout that alerts staff when a guest leaves, and digital tipping by QR code",
+  "Mobile keys, extended to more lock models through the OpenKey acquisition",
+  "Hospitality AI Agent Studio for building AI agents for front desk, concierge and reservations",
+  "Two-way PMS integrations including Oracle OPERA (OPERA Cloud through OHIP, and on-premise), Mews, Cloudbeds, Protel, Stayntouch and Visual Matrix"
+ ],
+ "featuresSource": [
+  "https://canarytechnologies.com/franchise-hotels",
+  "https://canarytechnologies.com/independent-hotels",
+  "https://canarytechnologies.com/integrations",
+  "https://canarytechnologies.com/integrations/oracle-and-canary-partnership",
+  "https://www.canarytechnologies.com/integrations/mews-and-canary-partnership",
+  "https://www.canarytechnologies.com/integrations/cloudbeds",
+  "https://eu.canarytechnologies.com/products/hospitality-ai"
+ ],
+ "pricing": {
+  "text": "No published prices: the pricing page says 'Get Custom Pricing' and asks for a demo. The page groups features into three tiers: Core (mobile check-in and guest messaging with a unified inbox, automated and broadcast messages), Advanced (adds AI messaging responses, service-ticket automation, translation into 100+ languages, guest segmentation and a digital compendium) and Pro (adds dynamic upsells at 0% commission, digital tipping, tablet registration, smart checkout and AI webchat).",
+  "source": "https://canarytechnologies.com/pricing",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: canarytechnologies.com, hospitalitynet.org, hoteldive.com and hoteltechreport.com could not be reached from this session, so facts come from search-result text of Canary's own pages (pricing, integrations, press) and trade press. The tier contents on the pricing page came through as jumbled search snippets; the split above is the best reading but should be rechecked before quoting a feature as tier-specific. Capterra and GetApp show 'Basic, $99 flat rate per month'; this does not appear on Canary's own page and is not used. The 20,000-hotel / 100+ countries figure is company-reported from June 2025. Marriott and IHG appear in trade coverage only as digital tipping partners, with no scope given; not listed as customers. Vendor claims not used: AI answers '80%+ of guest inquiries', '100% of calls answered'. Canary also launched an AI-powered Sales & Catering payments hub (hospitalitynet.org/news/4129424); date not confirmed. Other 2026 items: PMS partnerships with Ulyses (Spain) and Host Hotel Systems (Portugal, Spain, Latin America). No news found for October-November 2026 and no ownership change; Canary remains independent and venture-backed. G2 rating from search snippets (4.8 from 24 reviews, also reported by an aggregator checked September 2026). Canary was named Best AI Guest Messaging Platform in the 2026 HotelTechAwards (hospitalitynet.org/news/4131407). No guest survey or review management module was found among Canary's products in the sources read; not stated either way.",
+ "pros": [
+  "Check-in, payments, upsells, mobile keys and AI guest communication across calls, texts and web chat in one platform",
+  "Two-way integrations with major PMSs, including Oracle OPERA, Mews and Cloudbeds",
+  "Proven with large franchise systems: Wyndham rolled out AI Voice globally and BWH Hotels chose Canary",
+  "Named Best AI Guest Messaging Platform in the 2026 HotelTechAwards",
+  "Strong user rating: 4.8 out of 5 on G2"
+ ],
+ "cons": [
+  {
+   "text": "No published prices; a quote comes after a demo",
+   "source": "https://canarytechnologies.com/pricing"
+  },
+  {
+   "text": "Features are split into Core, Advanced and Pro tiers; AI webchat, dynamic upsells and digital tipping appear only in the top tier",
+   "source": "https://canarytechnologies.com/pricing"
+  },
+  {
+   "text": "Capterra reviewers mention guest ID photos that come in blurry and an extra step for card authorization",
+   "source": "https://www.capterra.com/p/181620/Canary/reviews/"
+  },
+  {
+   "text": "A wide suite (mobile keys, sales and catering payments, group-sales agents) that a hotel wanting only messaging and reviews may not need",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote after a demo",
+  "list": [
+   {
+    "name": "Core",
+    "price": null,
+    "unit": null,
+    "note": "mobile check-in and guest messaging"
+   },
+   {
+    "name": "Advanced",
+    "price": null,
+    "unit": null,
+    "note": "adds AI messaging responses and translation"
+   },
+   {
+    "name": "Pro",
+    "price": null,
+    "unit": null,
+    "note": "adds upsells, digital tipping, smart checkout and AI webchat"
+   }
+  ],
+  "source": "https://canarytechnologies.com/pricing",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.8",
+  "reviews": 24,
+  "source": "https://www.g2.com/products/canary-technologies/reviews",
+  "checked": "2026-12"
+ }
+}

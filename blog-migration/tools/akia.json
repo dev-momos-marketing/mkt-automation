@@ -1,0 +1,97 @@
+{
+ "name": "Akia",
+ "website": "https://www.akia.com/",
+ "oneLiner": "San Francisco-based guest messaging and guest journey platform for hotels: two-way texting with AI responses, pre-arrival upgrades and upsells, a unified inbox across OTA and messaging channels, AI agents and email and SMS marketing.",
+ "bestFor": "Independent and boutique hotels and small US hotel groups that want guest texting, upsells and guest marketing in one hub on top of their PMS.",
+ "customers": [
+  {
+   "name": "Dylan Hotel NYC",
+   "source": "https://hoteltechreport.com/success-stories/guest-experience/akia/dylan-hotel-nyc"
+  },
+  {
+   "name": "Hotel Van Zandt (Austin)",
+   "source": "https://akia.com/case-studies/hotel-van-zandt-replaces-3-tools-with-akia"
+  },
+  {
+   "name": "Revival Hotels (414-room group on Stayntouch)",
+   "source": "https://akia.com/case-studies/revival-hotels-is-pioneering-invisible-hospitality-with-akias-guest-journey-platform"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2025-02-11",
+   "text": "Added email and SMS marketing to its guest messaging platform.",
+   "source": "https://www.businesswire.com/news/home/20250211354376/en"
+  }
+ ],
+ "features": [
+  "Two-way guest texting with AI-powered responses",
+  "AI agents for guest messaging",
+  "Upgrades, early check-in and add-ons bought from a link in the pre-arrival message, checked against PMS availability",
+  "Unified inbox that can include Expedia, Booking.com, Airbnb, VRBO, WhatsApp and email (Silver tier and above)",
+  "Journey builder for automated messages across the stay",
+  "Email and SMS marketing campaigns",
+  "Review prompts that send happy guests to Tripadvisor",
+  "PMS integrations including Cloudbeds, Stayntouch, SkyTouch, Maestro, HMS, Clock PMS, OwnerRez and Hostfully, with data written back to the PMS"
+ ],
+ "featuresSource": [
+  "https://akia.com/features/messaging",
+  "https://akia.com/features/ai-agents",
+  "https://www.akia.com/platform/upsells",
+  "https://www.akia.com/platform/guest-experience",
+  "https://akia.com/pricing"
+ ],
+ "pricing": {
+  "text": "No published prices. The pricing page lists Bronze, Silver and Gold tiers: Bronze bundles AI messaging, PMS integration, upsells and upgrades and the journey builder; Silver adds unified-inbox channels such as Expedia/Booking.com, Airbnb/VRBO, WhatsApp and email. Prices come from sales.",
+  "source": "https://akia.com/pricing",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: akia.com could not be fetched, so facts come from search-result text of Akia's pricing, platform and case-study pages, Business Wire and Hotel Tech Report. Funding: a $6M Series A led by Altos Ventures with GSR Ventures; dates conflict (CB Insights January 2023, SeedTable September 2024), so it is not dated here. No 2026 news, funding or acquisition found; independent. A software directory's '$43/month' is a benchmark estimate, not used. Vendor claims not used: '2k+ customers', '4.9 stars', response-time and ranking improvements in case studies (the Dylan Hotel case is verified by Hotel Tech Report but its figures are still vendor-reported). Other case studies found (Stayable Suites, Hotel Royal Long Beach, The Maimon Group, Staypineapple, Weekender Hotels) not listed because their source URLs were not confirmed. No rating with a confirmed score and count.",
+ "pros": [
+  "Texting, upsells, journey automation and guest marketing in one hub",
+  "Upsells are checked against live PMS availability before they're offered",
+  "Unified inbox can pull in OTA messages from Expedia, Booking.com, Airbnb and VRBO",
+  "Integrations with PMSs common at US independents, including Cloudbeds, Stayntouch and SkyTouch"
+ ],
+ "cons": [
+  {
+   "text": "No published prices; tiers are quoted by sales",
+   "source": "https://akia.com/pricing"
+  },
+  {
+   "text": "OTA, WhatsApp and email channels in the unified inbox start at the Silver tier",
+   "source": "https://akia.com/pricing"
+  },
+  {
+   "text": "Few independent reviews and mostly US boutique customers, so evidence at large hotel groups is thin",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote",
+  "list": [
+   {
+    "name": "Bronze",
+    "price": null,
+    "unit": null,
+    "note": "AI messaging, PMS integration, upsells and upgrades, journey builder"
+   },
+   {
+    "name": "Silver",
+    "price": null,
+    "unit": null,
+    "note": "adds OTA, WhatsApp and email channels to the unified inbox"
+   },
+   {
+    "name": "Gold",
+    "price": null,
+    "unit": null,
+    "note": "top tier"
+   }
+  ],
+  "source": "https://akia.com/pricing",
+  "checked": "2026-12"
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "name": "Duve",
+ "website": "https://duve.com/",
+ "oneLiner": "Guest experience platform for hotels and serviced apartments: a no-download web guest app with online check-in and mobile keys, upsells, a unified guest messaging inbox and DuveAI generative AI agents.",
+ "bestFor": "Hotels, hotel groups and serviced-apartment operators that want online check-in, upsells and AI guest messaging in one web app synced with their PMS.",
+ "customers": [
+  {
+   "name": "Accor",
+   "source": "https://www.cbinsights.com/company/duve"
+  },
+  {
+   "name": "Leonardo Hotels",
+   "source": "https://www.cbinsights.com/company/duve"
+  },
+  {
+   "name": "OYO",
+   "source": "https://www.cbinsights.com/company/duve"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2024-01-28",
+   "text": "Acquired Easyway, an Israeli guest messaging company with generative AI agents; terms not disclosed.",
+   "source": "https://skift.com/2024/01/30/hotel-tech-company-duve-acquires-competitor-to-advance-ai-tools"
+  },
+  {
+   "date": "2025-12-09",
+   "text": "Raised a $60M Series B led by Susquehanna Growth Equity, with XT Venture Capital, bringing total funding to $85M; Duve said it serves 1,000 brands in more than 70 countries and plans offices in the UK, Germany and Singapore.",
+   "source": "https://skift.com/2025/12/09/duve-60-million-series-b-hotels-guest-management/"
+  },
+  {
+   "date": "2026-01",
+   "text": "Duve's guest app was ranked first in its category in the 2026 HotelTechAwards.",
+   "source": "https://hoteltechreport.com/guest-experience/hotel-apps/duve-app"
+  }
+ ],
+ "features": [
+  "Web guest app opened from a link sent by WhatsApp, SMS or email, with nothing to install",
+  "Online check-in with two-way PMS sync that writes guest data back to the PMS",
+  "Mobile keys inside the guest app, with ASSA ABLOY, Salto and other lock providers",
+  "Upsells such as early check-in, late checkout and services, offered by availability and guest data, plus a Marketplace of outside suppliers",
+  "Unified inbox for WhatsApp, SMS, email and in-app chat",
+  "DuveAI: generative AI guest communication and AI agents with real-time reservation context from the PMS",
+  "Automated translation in up to 20 languages",
+  "PMS connections to Mews, Oracle OPERA Cloud, Cloudbeds, Guesty, Protel and Apaleo, with more through middleware"
+ ],
+ "featuresSource": [
+  "https://duve.com/contactless-online-check-in/",
+  "https://duve.com/guest-app/",
+  "https://duve.com/llms.txt",
+  "https://duve.com/llms-full.txt",
+  "https://www.duve.com/pricing/"
+ ],
+ "pricing": {
+  "text": "Modular plans, so a property starts with check-in and the guest app and adds communication or upsells later. Duve does not charge commission on upsells the property fulfils itself on Pro and Premium plans; Marketplace products from outside suppliers carry a service fee. Price points differ between versions of the pricing page and third-party trackers, so none is quoted.",
+  "source": "https://www.duve.com/pricing/",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: duve.com, hoteltechreport.com and capterra.com could not be fetched, so facts come from search-result text of Duve's own pages (pricing, check-in, guest app, llms.txt) and trade press (Skift). Conflicting prices not used: an older page shows Basic at EUR 5 per room per month with a EUR 600 onboarding fee; cached pricing pages show minimums of $150 and $200 a month; PricingSaaS lists Basic $120, Pro $150, Premium $200. Customer names (Accor, Leonardo Hotels, OYO) come from a CB Insights profile, not from Duve's own case studies; confirm before naming them in a post. Customer counts conflict (3,450+ customers on one Duve page, 1,000+ properties on another, 1,000 brands in the Series B coverage); not used. Language counts conflict (20 on Duve's pricing FAQ, 18+ on Apaleo, 24 on Smoobu); the pricing FAQ figure is used. Vendor ROI claims not used. Rating: Hotel Tech Report shows 4.7 from 759 reviews for the Duve App (search snippet); Capterra shows 3.6 from 17 reviews and GetApp 3.8 from 16. Independent and active; no acquisition of Duve found.",
+ "pros": [
+  "Guest app runs in the browser from a link, so guests install nothing",
+  "Online check-in, mobile keys, upsells and messaging in one app synced both ways with the PMS",
+  "No commission on upsells the hotel fulfils itself on Pro and Premium plans",
+  "Well funded: $60M Series B in December 2025",
+  "High rating from hoteliers: 4.7 out of 5 on Hotel Tech Report"
+ ],
+ "cons": [
+  {
+   "text": "Price points are not stable across Duve's own pricing pages; plans have a monthly minimum and a quote is needed",
+   "source": "https://www.duve.com/pricing/"
+  },
+  {
+   "text": "Marketplace upsells from outside suppliers carry a service fee",
+   "source": "https://www.duve.com/pricing/"
+  },
+  {
+   "text": "Automated translation covers up to 20 languages",
+   "source": "https://www.duve.com/pricing/"
+  },
+  {
+   "text": "Lower scores on Capterra (3.6 from 17 reviews) than on Hotel Tech Report",
+   "source": "https://www.capterra.com/p/174666/Wishbox/reviews/"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "modular plans, priced per room with a monthly minimum",
+  "list": [],
+  "source": "https://www.duve.com/pricing/",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "Hotel Tech Report",
+  "score": "4.7",
+  "reviews": 759,
+  "source": "https://hoteltechreport.com/guest-experience/hotel-apps/duve-app",
+  "checked": "2026-12"
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "name": "Shiji ReviewPro",
+ "website": "https://www.shijigroup.com/",
+ "oneLiner": "Shiji Group's guest experience suite for hotels: Reviewpro Reputation for online reviews with Global Review Index benchmarking, guest surveys, case management and Guest Experience Automation with an AI chatbot for guest messaging.",
+ "bestFor": "Hotel chains and groups that want enterprise reputation benchmarking, guest surveys and case management across many properties, especially groups already using Shiji systems.",
+ "customers": [
+  {
+   "name": "Radisson Hotel Group (with ReviewPro since 2017; Guest Experience Automation from March 2025)",
+   "source": "https://www.shijigroup.com/press-news/radisson-hotel-group-selects-shijis-reviewpro-for-latest-guest-experience-management-solution"
+  },
+  {
+   "name": "NH Hotel Group, part of Minor Hotels (reputation, surveys and case management across 350 properties)",
+   "source": "https://www.shijigroup.com/press-news/nh-hotel-group-adopts-shiji-reviewpro-to-enhance-guest-experience-in-all-350-properties-worldwide"
+  },
+  {
+   "name": "Meliá Hotels International (guest surveys across 7 brands and 375 properties)",
+   "source": "https://insights.ehotelier.com/?p=20350"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2025-03",
+   "text": "Radisson Hotel Group selected Shiji's Guest Experience Automation, which includes an AI chatbot for guest messaging.",
+   "source": "https://www.shijigroup.com/press-news/radisson-hotel-group-selects-shijis-reviewpro-for-latest-guest-experience-management-solution"
+  },
+  {
+   "date": "2026-01-15",
+   "text": "Shiji Japan began a full-scale rollout of Reviewpro Reputation for hotels and restaurants in Japan.",
+   "source": "https://fr.shijigroup.com/press-news/shiji-japan-launches-full-scale-rollout-of-reviewpro-reputation-to-elevate-guest-experience-across-hotels-and-restaurants-in-japan"
+  },
+  {
+   "date": "2026-01-22",
+   "text": "Published its yearly Guest Experience Benchmark from 40 million+ reviews across 12,000 hotels, followed by quarterly benchmarks for Q2 and Q3 2026.",
+   "source": "https://shijigroup.com/press-news/despite-operational-pressures-intensifying-worldwide-guest-satisfaction-climbs-again"
+  }
+ ],
+ "features": [
+  "Online review monitoring with alerts and sentiment analysis",
+  "Global Review Index (GRI) score for benchmarking reputation against competitors and across a portfolio",
+  "Guest survey builder with customizable questions and templates",
+  "Case management, including Auto Case Management for routing review and survey issues",
+  "Guest Experience Automation with an AI chatbot for guest messaging",
+  "Reply templates and third-party integrations"
+ ],
+ "featuresSource": [
+  "https://www.capterra.com/p/181148/Reviewpro-Reputation/",
+  "https://www.getapp.com/all-software/a/reviewpro-reputation/",
+  "https://www.shijigroup.com/press-news/radisson-hotel-group-selects-shijis-reviewpro-for-latest-guest-experience-management-solution",
+  "https://www.hospitalitynet.org/news/4133543/shiji-releases-q2-2026-guest-experience-benchmark-global-satisfaction-continues-to-rise-as-hotels-respond-faster-and-engage-guests-more-effectively"
+ ],
+ "pricing": {
+  "text": "No published prices; Shiji quotes by module (priced per feature) and scales from one property to global portfolios.",
+  "source": "https://www.capterra.com/p/181148/Reviewpro-Reputation/",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: shijigroup.com, hospitalitynet.org and capterra.com could not be fetched, so facts come from search-result text of Shiji press releases and software directories. ReviewPro is a Shiji Group brand; the date Shiji acquired ReviewPro was not confirmed in this session, so it is not listed in updates. The Meliá item is an older eHotelier article, undated in the results. Vendor figures not used: '60,000+ hotels' on Reviewpro Reputation; Radisson 'halved review response time'. Benchmark figures (GRI 86.7% for 2025, 87.3% in Q2 2026) are Shiji's own data. The 'GuestConnect' product name could not be confirmed. Search did not return Shiji's own ReviewPro product pages, so feature names come partly from Capterra and GetApp listings. No rating with a confirmed score and count.",
+ "pros": [
+  "Proven with large chains: Radisson Hotel Group, NH Hotel Group and Meliá",
+  "Global Review Index gives a standard reputation score for benchmarking across a portfolio",
+  "Reviews, surveys and case management in one suite, with an AI chatbot for messaging",
+  "Backed by Shiji Group, a large hospitality technology company"
+ ],
+ "cons": [
+  {
+   "text": "No published prices; modules are quoted separately",
+   "source": "https://www.capterra.com/p/181148/Reviewpro-Reputation/"
+  },
+  {
+   "text": "Built for chains and groups; a single property may find the enterprise suite more than it needs",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "per module; custom quote",
+  "list": [],
+  "source": "https://www.capterra.com/p/181148/Reviewpro-Reputation/",
+  "checked": "2026-12"
+ }
+}

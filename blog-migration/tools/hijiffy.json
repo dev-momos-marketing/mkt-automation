@@ -1,0 +1,101 @@
+{
+ "name": "HiJiffy",
+ "website": "https://www.hijiffy.com/",
+ "oneLiner": "AI guest communication platform for hotels: an AI chatbot and booking assistant on the hotel website, plus WhatsApp, SMS, Booking.com, Expedia and social messages in one console with PMS-triggered messages.",
+ "bestFor": "European hotels and hotel groups that want an AI assistant to answer and book direct on their website and handle OTA and WhatsApp messages in many languages.",
+ "customers": [
+  {
+   "name": "KING's Hotels",
+   "source": "https://www.hospitalitynet.org/news/4129511.html"
+  },
+  {
+   "name": "AX Hotels (Malta)",
+   "source": "https://hoteltechreport.com/ja/success-stories/guest-experience/hijiffy/ax-hotels"
+  },
+  {
+   "name": "Lamington Group (room2 hometels)",
+   "source": "https://hoteltechreport.com/ar/success-stories/guest-experience/hijiffy/lamington-group"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2025",
+   "text": "Introduced Aplysia 3, a chatbot built on a dedicated knowledge base for each hotel, with instant updates.",
+   "source": "https://www.hospitalitynet.org/news/4127423/hijiffy-launches-a-new-type-of-hotel-chatbot-with-unlimited-knowledge-and-instant-updates"
+  }
+ ],
+ "features": [
+  "AI chatbot on the hotel website, built on a dedicated knowledge base for each hotel",
+  "Booking Assistant that checks live availability through the booking engine and guides guests to book in the chat",
+  "Console that brings web chat, Facebook, Instagram, Telegram, Booking.com and Expedia messages together (Pro), plus WhatsApp and SMS (Premium)",
+  "Messages triggered by real-time PMS events such as a booking or a check-in",
+  "Up to 132 languages on the Pro plan (3 on Basic)",
+  "Integrations with booking engines, CRMs and PMSs, including Apaleo, Cloudbeds, D-EDGE, RoomRaccoon and Oaky"
+ ],
+ "featuresSource": [
+  "https://hijiffy.com/channels",
+  "https://help.hijiffy.com/plan-pro",
+  "https://help.hijiffy.com/plan-premium",
+  "https://www.hospitalitynet.org/news/4121356.html",
+  "https://store.apaleo.com/apps/hijiffy"
+ ],
+ "pricing": {
+  "text": "Plans named Basic, Pro, Premium and Enterprise. Basic links to the booking engine and covers 3 languages; Pro adds booking engine and CRM integration, 132 languages and channels such as Facebook, Instagram, Telegram, Booking.com and Expedia; Premium adds WhatsApp and SMS; Enterprise is custom. Prices are not quoted here because third-party figures conflict.",
+  "source": "https://help.hijiffy.com/plan-pro",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: hijiffy.com and hoteltechreport.com could not be fetched, so facts come from search-result text of HiJiffy's help centre (plan pages), channel page, Apaleo listing and Hospitality Net press releases. Third-party prices conflict (Basic EUR 99, EUR 105 or $109 a month; Pro EUR 159, EUR 170 or $179; Premium EUR 350) and are not used; one source says pricing depends on room count. Vendor claims not used: '90% of guest communications automated', AX Hotels '93% automation', '2,500+ hotels in 60+ countries'. An Expedia messaging integration and a RoomRaccoon integration were announced; dates not confirmed. Hotel Tech Report ratings in search snippets conflict (4.4 from 195, 4.81 from 157, 4.73 from 220), so no rating is kept. No funding or acquisition news found; independent.",
+ "pros": [
+  "Website AI assistant that checks live availability and steers guests to book direct",
+  "Booking.com and Expedia messages handled in the same console as web chat and social",
+  "Up to 132 languages on the Pro plan",
+  "Messages can fire automatically on PMS events"
+ ],
+ "cons": [
+  {
+   "text": "WhatsApp and SMS are only on the Premium plan",
+   "source": "https://help.hijiffy.com/plan-premium"
+  },
+  {
+   "text": "The Basic plan covers only 3 languages and a link to the booking engine",
+   "source": "https://help.hijiffy.com/plan-pro"
+  },
+  {
+   "text": "Pricing isn't published by HiJiffy, and third-party price lists disagree",
+   "source": "https://help.hijiffy.com/plan-pro"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "monthly plans; Enterprise custom",
+  "list": [
+   {
+    "name": "Basic",
+    "price": null,
+    "unit": null,
+    "note": "booking engine link, 3 languages"
+   },
+   {
+    "name": "Pro",
+    "price": null,
+    "unit": null,
+    "note": "booking engine and CRM integration, 132 languages, OTA and social channels"
+   },
+   {
+    "name": "Premium",
+    "price": null,
+    "unit": null,
+    "note": "adds WhatsApp and SMS"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "unit": null,
+    "note": "custom"
+   }
+  ],
+  "source": "https://help.hijiffy.com/plan-pro",
+  "checked": "2026-12"
+ }
+}

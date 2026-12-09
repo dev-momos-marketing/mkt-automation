@@ -1,0 +1,116 @@
+{
+ "name": "Revinate",
+ "website": "https://www.revinate.com/",
+ "oneLiner": "Direct-booking platform for hotels: guest data and email marketing, reservation sales tools, guest feedback surveys and reputation management, the Revinate Ivy AI agent and Revinate Chat.",
+ "bestFor": "Hotels and hotel groups that want guest feedback, reputation, guest data and marketing tied to direct bookings, with AI handling routine guest questions.",
+ "customers": [
+  {
+   "name": "Clique Hotels & Resorts (Revinate Marketing, Ivy and Guest Feedback)",
+   "source": "https://www.hospitalitynet.org/casestudy/4116262/clique-hotels-resorts-chooses-revinate-to-power-guest-communication-and-drive-revenue"
+  },
+  {
+   "name": "Pacific Hospitality Group (Marketing, Ivy and Guest Feedback)",
+   "source": "https://hospitalitynet.org/news/4122704.html"
+  },
+  {
+   "name": "Northview Hotel Group",
+   "source": "https://www.revinate.com/success-stories/"
+  },
+  {
+   "name": "Rosemead House",
+   "source": "https://www.hospitalitynet.org/casestudy/4135310/how-rosemead-house-turns-guest-data-into-more-revenue"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2021-07-27",
+   "text": "Revinate and NAVIS, a reservation sales platform, combined under private equity owner Serent Capital.",
+   "source": "https://www.businesswire.com/news/home/20210727005864/en"
+  },
+  {
+   "date": "2026-04-02",
+   "text": "Named Frank Trampert Chief Revenue Officer.",
+   "source": "https://www.hospitalitynet.org/news/4131779/revinate-appoints-frank-trampert-as-chief-revenue-officer-to-accelerate-global-growth"
+  },
+  {
+   "date": "2026-06-16",
+   "text": "Introduced Ivy as AI decision intelligence built across the whole Revinate platform.",
+   "source": "https://www.hotel-online.com/tags/revinate"
+  },
+  {
+   "date": "2026-10-14",
+   "text": "Launched Revinate Pathways, Revinate Vault and a new Revinate Chat that answers routine guest questions from data in Vault.",
+   "source": "https://www.hospitalitynet.org/news/4134921/revinate-launches-hospitalitys-first-data-activation-platform"
+  }
+ ],
+ "features": [
+  "In-stay and post-stay guest surveys sent automatically through the PMS integration, customizable and mobile-optimized",
+  "Reputation management that brings reviews from OTAs and review sites together with survey feedback",
+  "Ticketing to assign, track and escalate actions from reviews and surveys",
+  "Survey responses published as reviews on Tripadvisor, Google and other sites",
+  "Guest data platform and email marketing (Revinate Marketing)",
+  "Revinate Ivy AI agent for guest messaging, from the Go Moment acquisition",
+  "Revinate Chat answers routine guest questions using data stored in Revinate Vault (October 2026)",
+  "Reservation sales tools from NAVIS, including automated call scoring"
+ ],
+ "featuresSource": [
+  "https://www.revinate.com/hotel-software/reputation-management/",
+  "https://www.revinate.com/solutions/revinate-guest-feedback/",
+  "https://www.revinate.com/plans-guest-feedback/",
+  "https://www.hospitalitynet.org/news/4134921/revinate-launches-hospitalitys-first-data-activation-platform",
+  "https://www.hospitalitynet.org/news/4132484/how-to-prepare-for-hospitalitys-ai-future-inside-navigate-2026"
+ ],
+ "pricing": {
+  "text": "Guest feedback is sold in plans (Reputation, Surveys and a custom plan; in-stay surveys only on the custom plan); the plans page shows per-property figures for the Reputation plan, but they could not be confirmed as current, so prices come from sales.",
+  "source": "https://www.revinate.com/plans-guest-feedback/",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: revinate.com, hospitalitynet.org and g2.com could not be fetched, so facts come from search-result text of Revinate's own pages, Business Wire and Hospitality Net. A Revinate plans page snippet shows 'Reputation: MRR $125/property, NRR $200/property'; it is unclear whether NRR is a one-time fee and whether the page is current, so it is not quoted. Revinate acquired Go Moment (AI concierge Ivy); the date was not confirmed (Hospitality Net article 4107618). The June 16, 2026 Ivy item comes from a Hotel Online headline only. Revinate Chat's 'up to 80% of routine questions' is a vendor claim, not used. Ownership: Serent Capital backed the 2021 NAVIS combination; no newer ownership change found. Funding '$52M across six rounds' dates from 2021, not used. Case-study revenue figures ($13M, $40M) are vendor-reported, not used. G2 shows 4.3 from only 4 reviews for Revinate Guest Feedback; too few to keep.",
+ "pros": [
+  "Guest feedback, reputation, guest data and marketing in one platform aimed at direct bookings",
+  "Surveys go out automatically through the PMS, and responses can be published as public reviews",
+  "Ticketing for following up on reviews and survey comments",
+  "AI agent (Ivy) and Revinate Chat for routine guest questions"
+ ],
+ "cons": [
+  {
+   "text": "In-stay surveys need a custom plan",
+   "source": "https://www.revinate.com/plans-guest-feedback/"
+  },
+  {
+   "text": "Current prices are not published clearly; a quote is needed",
+   "source": "https://www.revinate.com/plans-guest-feedback/"
+  },
+  {
+   "text": "A broad direct-booking suite; a hotel that only needs reviews and guest messaging may pay for marketing and sales tools it won't use",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "per property; custom quote",
+  "list": [
+   {
+    "name": "Reputation",
+    "price": null,
+    "unit": "per property",
+    "note": "reviews in one place, ticketing"
+   },
+   {
+    "name": "Surveys",
+    "price": null,
+    "unit": "per property",
+    "note": "adds post-stay surveys, PMS integration and Tripadvisor and Google publishing"
+   },
+   {
+    "name": "Custom",
+    "price": null,
+    "unit": null,
+    "note": "adds in-stay surveys"
+   }
+  ],
+  "source": "https://www.revinate.com/plans-guest-feedback/",
+  "checked": "2026-12"
+ }
+}
