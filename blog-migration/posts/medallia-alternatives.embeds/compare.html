@@ -1,0 +1,109 @@
+
+<div id="cmp">
+<style>
+#cmp,#cmp *{box-sizing:border-box;margin:0;padding:0}
+#cmp{font-family:'Poppins',sans-serif;color:#15181E;width:100%}
+#cmp input{position:absolute;opacity:0;pointer-events:none}
+#cmp .tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:#F5EFEC;border:1px solid #E3DCDA;border-radius:999px;padding:4px;margin-bottom:12px}
+#cmp .tabs label{cursor:pointer;font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;color:#353D4D;transition:background .15s,color .15s}
+#t-not:checked~.tabs label[for=t-not],#t-feat:checked~.tabs label[for=t-feat],#t-cons:checked~.tabs label[for=t-cons]{background:#D73E33;color:#fff}
+#t-not:focus-visible~.tabs label[for=t-not],#t-feat:focus-visible~.tabs label[for=t-feat],#t-cons:focus-visible~.tabs label[for=t-cons]{outline:2px solid #15181E;outline-offset:2px}
+#cmp .wrap{border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
+#cmp table{width:100%;border-collapse:collapse;font-size:16px}
+#cmp thead tr{background:#D73E33}
+#cmp th{text-align:left;padding:14px 20px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+#cmp th:first-child{width:56px}
+#cmp td{padding:16px 20px;vertical-align:middle}
+#cmp td.n{font-size:15px;font-weight:600;color:#D73E33}
+#cmp tr.pick td.n{font-weight:700}
+#cmp td.p a{color:#15181E;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+#cmp tr.pick td.p a{font-weight:600}
+#cmp td.p{white-space:nowrap}
+#cmp .badge{background:#D73E33;color:#fff;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-left:8px;vertical-align:middle}
+#cmp td.c{font-size:16px;line-height:1.6;color:#15181E}
+#cmp .v-not,#cmp .v-feat,#cmp .v-cons,#cmp .h-not,#cmp .h-feat,#cmp .h-cons{display:none}
+#t-not:checked~.wrap .v-not,#t-feat:checked~.wrap .v-feat,#t-cons:checked~.wrap .v-cons,#t-not:checked~.wrap .h-not,#t-feat:checked~.wrap .h-feat,#t-cons:checked~.wrap .h-cons{display:inline}
+@media (max-width:640px){#cmp .tabs{border-radius:14px}#cmp .tabs label{padding:6px 10px;font-size:12px}#cmp th,#cmp td{padding:12px 12px}#cmp th:first-child{width:40px}#cmp td.p{white-space:normal}#cmp .badge{display:inline-block;margin:4px 0 0}#cmp td.c{font-size:15px}}
+</style>
+<input type="radio" name="cmp-tab" id="t-not" checked>
+<input type="radio" name="cmp-tab" id="t-feat">
+<input type="radio" name="cmp-tab" id="t-cons">
+<div class="tabs" role="tablist" aria-label="Compare Medallia alternatives"><label for="t-not">Notable for</label><label for="t-feat">Key features</label><label for="t-cons">Watch out for</label></div>
+<div class="wrap">
+<table>
+<thead><tr><th>#</th><th>Platform</th><th><span class="h-not">Notable For</span><span class="h-feat">Key Features</span><span class="h-cons">Watch Out For</span></th></tr></thead>
+<tbody>
+<tr style="background:#FEF2F2;border-bottom:1px solid #FECACA" class="pick">
+<td class="n">01</td>
+<td class="p"><a href="#th-3">Momos</a><span class="badge">Best Pick</span></td>
+<td class="c"><span class="v-not">In-Stay Replies · Recovery Offers · Loyalty Recognition</span><span class="v-feat">Alfie, the service agent · Recovery in the reply · Loyalty members recognized · Issues by property · Rockie, the intelligence agent</span><span class="v-cons">No public prices · Restaurant proof · Systems to confirm</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">02</td>
+<td class="p"><a href="#th-4">Qualtrics</a></td>
+<td class="c"><span class="v-not">Enterprise CX Programs · Experience Agents · Predictive Analytics</span><span class="v-feat">Omnichannel surveys · Reputation management · Location dashboards · Experience Agents · Predictive analytics</span><span class="v-cons">Request Pricing · No trial · Limited reply channels</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">03</td>
+<td class="p"><a href="#th-5">TrustYou</a></td>
+<td class="c"><span class="v-not">Stay-Long Surveys · OTA Messaging · Hotel Focus</span><span class="v-feat">Review management · ResponseAI · Stay-long surveys · AI Agents · Guest data platform</span><span class="v-cons">Quote per property · Separate products · Hotel focus</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">04</td>
+<td class="p"><a href="#th-6">Shiji ReviewPro</a></td>
+<td class="c"><span class="v-not">Chain Scale · Review Benchmarks · Case Routing</span><span class="v-feat">Global Review Index · Review monitoring · Guest surveys · Auto Case Management · AI chatbot</span><span class="v-cons">Priced by module · Heavy for one hotel · Recovery offers unclear</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">05</td>
+<td class="p"><a href="#th-7">Revinate</a></td>
+<td class="c"><span class="v-not">Direct Bookings · Guest Data · PMS Surveys</span><span class="v-feat">PMS-triggered surveys · Reputation · Ticketing · Review publishing · Revinate Marketing</span><span class="v-cons">In-stay surveys on Custom · Prices unclear · Wide suite</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">06</td>
+<td class="p"><a href="#th-8">Reputation</a></td>
+<td class="c"><span class="v-not">Published Prices · Reviews &amp; Listings · AI Search</span><span class="v-feat">Review inbox · Review requests · Surveys · Reputation IQ · AI Reputation Manager</span><span class="v-cons">Surveys on top plan · Ticketing add-on · No free trial</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">07</td>
+<td class="p"><a href="#th-9">Birdeye</a></td>
+<td class="c"><span class="v-not">AI Coworkers · Local Marketing · Regional Reports</span><span class="v-feat">Review management · Agent-written replies · Unified inbox · Insights AI · Search AI</span><span class="v-cons">Quote by deployment · Modules add up · Off-industry agents</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">08</td>
+<td class="p"><a href="#th-10">GuestRevu</a></td>
+<td class="c"><span class="v-not">Free Plan · Hotel Surveys · PMS Connections</span><span class="v-feat">Stay surveys · PMS integrations · AI-drafted replies · Review generation · AI Analytics</span><span class="v-cons">Weak group reporting · Hidden paid prices · No messaging</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">09</td>
+<td class="p"><a href="#th-11">ReviewTrackers</a></td>
+<td class="c"><span class="v-not">Review Dashboards · Unlimited Users · Franchise Permissions</span><span class="v-feat">Review dashboard · Smart Response · AI Auto Responding · Review requests · Experience analysis</span><span class="v-cons">Annual quotes · Analysis on Essential · AI replies to confirm</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">10</td>
+<td class="p"><a href="#th-12">Alchemer Reputation Management</a></td>
+<td class="c"><span class="v-not">Surveys &amp; Reviews · Rule-Based AI Replies · BI Exports</span><span class="v-feat">Review responses · AI Auto-Responder · Pulse Ai: Signals · Listings · Analytics Studio</span><span class="v-cons">No reputation price list · Demo first · No guest messaging</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">11</td>
+<td class="p"><a href="#th-13">SOCi</a></td>
+<td class="c"><span class="v-not">Franchise Scale · Genius Agents · No Seat Fees</span><span class="v-feat">Genius Reviews · Genius Reputation Agent · Listings · Social publishing · Role-based controls</span><span class="v-cons">No prices or trial · Usage caps · Sized for big networks</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">12</td>
+<td class="p"><a href="#th-14">Sprinklr Service</a></td>
+<td class="c"><span class="v-not">Contact Centers · 30+ Channels · Agent Copilot</span><span class="v-feat">One console · AI routing · Agent Copilot · Conversation analytics · Omnichannel surveys</span><span class="v-cons">Quoted after demo · Learning curve and cost · Contact center scale</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">13</td>
+<td class="p"><a href="#th-15">Yext</a></td>
+<td class="c"><span class="v-not">Listings · Search Visibility · Knowledge Graph</span><span class="v-feat">Knowledge Graph · Listings sync · Review monitoring · Review requests · Scout</span><span class="v-cons">Annual pricing · No free tier · Search first</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">14</td>
+<td class="p"><a href="#th-16">SMG</a></td>
+<td class="c"><span class="v-not">Managed Programs · Analysts Included · Store-Level Surveys</span><span class="v-feat">Location-level surveys · Alerts and cases · RatingsTrack · Comment Explorer · Mobile apps</span><span class="v-cons">No published prices · Light on replies · No messaging or listings</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
