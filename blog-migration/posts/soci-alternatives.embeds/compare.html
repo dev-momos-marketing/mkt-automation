@@ -1,0 +1,109 @@
+
+<div id="cmp">
+<style>
+#cmp,#cmp *{box-sizing:border-box;margin:0;padding:0}
+#cmp{font-family:'Poppins',sans-serif;color:#15181E;width:100%}
+#cmp input{position:absolute;opacity:0;pointer-events:none}
+#cmp .tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:#F5EFEC;border:1px solid #E3DCDA;border-radius:999px;padding:4px;margin-bottom:12px}
+#cmp .tabs label{cursor:pointer;font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;color:#353D4D;transition:background .15s,color .15s}
+#t-not:checked~.tabs label[for=t-not],#t-feat:checked~.tabs label[for=t-feat],#t-cons:checked~.tabs label[for=t-cons]{background:#D73E33;color:#fff}
+#t-not:focus-visible~.tabs label[for=t-not],#t-feat:focus-visible~.tabs label[for=t-feat],#t-cons:focus-visible~.tabs label[for=t-cons]{outline:2px solid #15181E;outline-offset:2px}
+#cmp .wrap{border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
+#cmp table{width:100%;border-collapse:collapse;font-size:16px}
+#cmp thead tr{background:#D73E33}
+#cmp th{text-align:left;padding:14px 20px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+#cmp th:first-child{width:56px}
+#cmp td{padding:16px 20px;vertical-align:middle}
+#cmp td.n{font-size:15px;font-weight:600;color:#D73E33}
+#cmp tr.pick td.n{font-weight:700}
+#cmp td.p a{color:#15181E;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+#cmp tr.pick td.p a{font-weight:600}
+#cmp td.p{white-space:nowrap}
+#cmp .badge{background:#D73E33;color:#fff;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-left:8px;vertical-align:middle}
+#cmp td.c{font-size:16px;line-height:1.6;color:#15181E}
+#cmp .v-not,#cmp .v-feat,#cmp .v-cons,#cmp .h-not,#cmp .h-feat,#cmp .h-cons{display:none}
+#t-not:checked~.wrap .v-not,#t-feat:checked~.wrap .v-feat,#t-cons:checked~.wrap .v-cons,#t-not:checked~.wrap .h-not,#t-feat:checked~.wrap .h-feat,#t-cons:checked~.wrap .h-cons{display:inline}
+@media (max-width:640px){#cmp .tabs{border-radius:14px}#cmp .tabs label{padding:6px 10px;font-size:12px}#cmp th,#cmp td{padding:12px 12px}#cmp th:first-child{width:40px}#cmp td.p{white-space:normal}#cmp .badge{display:inline-block;margin:4px 0 0}#cmp td.c{font-size:15px}}
+</style>
+<input type="radio" name="cmp-tab" id="t-not" checked>
+<input type="radio" name="cmp-tab" id="t-feat">
+<input type="radio" name="cmp-tab" id="t-cons">
+<div class="tabs" role="tablist" aria-label="Compare SOCi alternatives"><label for="t-not">Notable for</label><label for="t-feat">Key features</label><label for="t-cons">Watch out for</label></div>
+<div class="wrap">
+<table>
+<thead><tr><th>#</th><th>Platform</th><th><span class="h-not">Notable For</span><span class="h-feat">Key Features</span><span class="h-cons">Watch Out For</span></th></tr></thead>
+<tbody>
+<tr style="background:#FEF2F2;border-bottom:1px solid #FECACA" class="pick">
+<td class="n">01</td>
+<td class="p"><a href="#th-3">Momos</a><span class="badge">Best Pick</span></td>
+<td class="c"><span class="v-not">AI Customer Care · Recovery Offers · Location Insights</span><span class="v-feat">Unified Inbox · Alfie, the service agent · Recovery offers · Rockie, the intelligence agent · AI Review Manager</span><span class="v-cons">No public prices · Guided setup · Restaurant proof so far</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">02</td>
+<td class="p"><a href="#th-4">Birdeye</a></td>
+<td class="c"><span class="v-not">All-In-One Suite · AI Coworkers</span><span class="v-feat">Review agents · Listings · Messaging inbox · Surveys and Insights AI · Search AI</span><span class="v-cons">Quote-only · Similar weight · Industry-specific agents</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">03</td>
+<td class="p"><a href="#th-5">Yext</a></td>
+<td class="c"><span class="v-not">Listings · AI Search Visibility</span><span class="v-feat">Knowledge Graph · Listings sync · Review monitoring · Rule-based AI replies · Scout</span><span class="v-cons">No price list · No free trial · Listings first</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">04</td>
+<td class="p"><a href="#th-6">Uberall</a></td>
+<td class="c"><span class="v-not">Franchise Listings · Local Social</span><span class="v-feat">Listings on 200+ platforms · Review inbox · Local social · Store locator · UB-I agent</span><span class="v-cons">Tailored pricing · AI search extra · Mixed user feedback</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">05</td>
+<td class="p"><a href="#th-7">Reputation</a></td>
+<td class="c"><span class="v-not">Published Per-Location Prices</span><span class="v-feat">Review inbox · Triggered requests · Theme analytics · Reputation IQ · AI Reputation Manager</span><span class="v-cons">Adds up at scale · Add-ons on request · No free trial</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">06</td>
+<td class="p"><a href="#th-8">Alchemer Reputation Management</a></td>
+<td class="c"><span class="v-not">Reviews · Survey Data</span><span class="v-feat">AI Auto-Responder · Pulse Ai · Listings and Local Pages · Competitive Intelligence · Analytics Studio</span><span class="v-cons">Quoted after a demo · Name change · No customer messaging</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">07</td>
+<td class="p"><a href="#th-9">Rio SEO</a></td>
+<td class="c"><span class="v-not">Managed Enterprise Listings</span><span class="v-feat">Managed listings · Local pages · Answer Assist · Review analytics · Local Ratings</span><span class="v-cons">No published prices · Social monitoring only · Little public feedback</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">08</td>
+<td class="p"><a href="#th-10">Synup</a></td>
+<td class="c"><span class="v-not">Three Jobs · Banded Prices</span><span class="v-feat">Listings · Reviews · Social publishing · Rank and AI visibility · Sydekick</span><span class="v-cons">Stops at 50 locations · Agency-leaning · Conflicting price pages</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">09</td>
+<td class="p"><a href="#th-11">Sprout Social</a></td>
+<td class="c"><span class="v-not">Local Social · Shared Inbox</span><span class="v-feat">Smart Inbox · Publishing · Team workflows · Trellis AI · Reviews Reporting</span><span class="v-cons">Per-seat pricing · Reviews from Standard · No listings tools</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">10</td>
+<td class="p"><a href="#th-12">Hootsuite</a></td>
+<td class="c"><span class="v-not">Social Care · Listening</span><span class="v-feat">Publishing calendar · Google reviews in inbox · Profile streams · Talkwalker · Wisdom agent</span><span class="v-cons">Per-user pricing · Review apps needed · Google-only listings</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">11</td>
+<td class="p"><a href="#th-13">GatherUp</a></td>
+<td class="c"><span class="v-not">Feedback · NPS · Review Requests</span><span class="v-feat">Landing page · NPS surveys · AI replies · Toast integration · Review Defense</span><span class="v-cons">Listings extra · No social · New owner</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">12</td>
+<td class="p"><a href="#th-14">BrightLocal</a></td>
+<td class="c"><span class="v-not">Local SEO · Location Bands</span><span class="v-feat">Rank tracking · Citation Builder · Listings · Reputation Manager · AI Insights</span><span class="v-cons">Quote above 100 · Light on reviews · Platform in flux</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">13</td>
+<td class="p"><a href="#th-15">Semrush Local</a></td>
+<td class="c"><span class="v-not">Google Profiles · Low Entry Price</span><span class="v-feat">Profile agent · Review auto-replies · Listings on Pro · Reviews on Pro · Map Rank Tracker</span><span class="v-cons">Pro for listings · Adobe ownership · No surveys or social</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">14</td>
+<td class="p"><a href="#th-16">Pluspoint</a></td>
+<td class="c"><span class="v-not">One Price Per Location</span><span class="v-feat">Four request channels · Review inbox · NPS surveys · Social scheduling · Per-location analytics</span><span class="v-cons">Directory sync extra · Tight allowances · Custom above 30</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
