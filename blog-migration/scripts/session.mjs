@@ -105,5 +105,27 @@ export async function openBlogSession() {
         return retrying("uploading an image", () => framer.uploadImage(image))
     }
 
-    return { read, save, readBack, removeFields, uploadImage, disconnect: () => framer.disconnect().catch(() => {}) }
+    // Publishes the site and deploys it to the custom domain (momos.com). Only the Blog release
+    // workflow calls this. On main with staging on, publish() goes to staging; deploy() then puts
+    // that version on the custom domain once Framer reports it ready.
+    async function publishAndDeploy({ waitMinutes = 15 } = {}) {
+        for (const action of ["publish", "deploy"]) {
+            if (!(await framer.isAllowedTo(action))) throw new Error(`The Framer API key may not ${action}. Use a key from a user who can publish.`)
+        }
+        const { deployment } = await framer.publish()
+        console.log(`Published version ${deployment.id}; waiting for Framer to finish it...`)
+        let current = deployment
+        const until = Date.now() + waitMinutes * 60_000
+        while (current.status === "pending" || current.status === "optimizing") {
+            if (Date.now() > until) throw new Error(`Version ${deployment.id} wasn't ready after ${waitMinutes} minutes; it was not deployed.`)
+            await new Promise(resolve => setTimeout(resolve, 10_000))
+            current = await retrying("checking the version", () => framer.getDeployment(deployment.id))
+        }
+        if (current.status === "failed") throw new Error(`Version ${deployment.id} failed at ${current.failureStage}; it was not deployed.`)
+        const hostnames = await framer.deploy(deployment.id)
+        if (!hostnames.length) throw new Error("Framer deployed to no domain: the project has no custom domain.")
+        return hostnames.map(h => h.hostname)
+    }
+
+    return { read, save, readBack, removeFields, uploadImage, publishAndDeploy, disconnect: () => framer.disconnect().catch(() => {}) }
 }
