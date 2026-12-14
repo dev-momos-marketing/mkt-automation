@@ -66,3 +66,18 @@ test("every posts/<slug>.json describes a new post the Blog collection can take"
         assert.ok(files.includes(file.replace(/\.json$/, ".html")), `${file} has no matching .html`)
     }
 })
+
+test("every image in posts/ has alt text and a Framer or screenshots/ source", async () => {
+    const { access } = await import("node:fs/promises")
+    const dir = new URL("../posts/", import.meta.url)
+    for (const file of (await readdir(dir)).filter(f => f.endsWith(".html"))) {
+        const html = await readFile(new URL(file, dir), "utf8")
+        for (const [tag] of html.matchAll(/<img\b[^>]*>/gi)) {
+            const src = tag.match(/\bsrc="([^"]*)"/)?.[1] ?? ""
+            assert.match(tag, /\balt="[^"]+"/, `${file}: ${tag}`)
+            if (/^https:\/\/framerusercontent\.com\//.test(src)) continue
+            assert.match(src, /^screenshots\/[a-z0-9._-]+\.(jpg|png)$/, `${file}: ${src}`)
+            await access(new URL(`../${src}`, import.meta.url))
+        }
+    }
+})

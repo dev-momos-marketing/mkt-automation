@@ -1,0 +1,83 @@
+<div id="cmp">
+<style>
+#cmp,#cmp *{box-sizing:border-box;margin:0;padding:0}
+#cmp{font-family:'Poppins',sans-serif;color:#15181E;width:100%}
+#cmp input{position:absolute;opacity:0;pointer-events:none}
+#cmp .tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:#F5EFEC;border:1px solid #E3DCDA;border-radius:999px;padding:4px;margin-bottom:12px}
+#cmp .tabs label{cursor:pointer;font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;color:#353D4D;transition:background .15s,color .15s}
+#t-not:checked~.tabs label[for=t-not],#t-feat:checked~.tabs label[for=t-feat],#t-cons:checked~.tabs label[for=t-cons]{background:#D73E33;color:#fff}
+#t-not:focus-visible~.tabs label[for=t-not],#t-feat:focus-visible~.tabs label[for=t-feat],#t-cons:focus-visible~.tabs label[for=t-cons]{outline:2px solid #15181E;outline-offset:2px}
+#cmp .wrap{border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
+#cmp table{width:100%;border-collapse:collapse;font-size:16px}
+#cmp thead tr{background:#D73E33}
+#cmp th{text-align:left;padding:14px 20px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+#cmp th:first-child{width:56px}
+#cmp td{padding:16px 20px;vertical-align:middle}
+#cmp td.n{font-size:15px;font-weight:600;color:#D73E33}
+#cmp tr.pick td.n{font-weight:700}
+#cmp td.p a{color:#15181E;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+#cmp tr.pick td.p a{font-weight:600}
+#cmp td.p{white-space:nowrap}
+#cmp .badge{background:#D73E33;color:#fff;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-left:8px;vertical-align:middle}
+#cmp td.c{font-size:16px;line-height:1.6;color:#15181E}
+#cmp .v-not,#cmp .v-feat,#cmp .v-cons,#cmp .h-not,#cmp .h-feat,#cmp .h-cons{display:none}
+#t-not:checked~.wrap .v-not,#t-feat:checked~.wrap .v-feat,#t-cons:checked~.wrap .v-cons,#t-not:checked~.wrap .h-not,#t-feat:checked~.wrap .h-feat,#t-cons:checked~.wrap .h-cons{display:inline}
+@media (max-width:640px){#cmp .tabs{border-radius:14px}#cmp .tabs label{padding:6px 10px;font-size:12px}#cmp th,#cmp td{padding:12px 12px}#cmp th:first-child{width:40px}#cmp td.p{white-space:normal}#cmp .badge{display:inline-block;margin:4px 0 0}#cmp td.c{font-size:15px}}
+</style>
+<input type="radio" name="cmp-tab" id="t-not" checked>
+<input type="radio" name="cmp-tab" id="t-feat">
+<input type="radio" name="cmp-tab" id="t-cons">
+<div class="tabs" role="tablist" aria-label="Compare Revinate alternatives"><label for="t-not">Notable for</label><label for="t-feat">Key features</label><label for="t-cons">Watch out for</label></div>
+<div class="wrap">
+<table>
+<thead><tr><th>#</th><th>Platform</th><th><span class="h-not">Notable For</span><span class="h-feat">Key Features</span><span class="h-cons">Watch Out For</span></th></tr></thead>
+<tbody>
+<tr style="background:#FEF2F2;border-bottom:1px solid #FECACA" class="pick">
+<td class="n">01</td>
+<td class="p"><a href="#th-3">Momos</a><span class="badge">Best Pick</span></td>
+<td class="c"><span class="v-not">AI Review Replies · Guest Recovery</span><span class="v-feat">Unified Inbox · AI Review Manager · Alfie, the Experience Agent · Review-triggered recovery · Location dashboards</span><span class="v-cons">Built for many locations · Guided setup · Case studies</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">02</td>
+<td class="p"><a href="#th-4">TrustYou</a></td>
+<td class="c"><span class="v-not">Hotel Feedback &amp; AI Analysis</span><span class="v-feat">Review collection · Response AI · Surveys · Benchmarking and dashboards · Enterprise View</span><span class="v-cons">Sentiment accuracy · OTA replies · Late updates</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">03</td>
+<td class="p"><a href="#th-5">Shiji ReviewPro</a></td>
+<td class="c"><span class="v-not">Reputation Benchmarking For Hotels</span><span class="v-feat">Review monitoring · Global Review Index · AI responses · Case management · Corporate and property views</span><span class="v-cons">Surveys · Reports · Integrations</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">04</td>
+<td class="p"><a href="#th-6">GuestRevu</a></td>
+<td class="c"><span class="v-not">Lightweight Hotel Feedback</span><span class="v-feat">Review monitoring · Responses · Surveys · Reports · Group views</span><span class="v-cons">Fewer sites · Hospitality only · Automation detail</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">05</td>
+<td class="p"><a href="#th-7">Customer Alliance</a></td>
+<td class="c"><span class="v-not">PMS Integrations &amp; Hotel Reviews</span><span class="v-feat">Review Stream · AI Reply Assistant · Review distribution · AI Hub · Group filters</span><span class="v-cons">Portal list · Hotel only · Reply automation</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">06</td>
+<td class="p"><a href="#th-8">MARA</a></td>
+<td class="c"><span class="v-not">AI Reply Automation For Hotels</span><span class="v-feat">AI replies · Auto-respond rules · Analytics · AI Research Assistant · Review widgets</span><span class="v-cons">Narrow scope · Hotel only · Review requests</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">07</td>
+<td class="p"><a href="#th-9">Birdeye</a></td>
+<td class="c"><span class="v-not">Multi-Industry Reputation Platform</span><span class="v-feat">Monitoring · Review Response Agent · Review Generation Agent · Competitor comparisons · Surveys and reporting</span><span class="v-cons">Less hotel depth · Learning curve · Sync issues</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">08</td>
+<td class="p"><a href="#th-10">Alchemer Reputation Management</a></td>
+<td class="c"><span class="v-not">Alerts, Routing &amp; Problem Reviews</span><span class="v-feat">Monitoring · Alerts · AI replies · AI Removal Assistant · Benchmarking</span><span class="v-cons">Not hotel-specific · Listings extra · Ownership change</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">09</td>
+<td class="p"><a href="#th-11">Yext</a></td>
+<td class="c"><span class="v-not">Reviews In Search Results</span><span class="v-feat">Monitoring · AI responses · Review requests · Action Center · Reporting</span><span class="v-cons">Not hotel-specific · Broad platform · Best for big networks</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>

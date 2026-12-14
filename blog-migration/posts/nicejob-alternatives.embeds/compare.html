@@ -1,0 +1,78 @@
+<div id="cmp">
+<style>
+#cmp,#cmp *{box-sizing:border-box;margin:0;padding:0}
+#cmp{font-family:'Poppins',sans-serif;color:#15181E;width:100%}
+#cmp input{position:absolute;opacity:0;pointer-events:none}
+#cmp .tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:#F5EFEC;border:1px solid #E3DCDA;border-radius:999px;padding:4px;margin-bottom:12px}
+#cmp .tabs label{cursor:pointer;font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;color:#353D4D;transition:background .15s,color .15s}
+#t-not:checked~.tabs label[for=t-not],#t-feat:checked~.tabs label[for=t-feat],#t-cons:checked~.tabs label[for=t-cons]{background:#D73E33;color:#fff}
+#t-not:focus-visible~.tabs label[for=t-not],#t-feat:focus-visible~.tabs label[for=t-feat],#t-cons:focus-visible~.tabs label[for=t-cons]{outline:2px solid #15181E;outline-offset:2px}
+#cmp .wrap{border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
+#cmp table{width:100%;border-collapse:collapse;font-size:16px}
+#cmp thead tr{background:#D73E33}
+#cmp th{text-align:left;padding:14px 20px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+#cmp th:first-child{width:56px}
+#cmp td{padding:16px 20px;vertical-align:middle}
+#cmp td.n{font-size:15px;font-weight:600;color:#D73E33}
+#cmp tr.pick td.n{font-weight:700}
+#cmp td.p a{color:#15181E;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+#cmp tr.pick td.p a{font-weight:600}
+#cmp td.p{white-space:nowrap}
+#cmp .badge{background:#D73E33;color:#fff;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-left:8px;vertical-align:middle}
+#cmp td.c{font-size:16px;line-height:1.6;color:#15181E}
+#cmp .v-not,#cmp .v-feat,#cmp .v-cons,#cmp .h-not,#cmp .h-feat,#cmp .h-cons{display:none}
+#t-not:checked~.wrap .v-not,#t-feat:checked~.wrap .v-feat,#t-cons:checked~.wrap .v-cons,#t-not:checked~.wrap .h-not,#t-feat:checked~.wrap .h-feat,#t-cons:checked~.wrap .h-cons{display:inline}
+@media (max-width:640px){#cmp .tabs{border-radius:14px}#cmp .tabs label{padding:6px 10px;font-size:12px}#cmp th,#cmp td{padding:12px 12px}#cmp th:first-child{width:40px}#cmp td.p{white-space:normal}#cmp .badge{display:inline-block;margin:4px 0 0}#cmp td.c{font-size:15px}}
+</style>
+<input type="radio" name="cmp-tab" id="t-not" checked>
+<input type="radio" name="cmp-tab" id="t-feat">
+<input type="radio" name="cmp-tab" id="t-cons">
+<div class="tabs" role="tablist" aria-label="Compare NiceJob alternatives"><label for="t-not">Notable for</label><label for="t-feat">Key features</label><label for="t-cons">Watch out for</label></div>
+<div class="wrap">
+<table>
+<thead><tr><th>#</th><th>Platform</th><th><span class="h-not">Notable For</span><span class="h-feat">Key Features</span><span class="h-cons">Watch Out For</span></th></tr></thead>
+<tbody>
+<tr style="background:#FEF2F2;border-bottom:1px solid #FECACA" class="pick">
+<td class="n">01</td>
+<td class="p"><a href="#th-3">Momos</a><span class="badge">Best Pick</span></td>
+<td class="c"><span class="v-not">AI Review Replies · Multi-Location Recovery</span><span class="v-feat">Unified Inbox · Alfie, the Experience Agent · Review-triggered recovery · Location dashboards · Rockie, the Intelligence Agent</span><span class="v-cons">Sized for multi-location brands · Setup time · Light on home services proof</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">02</td>
+<td class="p"><a href="#th-4">Birdeye</a></td>
+<td class="c"><span class="v-not">AI Agents · Home Services Integrations</span><span class="v-feat">Review Response Agent · Review Generation Agent · Ticketing Agent · Competitors AI · Field service integrations</span><span class="v-cons">Learning curve · Lots of features · Choices to make up front</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">03</td>
+<td class="p"><a href="#th-5">Podium</a></td>
+<td class="c"><span class="v-not">Text Review Invites &amp; AI Inbox</span><span class="v-feat">Text review invites · AI Reputation Specialist · All-in-one inbox · Review reporting · Mobile app</span><span class="v-cons">Support and onboarding · Lag at busy times · Multi-location detail</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">04</td>
+<td class="p"><a href="#th-6">Broadly</a></td>
+<td class="c"><span class="v-not">Home Services Reviews &amp; AI Web Chat</span><span class="v-feat">Automated review requests · AI replies with rules · Locations Report · Shared inbox · Google monitoring</span><span class="v-cons">Migration changes · Multiple entities · Auto-reply wording</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">05</td>
+<td class="p"><a href="#th-7">GatherUp</a></td>
+<td class="c"><span class="v-not">Careful AI Replies &amp; Review Screening</span><span class="v-feat">Job-triggered requests · Standard workflows · AI replies with approval · Policy screening · AI insights</span><span class="v-cons">Reporting gaps · Integration wishes · Template limits</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">06</td>
+<td class="p"><a href="#th-8">ServiceTitan Marketing Pro Reputation</a></td>
+<td class="c"><span class="v-not">Technician-Level Review Tracking</span><span class="v-feat">Automatic requests · Review feed · Technician attribution · Reviews by Technician report · Business unit settings</span><span class="v-cons">Yelp replies · ServiceTitan only · AI replies not mentioned</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">07</td>
+<td class="p"><a href="#th-9">Jobber</a></td>
+<td class="c"><span class="v-not">Built-In Google Review Requests</span><span class="v-feat">Automatic Google review requests · Rating trends · New review alerts · AI reply suggestions · Local comparison</span><span class="v-cons">Google-focused · Multi-location not described · Jobber users only</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">08</td>
+<td class="p"><a href="#th-10">Housecall Pro</a></td>
+<td class="c"><span class="v-not">Built-In Review Automation</span><span class="v-feat">Automated requests · AI-personalized messages · Review dashboard · Instant alerts · Employee insight</span><span class="v-cons">Two review sites · AI replies not described · Franchise fit unclear</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>

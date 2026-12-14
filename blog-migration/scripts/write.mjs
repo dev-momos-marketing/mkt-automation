@@ -40,6 +40,19 @@ for (const slug of chosen) {
     newEmbeds.set(slug, new Map(await Promise.all(files.map(async f => [f.replace(/\.html$/, ""), (await readFile(new URL(f, dir), "utf8")).trim()]))))
 }
 
+// Screenshots kept in this repo: an <img src="screenshots/<file>"> is uploaded to Framer when the post
+// is saved, and its src becomes the uploaded image's URL.
+const localImages = new Map()
+for (const [slug, html] of bodies) {
+    for (const m of html.matchAll(/<img\b[^>]*\bsrc="([^"]*)"/gi)) {
+        const src = m[1]
+        if (/^https:\/\/framerusercontent\.com\//.test(src)) continue
+        if (!/^screenshots\/[a-z0-9._-]+\.(jpg|png)$/.test(src)) throw new Error(`${slug}: image "${src}" should be a framerusercontent.com URL or screenshots/<file>.jpg|png.`)
+        await readFile(new URL(`../${src}`, import.meta.url)).catch(() => { throw new Error(`${slug}: no blog-migration/${src}.`) })
+        localImages.set(src, (localImages.get(src) ?? new Set()).add(slug))
+    }
+}
+
 // Every page on the site, from the sitemap (read before connecting to Framer).
 const sitemap = await (await fetch(`${SITE}/sitemap_en.xml`, { headers: { "user-agent": "Mozilla/5.0 momos-blog-migration" } })).text()
 const paths = new Set([...sitemap.matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*?)\/?<\/loc>/gi)].map(m => m[1]))
@@ -51,6 +64,14 @@ try {
     const content = field(FIELD_NAMES.content)
     const embedsField = field(FIELD_NAMES.embeds)
     for (const item of items) if (!item.draft) paths.add(`/blog/${item.slug}`)
+
+    for (const [src, slugs] of localImages) {
+        if (!apply) { say(`Would upload ${src} for ${[...slugs].join(", ")}.`); continue }
+        const bytes = new Uint8Array(await readFile(new URL(`../${src}`, import.meta.url)))
+        const asset = await session.uploadImage({ image: { bytes, mimeType: src.endsWith(".png") ? "image/png" : "image/jpeg" }, name: src.split("/").pop() })
+        for (const slug of slugs) bodies.set(slug, bodies.get(slug).replaceAll(`src="${src}"`, `src="${asset.url}"`))
+        say(`Uploaded ${src}.`)
+    }
 
     const updates = []
     const problems = []
