@@ -1,0 +1,139 @@
+{
+ "name": "Feefo",
+ "website": "https://business.feefo.com/",
+ "oneLiner": "UK-based customer reviews and feedback management platform that collects purchaser-verified product and service reviews, with Location Feedback for branches, surveys and NPS, AI replies and Google Seller Ratings.",
+ "bestFor": "Brands in retail, automotive, finance and insurance, travel and health that want verified reviews from real buyers, Google Seller Ratings and per-branch review collection, mainly in the UK.",
+ "customers": [
+  {
+   "name": "Vauxhall",
+   "source": "https://business.feefo.com/"
+  },
+  {
+   "name": "Euronics",
+   "source": "https://business.feefo.com/"
+  },
+  {
+   "name": "The Perfume Shop",
+   "source": "https://business.feefo.com/"
+  },
+  {
+   "name": "Beko",
+   "source": "https://business.feefo.com/"
+  },
+  {
+   "name": "KIA",
+   "source": "https://business.feefo.com/"
+  },
+  {
+   "name": "Not On The High Street (case study)",
+   "source": "https://business.feefo.com/"
+  },
+  {
+   "name": "EE Store (case study)",
+   "source": "https://business.feefo.com/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-01-20",
+   "text": "Announced its 2026 Trusted Service Award winners, the awards' 12th year, across retail, travel, finance, automotive and more.",
+   "source": "https://business.feefo.com/press-releases/feefo-announces-2026-trusted-service-award-winners-across-retail-travel-finance-automotive-and-more"
+  },
+  {
+   "date": "2026-01",
+   "text": "Published a Gold Standard Manifesto arguing for purchaser-verified feedback as the basis for trust in reviews.",
+   "source": "https://business.feefo.com/press-releases/feefo-launches-gold-standard-manifesto-setting-out-a-new-benchmark-for-trust-in-customer-reviews"
+  },
+  {
+   "date": "2026-03",
+   "text": "Said it welcomed the UK Competition and Markets Authority's sector-wide look at review moderation practices.",
+   "source": "https://business.feefo.com/press-releases/feefo-welcomes-dialogue-with-cma-on-industry-wide-review-standards"
+  }
+ ],
+ "features": [
+  "Product and service reviews, with photo and video reviews, from purchaser-verified customers",
+  "Location Feedback: unique location codes so customers review a specific store or branch, then a prompt to share the verified review on the location's Google Business Profile (Google Maps)",
+  "Tags or branch codes in sales data to attribute reviews to a branch, franchise or staff member, with filtered reports by location",
+  "AI summaries and AI replies",
+  "Google Seller Ratings and rich snippets",
+  "NPS and custom surveys, Campaign Manager and A/B testing (Enhanced plan)",
+  "Feefo Syndication Network, social UGC, AI Insights Suite and multilingual moderation (Plus plan)",
+  "Requests by email, WhatsApp and SMS"
+ ],
+ "featuresSource": [
+  "https://business.feefo.com/",
+  "https://business.feefo.com/features/location-feedback",
+  "https://help.feefo.com/knowledge-base/location-feedback",
+  "https://business.feefo.com/pricing"
+ ],
+ "pricing": {
+  "text": "Published from-prices in GBP, excluding VAT: Essentials from £149 a month (200 email, 50 WhatsApp and 50 SMS requests; product and service reviews, photo and video reviews, AI summaries and replies, Google Seller Ratings); Enhanced from £299 a month (500 email requests, Campaign Manager, NPS and custom surveys, A/B testing, 315+ integrations, a customer success manager); Plus on custom pricing (bespoke collection, multilingual moderation, AI Insights Suite, social UGC, Feefo Syndication Network, 600+ enterprise integrations and API). No free trial is mentioned.",
+  "source": "https://business.feefo.com/pricing",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: pricing page and Location Feedback page fetched directly. The homepage says 'trusted by thousands of brands' and '80+ million real customer reviews', while page titles and press pages say 6,500+ brands; older posts use 6,500+. The homepage says '100% of reviews from verified customers' and '600+ integrations'. Which plan includes Location Feedback is not stated on the pricing page; ask sales. Case-study figures (Coastfields, Sandals, Optimyze, Not On The High Street) are vendor-reported and dropped. G2 rating 4.6 with a review count of 130 to 155 depending on snapshot; G2 blocks direct fetches. Feefo's own Trustpilot profile shows a low TrustScore (1.5 from about 900 reviews) with complaints about review publishing; not used in copy.",
+ "pros": [
+  "Says 100% of its reviews come from verified customers",
+  "Location Feedback ties each review to a store or branch and prompts the customer to share it on Google Maps",
+  "Branch codes and tags attribute reviews to a franchise or staff member",
+  "Published from-prices for the Essentials and Enhanced plans",
+  "Google Seller Ratings and AI replies included from the entry plan",
+  "4.6/5 on G2"
+ ],
+ "cons": [
+  {
+   "text": "Prices are in GBP and exclude VAT; the Plus plan, with syndication and 600+ integrations, is custom-priced",
+   "source": "https://business.feefo.com/pricing"
+  },
+  {
+   "text": "Request volumes are capped by plan (200 email requests a month on Essentials, 500 on Enhanced)",
+   "source": "https://business.feefo.com/pricing"
+  },
+  {
+   "text": "NPS and custom surveys start on the Enhanced plan",
+   "source": "https://business.feefo.com/pricing"
+  },
+  {
+   "text": "Built around reviews Feefo collects itself; it prompts customers to share on Google but is not a full inbox for the Google, Yelp and Facebook reviews each location already gets",
+   "source": "https://business.feefo.com/features/location-feedback"
+  },
+  {
+   "text": "Some G2 reviewers find reporting hard, especially with complex brand hierarchies",
+   "source": "https://www.g2.com/products/feefo/reviews"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "monthly, GBP, excluding VAT",
+  "list": [
+   {
+    "name": "Essentials",
+    "price": "from £149",
+    "unit": "per month + VAT",
+    "note": "200 email, 50 WhatsApp and 50 SMS requests; AI summaries and replies; Google Seller Ratings"
+   },
+   {
+    "name": "Enhanced",
+    "price": "from £299",
+    "unit": "per month + VAT",
+    "note": "500 email requests; NPS and custom surveys; 315+ integrations; customer success manager"
+   },
+   {
+    "name": "Plus",
+    "price": null,
+    "unit": null,
+    "note": "custom; syndication network, AI Insights Suite, 600+ integrations and API"
+   }
+  ],
+  "source": "https://business.feefo.com/pricing",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.6",
+  "reviews": 155,
+  "source": "https://www.g2.com/products/feefo/reviews",
+  "checked": "2026-12"
+ }
+}

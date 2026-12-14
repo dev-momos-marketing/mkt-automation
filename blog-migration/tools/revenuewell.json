@@ -1,0 +1,87 @@
+{
+ "name": "RevenueWell",
+ "website": "https://www.revenuewell.com/",
+ "oneLiner": "Dental practice growth software and marketing agency: its Practice Growth Platform (December 2026) combines appointment reminders, recall and reactivation, review requests and replies, online scheduling, campaigns, a unified inbox and payments, synced with the practice management system, with AI Receptionist, insurance verification, phones and marketing services as add-ons.",
+ "bestFor": "Dental practices and multi-location dental groups that want reviews, reminders, recall and patient messaging in one dental-specific system, with marketing services available from the same vendor.",
+ "customers": [
+  {
+   "name": "Archstone Oral and Facial Surgery (testimonial on SEO services)",
+   "source": "https://www.revenuewell.com/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-04-16",
+   "text": "Launched a standalone AI Receptionist that handles patient calls, scheduling, rescheduling and common questions by phone, SMS and website chat, 24 hours a day; practices don't need other RevenueWell products to use it.",
+   "source": "https://www.revenuewell.com/article/revenuewell-launches-standalone-ai-receptionist-to-deliver-always-on-front-desk-coverage-for-dental-practices"
+  },
+  {
+   "date": "2026-12-11",
+   "text": "Launched the Practice Growth Platform, which opens each day with a ranked list of what needs attention (unconfirmed visits, no-shows, unaccepted treatment, recall), with an Action Center, unified inbox, tasks and reports. RevenueWell says it serves more than 11,200 dental practices.",
+   "source": "https://www.revenuewell.com/article/revenuewell-launches-the-practice-growth-platform-built-around-how-dental-front-desks-actually-work"
+  }
+ ],
+ "features": [
+  "Reputation and review management: request, monitor and respond to patient reviews across Google and Meta (Facebook)",
+  "Automatic review collection: patients get a text or email after the appointment asking them to rate the visit; depending on settings, they're asked for a quick survey or an online review",
+  "Automated appointment reminders and confirmations by text and email, patient recall and reactivation",
+  "Action Center worklists for unconfirmed visits, no-shows, unaccepted treatment and recall",
+  "Unified inbox: one thread per patient for texts, calls, voicemails and AI Receptionist conversations, with suggested replies",
+  "Online scheduling, campaigns, reporting, online payments, a patient portal (ReadyVisit) and a wait-list feature (Fill the chair)",
+  "Add-ons: AI Receptionist, AI Insurance Verification, online forms, phones and marketing services (websites, SEO, ads, social)",
+  "Integrations with Eaglesoft, Dentrix, Dentrix Ascend and Open Dental"
+ ],
+ "featuresSource": [
+  "https://www.revenuewell.com/plans",
+  "https://www.revenuewell.com/features-reputation-management",
+  "https://www.revenuewell.com/integrations",
+  "https://www.revenuewell.com/article/revenuewell-launches-the-practice-growth-platform-built-around-how-dental-front-desks-actually-work"
+ ],
+ "pricing": {
+  "text": "No published prices. The Practice Growth Platform is required for software add-ons, then bundles or individual services are added a la carte; you talk to the team for a package. The homepage says monthly and annual contracts and free trials are available.",
+  "source": "https://www.revenuewell.com/plans",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: facts read from revenuewell.com with curl (homepage, plans, reputation management, HIPAA compliance, integrations, news articles). HIPAA wording is RevenueWell's own: its HIPAA page says 'RevenueWell acts as your Business Associate, and your office is the Covered Entity', and that data goes to a HIPAA, HITECH and PCI-compliant hosting facility. The reputation page says patients may be asked for a survey or a review depending on settings; whether every patient can still reach a review site was not confirmed. The reputation page also describes RevenueWell's own Patient Connect 365 review microsite. Dropped vendor stats: '$73,000 average annual revenue increase', '4 out of 5 consumers trust online reviews'. '11,200 dental practices' is RevenueWell's own count. No published DSO customer list or G2 rating checked. Ownership not researched.",
+ "pros": [
+  "Built only for dental practices, with reminders, recall, reviews and messaging in one platform",
+  "Integrations with Eaglesoft, Dentrix, Dentrix Ascend and Open Dental",
+  "RevenueWell's HIPAA page says it acts as the practice's business associate",
+  "Action Center turns unconfirmed visits, no-shows and recall into worklists",
+  "AI Receptionist and marketing services available from the same vendor",
+  "Monthly and annual contracts and free trials available"
+ ],
+ "cons": [
+  {
+   "text": "No published prices; packages are built with sales",
+   "source": "https://www.revenuewell.com/plans"
+  },
+  {
+   "text": "Review management covers Google and Meta (Facebook); other review sites aren't named",
+   "source": "https://www.revenuewell.com/plans"
+  },
+  {
+   "text": "Depending on settings, patients may get a survey instead of a review request, so check the setup against Google's policy on review gating",
+   "source": "https://www.revenuewell.com/features-reputation-management"
+  },
+  {
+   "text": "AI Receptionist, insurance verification, forms and phones are paid add-ons",
+   "source": "https://www.revenuewell.com/plans"
+  },
+  {
+   "text": "Dental only, so a group with medical or other brands would need another tool",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": "Free trials available",
+  "billing": "monthly and annual contracts",
+  "list": [
+   {"name": "Practice Growth Platform", "price": null, "unit": "quote", "note": "required base; reminders, recall, reviews, scheduling, campaigns, inbox, payments"},
+   {"name": "Add-ons and bundles", "price": null, "unit": "quote", "note": "AI Receptionist, AI Insurance Verification, forms, phone, marketing services"}
+  ],
+  "source": "https://www.revenuewell.com/plans",
+  "checked": "2026-12"
+ }
+}
