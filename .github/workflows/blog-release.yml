@@ -1,0 +1,55 @@
+# Blog release: once a day, takes the next post in blog-migration/release-queue.json out of Draft
+# and sets its Publish date to today. The post goes live at the next publish in Framer, which a
+# person does. Never publishes. Run by hand for a dry run first.
+name: Blog release
+
+on:
+  schedule:
+    # 13:07 UTC: 8:07 in New York in winter, 9:07 in summer.
+    - cron: "7 13 * * *"
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Take the next post out of Draft (leave unticked for a dry run)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blog-framer-writes
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: blog-migration
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      FRAMER_PROJECT_URL: ${{ vars.FRAMER_PROJECT_URL || secrets.FRAMER_PROJECT_URL || 'https://framer.com/projects/Momos-Website-2025--g23b4Eds5wkUvpvpnYbL-8Quzu' }}
+      FRAMER_API_KEY: ${{ secrets.FRAMER_API_KEY }}
+      BLOG_COLLECTION: ${{ vars.BLOG_COLLECTION }}
+      APPLY: ${{ (github.event_name == 'schedule' || inputs.apply) && '--apply' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: blog-migration/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Take the next post out of Draft
+        run: |
+          set -o pipefail
+          if [ -z "$FRAMER_API_KEY" ]; then
+            echo "::error::Add the FRAMER_API_KEY repository secret. See blog-migration/README.md."
+            exit 1
+          fi
+          status=0
+          npm run -s release -- $APPLY 2>&1 | tee release.log || status=$?
+          { echo "## Blog release (${APPLY:+applied}${APPLY:-dry run})"; echo; sed 's/^/- /' release.log; } >> "$GITHUB_STEP_SUMMARY"
+          exit $status

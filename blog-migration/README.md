@@ -276,3 +276,9 @@ The migration is done: each post's Embeds field now holds its embeds' code, and 
 Every script that saves posts keeps each post's **Draft** setting (`scripts/drafts.mjs`). Framer treats a saved post with no Draft setting as published, so before this fix a save that only changed a field also turned Draft off. After saving, the run stops if any post's Draft setting changed.
 
 To turn Draft back on: **Actions → Blog drafts → Run workflow**, with the post slugs. Leave **apply** unticked first to see which posts would change. Tick **apply** to turn Draft on. Nothing else on the post changes, and it never publishes.
+
+## Daily release
+
+The **Blog release** workflow runs every day at 13:07 UTC (8:07 in New York in winter). It takes the next post in `release-queue.json` out of Draft and sets its Publish date to today. Posts already out of Draft are skipped, and it does nothing if a queued post already left Draft that day, so running it twice is safe. To change the order, edit `release-queue.json`.
+
+It never publishes. The post goes live when a person publishes the site in Framer. Run it by hand with "apply" unticked for a dry run.
