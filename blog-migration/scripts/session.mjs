@@ -1,5 +1,6 @@
 // A connection to the Framer project that survives Framer's session closing, which it does on long
 // runs, after big reads and on messages that are too big. Used by the scripts that write posts.
+import { draftChanged, keepDraft } from "./drafts.mjs"
 import { COLLECTION, batchesBySize, openProject } from "./lib.mjs"
 
 const BATCH = 20
@@ -55,7 +56,11 @@ export async function openBlogSession() {
     // Saves posts in batches small enough for Framer. If Framer still closes the connection, it
     // reconnects and tries again with the batch split in half, down to one post; a single post that
     // keeps failing stops the run with its name. Saving a post again is harmless.
-    async function save(updates) {
+    // Each post keeps its Draft setting unless the update sets one (see drafts.mjs), and the run
+    // stops if a saved post's Draft setting isn't the one asked for.
+    async function save(changes) {
+        const items = await retrying("reading the posts", async () => (await collection()).getItems())
+        const updates = keepDraft(changes, items)
         let saved = 0
         const pending = batchesBySize(updates, MAX_BATCH_BYTES, BATCH)
         let failures = 0
@@ -78,6 +83,9 @@ export async function openBlogSession() {
                 await reconnect(failures)
             }
         }
+        const after = await readBack()
+        const wrong = draftChanged(updates, after)
+        if (wrong.length) throw new Error(`Saved, but the Draft setting changed on ${wrong.map(u => names.get(u.id) ?? u.id).join(", ")}. Check those posts in Framer.`)
     }
 
     // The posts as saved now, by id.
