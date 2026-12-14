@@ -1,0 +1,55 @@
+# Blog drafts: turns Draft on for the named posts, so they stay off the site at the next publish.
+# Nothing else on the post changes. A dry run unless "apply" is ticked. Never publishes.
+name: Blog drafts
+
+on:
+  workflow_dispatch:
+    inputs:
+      posts:
+        description: Post slugs, separated by commas
+        type: string
+        required: true
+      apply:
+        description: Turn Draft on (leave unticked for a dry run)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blog-framer-writes
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: blog-migration
+
+jobs:
+  drafts:
+    runs-on: ubuntu-latest
+    env:
+      FRAMER_PROJECT_URL: ${{ vars.FRAMER_PROJECT_URL || secrets.FRAMER_PROJECT_URL || 'https://framer.com/projects/Momos-Website-2025--g23b4Eds5wkUvpvpnYbL-8Quzu' }}
+      FRAMER_API_KEY: ${{ secrets.FRAMER_API_KEY }}
+      BLOG_COLLECTION: ${{ vars.BLOG_COLLECTION }}
+      POSTS: ${{ inputs.posts }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: blog-migration/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Turn Draft on
+        run: |
+          set -o pipefail
+          if [ -z "$FRAMER_API_KEY" ]; then
+            echo "::error::Add the FRAMER_API_KEY repository secret. See blog-migration/README.md."
+            exit 1
+          fi
+          status=0
+          npm run -s drafts -- --posts "$(echo "$POSTS" | tr -d ' ')" ${{ inputs.apply && '--apply' || '' }} 2>&1 | tee drafts.log || status=$?
+          { echo "## Blog drafts (${{ inputs.apply && 'applied' || 'dry run' }})"; echo; sed 's/^/- /' drafts.log; } >> "$GITHUB_STEP_SUMMARY"
+          exit $status

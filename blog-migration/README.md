@@ -270,3 +270,9 @@ Every review has the same shape: an intro that opens with the tool's name linked
 ## After publishing
 
 The migration is done: each post's Embeds field now holds its embeds' code, and is the copy to edit. `npm run embeds` and `npm run migrate` read the old template from the live site, so they stop working once the old Section frames are deleted from it.
+
+## Drafts
+
+Every script that saves posts keeps each post's **Draft** setting (`scripts/drafts.mjs`). Framer treats a saved post with no Draft setting as published, so before this fix a save that only changed a field also turned Draft off. After saving, the run stops if any post's Draft setting changed.
+
+To turn Draft back on: **Actions → Blog drafts → Run workflow**, with the post slugs. Leave **apply** unticked first to see which posts would change. Tick **apply** to turn Draft on. Nothing else on the post changes, and it never publishes.

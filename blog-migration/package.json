@@ -22,7 +22,8 @@
     "reviews": "node scripts/update-reviews.mjs",
     "test": "node --test test/*.test.mjs",
     "banners": "node scripts/add-banners.mjs",
-    "featured-images": "node scripts/add-featured-images.mjs"
+    "featured-images": "node scripts/add-featured-images.mjs",
+    "drafts": "node scripts/set-drafts.mjs"
   },
   "dependencies": {
     "acorn": "^8.14.0",
