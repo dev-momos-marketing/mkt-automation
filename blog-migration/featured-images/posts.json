@@ -34,5 +34,12 @@
   { "slug": "birdeye-alternatives-for-convenience-stores", "tool": "birdeye", "industry": "convenience-stores", "alt": "Birdeye alternatives for convenience stores" },
   { "slug": "birdeye-alternatives-for-grocery", "tool": "birdeye", "industry": "grocery", "alt": "Birdeye alternatives for grocery" },
   { "slug": "birdeye-alternatives-for-car-washes", "tool": "birdeye", "industry": "car-washes", "alt": "Birdeye alternatives for car washes" },
-  { "slug": "birdeye-alternatives-for-gyms", "tool": "birdeye", "industry": "gyms", "alt": "Birdeye alternatives for gyms" }
+  { "slug": "birdeye-alternatives-for-gyms", "tool": "birdeye", "industry": "gyms", "alt": "Birdeye alternatives for gyms" },
+  { "slug": "bikky-alternatives", "tool": "bikky", "alt": "Bikky alternatives" },
+  { "slug": "malou-alternatives", "tool": "malou", "alt": "Malou alternatives" },
+  { "slug": "marqii-alternatives", "tool": "marqii", "alt": "Marqii alternatives" },
+  { "slug": "ovation-alternatives", "tool": "ovation", "alt": "Ovation alternatives" },
+  { "slug": "sevenrooms-alternatives", "tool": "sevenrooms", "alt": "SevenRooms alternatives" },
+  { "slug": "superorder-alternatives", "tool": "superorder", "alt": "Superorder alternatives" },
+  { "slug": "tattle-alternatives", "tool": "tattle", "alt": "Tattle alternatives" }
 ]
