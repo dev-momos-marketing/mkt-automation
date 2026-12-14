@@ -1,6 +1,7 @@
-# Blog release: once a day, takes the next post in blog-migration/release-queue.json out of Draft
-# and sets its Publish date to today. The post goes live at the next publish in Framer, which a
-# person does. Never publishes. Run by hand for a dry run first.
+# Blog release: once a day, takes the next post in blog-migration/release-queue.json out of Draft,
+# sets its Publish date to today, then publishes the site and deploys it to momos.com so the post
+# goes live. The deploy also puts live any other unpublished edits in Framer. This is the only
+# workflow that publishes. Run by hand with "apply" unticked for a dry run.
 name: Blog release
 
 on:
@@ -13,6 +14,10 @@ on:
         description: Take the next post out of Draft (leave unticked for a dry run)
         type: boolean
         default: false
+      publish:
+        description: Then publish the site and deploy it to momos.com
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -28,11 +33,13 @@ defaults:
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       FRAMER_PROJECT_URL: ${{ vars.FRAMER_PROJECT_URL || secrets.FRAMER_PROJECT_URL || 'https://framer.com/projects/Momos-Website-2025--g23b4Eds5wkUvpvpnYbL-8Quzu' }}
       FRAMER_API_KEY: ${{ secrets.FRAMER_API_KEY }}
       BLOG_COLLECTION: ${{ vars.BLOG_COLLECTION }}
       APPLY: ${{ (github.event_name == 'schedule' || inputs.apply) && '--apply' || '' }}
+      PUBLISH: ${{ (github.event_name == 'schedule' || inputs.publish) && '--publish' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -50,6 +57,6 @@ jobs:
             exit 1
           fi
           status=0
-          npm run -s release -- $APPLY 2>&1 | tee release.log || status=$?
+          npm run -s release -- $APPLY $PUBLISH 2>&1 | tee release.log || status=$?
           { echo "## Blog release (${APPLY:+applied}${APPLY:-dry run})"; echo; sed 's/^/- /' release.log; } >> "$GITHUB_STEP_SUMMARY"
           exit $status

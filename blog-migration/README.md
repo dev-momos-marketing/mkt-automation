@@ -14,7 +14,7 @@ Moving every momos.com blog post from the template's fixed blocks (`Section Titl
 | 6 | Migrate the rest | **Blog migrate** with `all` |
 | 7 | Delete the old Section blocks, the 140 Embed layers and the old fields: **this is what makes pages light** | by hand in Framer |
 
-The scripts never publish and never delete. A person does both in Framer.
+The scripts never delete, and only the daily Blog release workflow publishes (see Daily release). A person does the rest in Framer.
 
 ## Step 1: inventory
 
@@ -279,6 +279,6 @@ To turn Draft back on: **Actions → Blog drafts → Run workflow**, with the po
 
 ## Daily release
 
-The **Blog release** workflow runs every day at 13:07 UTC (8:07 in New York in winter). It takes the next post in `release-queue.json` out of Draft and sets its Publish date to today. Posts already out of Draft are skipped, and it does nothing if a queued post already left Draft that day, so running it twice is safe. To change the order, edit `release-queue.json`.
+The **Blog release** workflow runs every day at 13:07 UTC (8:07 in New York in winter). It takes the next post in `release-queue.json` out of Draft, sets its Publish date to today, then publishes the site and deploys it to momos.com, so the post goes live. Posts already out of Draft are skipped. If a queued post already left Draft that day, it only publishes again, so running it twice is safe. To change the order, edit `release-queue.json`.
 
-It never publishes. The post goes live when a person publishes the site in Framer. Run it by hand with "apply" unticked for a dry run.
+The deploy also puts live any other unpublished edits in Framer at that time. It is the only workflow that publishes. Run it by hand with "apply" unticked for a dry run; untick "publish" to only take the post out of Draft.
