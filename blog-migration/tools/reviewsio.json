@@ -1,0 +1,147 @@
+{
+ "name": "REVIEWS.io",
+ "website": "https://www.reviews.io/",
+ "oneLiner": "Ecommerce review platform for online brands that collects verified company and product reviews, photos and videos, shows them on site and in Google Seller Ratings, and adds in-store review collection for physical stores; owned by Clearer.io (formerly AppHub) since 2022.",
+ "bestFor": "Ecommerce and direct-to-consumer brands, often on Shopify, that sell mostly online and may also run a few stores or pop-ups, and want published monthly prices.",
+ "customers": [
+  {
+   "name": "Oliver Bonas",
+   "source": "https://www.reviews.io/"
+  },
+  {
+   "name": "Denman",
+   "source": "https://www.reviews.io/"
+  },
+  {
+   "name": "BOXRAW",
+   "source": "https://www.reviews.io/"
+  },
+  {
+   "name": "Hunter & Gather",
+   "source": "https://www.reviews.io/"
+  },
+  {
+   "name": "Twinings",
+   "source": "https://www.reviews.io/"
+  },
+  {
+   "name": "Vuori",
+   "source": "https://www.reviews.io/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2022-11",
+   "text": "AppHub acquired REVIEWS.io.",
+   "source": "https://www.businesswire.com/news/home/20221122005326/en/AppHub-Acquires-REVIEWS.io-to-Enhance-its-Best-in-Class-Software-Solution-for-Ecommerce-Merchants"
+  },
+  {
+   "date": "2024-10-28",
+   "text": "AppHub rebranded as Clearer.io; REVIEWS.io kept its name as part of Clearer.io.",
+   "source": "https://prnewswire.com/news-releases/apphub-rebrands-as-clearerio-to-revolutionize-product-discovery-in-ecommerce-302287935.html"
+  }
+ ],
+ "features": [
+  "Company and product reviews, with photo and video collection and 15+ on-site display widgets",
+  "Google Seller Ratings and rich snippets (from the Start-Up plan)",
+  "In-store review collection through an in-store app link or QR code, with a separate link per branch (Grow or Plus plan)",
+  "Branch review ratings: track and compare the performance of multiple stores",
+  "Collect reviews on Google and other third-party platforms; review importing",
+  "AI review summary and competitor analysis (Grow); AI review replies and multi-language translation (Plus)",
+  "Syndication, including Bazaarvoice syndication (Plus)",
+  "Integrations with Shopify, BigCommerce, Magento, WooCommerce, Klaviyo, Gorgias and more"
+ ],
+ "featuresSource": [
+  "https://www.reviews.io/",
+  "https://www.reviews.io/front/pricingplans",
+  "https://www.reviews.io/front/local-reviews",
+  "https://support.reviews.io/en/articles/9185048-in-store-review-app"
+ ],
+ "pricing": {
+  "text": "Published monthly plans: Free (25 review invites a month), Essentials $29 (300 invites), Start-Up $99 (1,500 invites, 100 SMS), Grow $299 (5,000 invites), Plus $499 (10,000 invites), and Enterprise by demo. Annual billing saves 20%. A 14-day free trial covers Essentials, Start-Up and Grow; Plus is by demo.",
+  "source": "https://www.reviews.io/front/pricingplans",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: homepage, pricing page, local reviews page and help article fetched directly. The pricing page labels plan cards AUD but a footnote says prices are in USD; USD used. The homepage says 'thousands of merchants' with no exact count. Case-study figures (Okanui +230% revenue, Oliver Bonas +123% turnover) are vendor-reported and dropped. A REVIEWS.io page about showing reviews in physical stores (shelf labels, screens) describes ideas being explored, not shipped; not used. G2 rating 4.8 (522 to 648 reviews depending on snapshot); G2 blocks direct fetches. Older posts mention G2 and Capterra reviewers reporting slow support and an error when moving reviews from the company feed to a product.",
+ "pros": [
+  "Published monthly prices, a free plan and a 14-day free trial",
+  "Strong for online sales: product reviews, Google Seller Ratings and many ecommerce integrations",
+  "In-store collection with a separate link or QR code for each branch",
+  "Store comparison through branch review ratings",
+  "4.8/5 on G2"
+ ],
+ "cons": [
+  {
+   "text": "AI review replies and syndication are only on the $499-a-month Plus plan",
+   "source": "https://www.reviews.io/front/pricingplans"
+  },
+  {
+   "text": "In-store review collection needs the Grow or Plus plan",
+   "source": "https://support.reviews.io/en/articles/9185048-in-store-review-app"
+  },
+  {
+   "text": "Built for ecommerce; local review tools are a smaller part of the product",
+   "source": "https://www.reviews.io/"
+  },
+  {
+   "text": "Plans cap monthly review invites, from 300 on Essentials to 10,000 on Plus",
+   "source": "https://www.reviews.io/front/pricingplans"
+  },
+  {
+   "text": "Some G2 reviewers mention slow or inconsistent support",
+   "source": "https://www.g2.com/products/reviews-io/reviews"
+  }
+ ],
+ "plans": {
+  "trial": "14-day free trial on Essentials, Start-Up and Grow; free plan with 25 invites a month",
+  "billing": "monthly; annual billing saves 20%",
+  "list": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "unit": "per month",
+    "note": "25 review invites a month"
+   },
+   {
+    "name": "Essentials",
+    "price": "$29",
+    "unit": "per month",
+    "note": "300 invites; product and company reviews, widgets"
+   },
+   {
+    "name": "Start-Up",
+    "price": "$99",
+    "unit": "per month",
+    "note": "1,500 invites, 100 SMS; Google Seller Ratings, third-party review collection, Klaviyo"
+   },
+   {
+    "name": "Grow",
+    "price": "$299",
+    "unit": "per month",
+    "note": "5,000 invites; reputation manager, AI review summary, competitor analysis; in-store collection"
+   },
+   {
+    "name": "Plus",
+    "price": "$499",
+    "unit": "per month",
+    "note": "10,000 invites; AI review replies, translation, Bazaarvoice syndication, API"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "unit": null,
+    "note": "book a demo"
+   }
+  ],
+  "source": "https://www.reviews.io/front/pricingplans",
+  "checked": "2026-12"
+ },
+ "rating": {
+  "site": "G2",
+  "score": "4.8",
+  "reviews": 648,
+  "source": "https://www.g2.com/products/reviews-io",
+  "checked": "2026-12"
+ }
+}

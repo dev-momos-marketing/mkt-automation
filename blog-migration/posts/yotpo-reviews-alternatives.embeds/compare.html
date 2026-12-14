@@ -1,0 +1,98 @@
+<div id="cmp">
+<style>
+#cmp,#cmp *{box-sizing:border-box;margin:0;padding:0}
+#cmp{font-family:'Poppins',sans-serif;color:#15181E;width:100%}
+#cmp input{position:absolute;opacity:0;pointer-events:none}
+#cmp .tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:#F5EFEC;border:1px solid #E3DCDA;border-radius:999px;padding:4px;margin-bottom:12px}
+#cmp .tabs label{cursor:pointer;font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;color:#353D4D;transition:background .15s,color .15s}
+#t-not:checked~.tabs label[for=t-not],#t-feat:checked~.tabs label[for=t-feat],#t-cons:checked~.tabs label[for=t-cons]{background:#D73E33;color:#fff}
+#t-not:focus-visible~.tabs label[for=t-not],#t-feat:focus-visible~.tabs label[for=t-feat],#t-cons:focus-visible~.tabs label[for=t-cons]{outline:2px solid #15181E;outline-offset:2px}
+#cmp .wrap{border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
+#cmp table{width:100%;border-collapse:collapse;font-size:16px}
+#cmp thead tr{background:#D73E33}
+#cmp th{text-align:left;padding:14px 20px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+#cmp th:first-child{width:56px}
+#cmp td{padding:16px 20px;vertical-align:middle}
+#cmp td.n{font-size:15px;font-weight:600;color:#D73E33}
+#cmp tr.pick td.n{font-weight:700}
+#cmp td.p a{color:#15181E;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+#cmp tr.pick td.p a{font-weight:600}
+#cmp td.p{white-space:nowrap}
+#cmp .badge{background:#D73E33;color:#fff;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-left:8px;vertical-align:middle}
+#cmp td.c{font-size:16px;line-height:1.6;color:#15181E}
+#cmp .v-not,#cmp .v-feat,#cmp .v-cons,#cmp .h-not,#cmp .h-feat,#cmp .h-cons{display:none}
+#t-not:checked~.wrap .v-not,#t-feat:checked~.wrap .v-feat,#t-cons:checked~.wrap .v-cons,#t-not:checked~.wrap .h-not,#t-feat:checked~.wrap .h-feat,#t-cons:checked~.wrap .h-cons{display:inline}
+@media (max-width:640px){#cmp .tabs{border-radius:14px}#cmp .tabs label{padding:6px 10px;font-size:12px}#cmp th,#cmp td{padding:12px 12px}#cmp th:first-child{width:40px}#cmp td.p{white-space:normal}#cmp .badge{display:inline-block;margin:4px 0 0}#cmp td.c{font-size:15px}}
+</style>
+<input type="radio" name="cmp-tab" id="t-not" checked>
+<input type="radio" name="cmp-tab" id="t-feat">
+<input type="radio" name="cmp-tab" id="t-cons">
+<div class="tabs" role="tablist" aria-label="Compare Yotpo Reviews alternatives"><label for="t-not">Notable for</label><label for="t-feat">Key features</label><label for="t-cons">Watch out for</label></div>
+<div class="wrap">
+<table>
+<thead><tr><th>#</th><th>Platform</th><th><span class="h-not">Notable For</span><span class="h-feat">Key Features</span><span class="h-cons">Watch Out For</span></th></tr></thead>
+<tbody>
+<tr style="background:#FEF2F2;border-bottom:1px solid #FECACA" class="pick">
+<td class="n">01</td>
+<td class="p"><a href="#th-3">Momos</a><span class="badge">Best Pick</span></td>
+<td class="c"><span class="v-not">AI Review Replies · Multi-Location Recovery</span><span class="v-feat">Unified Inbox · Alfie, the Experience Agent · Review-triggered recovery · Location dashboards · Rockie, the Intelligence Agent</span><span class="v-cons">Built for many locations · Setup time · Restaurant-heavy case studies</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">02</td>
+<td class="p"><a href="#th-4">Birdeye</a></td>
+<td class="c"><span class="v-not">AI Review Agents &amp; POS Integrations</span><span class="v-feat">Review Response Agent · Review Generation Agent · Ticketing Agent · Competitors AI · Reputation Score</span><span class="v-cons">Learning curve · Lots of features · Product reviews not covered</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">03</td>
+<td class="p"><a href="#th-5">Reputation</a></td>
+<td class="c"><span class="v-not">Enterprise Reporting &amp; Benchmarking</span><span class="v-feat">Review requests · AI-drafted replies · Unified review inbox · Benchmarking · RepScore</span><span class="v-cons">Harder to move around · Occasional glitches · Product reviews not covered</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">04</td>
+<td class="p"><a href="#th-6">Yext</a></td>
+<td class="c"><span class="v-not">Listings &amp; Reviews in One Place</span><span class="v-feat">Review monitoring · Review generation · AI responses · Action Center · Scout by Yext app</span><span class="v-cons">Reporting flexibility · Setup effort · Resend wait</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">05</td>
+<td class="p"><a href="#th-7">Alchemer Reputation Management</a></td>
+<td class="c"><span class="v-not">Reviews &amp; Surveys · Fake Review Removal</span><span class="v-feat">Review monitoring · AI Auto Responder · AI Removal Assistant · Location analytics · Permissions at scale</span><span class="v-cons">Review request detail · Location setup · Brand in transition</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">06</td>
+<td class="p"><a href="#th-8">Trustpilot</a></td>
+<td class="c"><span class="v-not">Store Review Pages &amp; QR Collection</span><span class="v-feat">Location profiles · QR Code Review Collector · Automatic invitations · Location comparison · API add-on</span><span class="v-cons">Google reviews are separate · Trust questions · Data links take an add-on</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">07</td>
+<td class="p"><a href="#th-9">Bazaarvoice</a></td>
+<td class="c"><span class="v-not">Product Review Syndication</span><span class="v-feat">Syndication network · Review collection · AI summaries · Moderation and fraud detection · Bazaarvoice Connections</span><span class="v-cons">Support experience · Setup and upkeep · No store reviews</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">08</td>
+<td class="p"><a href="#th-10">PowerReviews</a></td>
+<td class="c"><span class="v-not">Product Review Display &amp; Sentiment</span><span class="v-feat">Collection options · Display options · Syndication · Product Sampling · Sentiment analytics</span><span class="v-cons">Small review base · Limited email edits · No store reviews</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">09</td>
+<td class="p"><a href="#th-11">REVIEWS.io</a></td>
+<td class="c"><span class="v-not">Shopify Reviews &amp; In-Store Collection</span><span class="v-feat">Ecommerce connections · Photo and video reviews · Google Seller Ratings · In-store reviews · AI tools</span><span class="v-cons">Invite caps · AI replies cost extra · Support</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">10</td>
+<td class="p"><a href="#th-12">Feefo</a></td>
+<td class="c"><span class="v-not">Verified Reviews &amp; Store Codes</span><span class="v-feat">Product and service reviews · Location Feedback · Branch codes · NPS and surveys · Integrations</span><span class="v-cons">UK pricing · Its own reviews first · Reporting</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">11</td>
+<td class="p"><a href="#th-13">Uberall</a></td>
+<td class="c"><span class="v-not">Store Listings, Reviews &amp; Locator Pages</span><span class="v-feat">Review inbox · Listings · Local social · Store locator and local pages · UB-I agent</span><span class="v-cons">Tailored pricing · Add-ons · Self sign-up limit</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">12</td>
+<td class="p"><a href="#th-14">Synup</a></td>
+<td class="c"><span class="v-not">Published Prices &amp; Sydekick AI Agent</span><span class="v-feat">Review monitoring and replies · Listings · Social publishing · Rank and AI visibility tracking · Sydekick</span><span class="v-cons">50-store ceiling · Agency focus · Learning curve</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>

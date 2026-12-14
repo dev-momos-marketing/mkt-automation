@@ -1,0 +1,110 @@
+{
+ "name": "DemandHub",
+ "website": "https://www.demandhub.co/",
+ "oneLiner": "Toronto-based AI and messaging platform for local businesses, with a dedicated automotive product for new and used car dealerships and service centers: AI review requests and replies, a unified text inbox, an AI BDC agent, lead management, web chat and online scheduling.",
+ "bestFor": "Franchise and independent dealerships, and dealer service centers, that want DMS-triggered review requests, AI review replies and a texting inbox in one tool, and that run CDK, PBS or Quorum.",
+ "customers": [
+  {
+   "name": "Tamiami Auto Group (testimonial on the automotive page)",
+   "source": "https://www.demandhub.co/automotive/"
+  },
+  {
+   "name": "Blue Mountain Chrysler (testimonial on the automotive pricing page)",
+   "source": "https://www.demandhub.co/automotive/pricing"
+  },
+  {
+   "name": "Clarington Honda (testimonial on the automotive pricing page: DemandHub used by its 160 admin staff)",
+   "source": "https://www.demandhub.co/automotive/pricing"
+  }
+ ],
+ "updates": [],
+ "features": [
+  "AI Review Coordinator: automates review collection and replies; requests go out after sales or service visits by connecting with the dealer's DMS",
+  "AI Review Responder drafts personalized replies to reviews",
+  "Review widget that shows top reviews on the dealer's website",
+  "Sentiment analysis that tracks trends and common themes in reviews",
+  "Messenger: one inbox for Google, Facebook, Instagram, web chat, email and text messages",
+  "AI BDC Agent that replies to customers in the dealership's tone and style, and an AI Receptionist that answers missed calls and voicemails with texts",
+  "AI Lead Manager that collects leads from 100+ sites and assigns them to sales staff by round robin",
+  "Web chat and online scheduling",
+  "Automotive integrations listed: CDK (Drive), CDK (One Eighty), PBS and Quorum, for reviews, lead manager, web chat and online scheduling",
+  "Google Business Profile help for GM dealers, including dual profiles for multi-brand rooftops such as Cadillac and Chevrolet/Buick/GMC",
+  "OEM partner pages for Kia, GM and Cadillac dealers"
+ ],
+ "featuresSource": [
+  "https://www.demandhub.co/automotive/",
+  "https://www.demandhub.co/products/ai-review-coordinator/",
+  "https://www.demandhub.co/automotive/pricing",
+  "https://www.demandhub.co/integrations/",
+  "https://www.demandhub.co/gm/",
+  "https://www.demandhub.co/"
+ ],
+ "pricing": {
+  "text": "No published prices. The automotive pricing page lists an AI BDC Agent plan and Starter, Growth and Ultimate plans, each with a 'Get a Quote' button: Starter from 250 contacts, 100 bulk messages a month and 1 user; Growth from 5,000 contacts, 250 bulk messages a month and 5 users, adding AI voicemail, AI Receptionist, review widget and web chat; Ultimate with unlimited contacts, 500 bulk messages a month and 20 users, adding review invite queue control and the advanced review responder. Add-ons include AI Receptionist, AI voicemail, web chat, mass texting, online scheduling and Net Promoter Score. Free trial offered (length not stated).",
+  "source": "https://www.demandhub.co/automotive/pricing",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: facts read from demandhub.co (homepage, /automotive/, /automotive/pricing, /gm/, /integrations/, /about-us/, /products/ai-review-coordinator/). Company: based in Toronto, Canada; founders previously sold CognoVision to Intel (about-us page). Vendor result claims dropped (155% boost in reviews in 7 months, 5,627+ new reviews across 2 locations, 4.0 to 4.6 rating, Blue Mountain Chrysler 2.1 to 4.2 on DealerRater and +28% web traffic, 300% / 1117% more reviews). The Kia, GM and Cadillac pages are partner pages; the GM page does not say whether DemandHub is a certified vendor in a GM program, so no certification claim is made. Review sites covered beyond Google are not stated on the pages read. No G2 score is visible in page text (badges are images), so no rating is used. Much of the site and many testimonials target healthcare practices.",
+ "pros": [
+  "Dealer-specific product with DMS-triggered review requests after sales and service",
+  "Named automotive integrations: CDK (Drive and One Eighty), PBS and Quorum",
+  "Reviews, texting inbox, AI BDC agent and lead routing in one platform",
+  "Help with Google Business Profiles, including dual profiles for multi-brand GM rooftops",
+  "Free trial offered"
+ ],
+ "cons": [
+  {
+   "text": "No published prices; every automotive plan is 'Get a Quote'",
+   "source": "https://www.demandhub.co/automotive/pricing"
+  },
+  {
+   "text": "User seats are capped by plan (1, 5 or 20 users), so a large group needs the top plan or more seats",
+   "source": "https://www.demandhub.co/automotive/pricing"
+  },
+  {
+   "text": "Review invite queue control and the advanced review responder are only on the Ultimate plan",
+   "source": "https://www.demandhub.co/automotive/pricing"
+  },
+  {
+   "text": "The pages read name Google but not DealerRater, Cars.com or other car review sites, so coverage needs checking",
+   "source": "https://www.demandhub.co/products/ai-review-coordinator/"
+  },
+  {
+   "text": "Much of the product and its customer stories are built for healthcare practices",
+   "source": "https://www.demandhub.co/"
+  }
+ ],
+ "plans": {
+  "trial": "Free trial offered; length not stated",
+  "billing": "custom quote",
+  "list": [
+   {
+    "name": "AI BDC Agent",
+    "price": null,
+    "unit": null,
+    "note": "from 100 contacts, 1 agent, 1 user"
+   },
+   {
+    "name": "Starter",
+    "price": null,
+    "unit": null,
+    "note": "from 250 contacts, 100 bulk messages a month, 1 user"
+   },
+   {
+    "name": "Growth",
+    "price": null,
+    "unit": null,
+    "note": "from 5,000 contacts, 250 bulk messages a month, 5 users"
+   },
+   {
+    "name": "Ultimate",
+    "price": null,
+    "unit": null,
+    "note": "unlimited contacts, 500 bulk messages a month, 20 users"
+   }
+  ],
+  "source": "https://www.demandhub.co/automotive/pricing",
+  "checked": "2026-12"
+ }
+}

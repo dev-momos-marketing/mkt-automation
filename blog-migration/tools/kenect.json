@@ -1,0 +1,84 @@
+{
+ "name": "Kenect",
+ "website": "https://www.kenect.com/",
+ "oneLiner": "AI and messaging platform for dealers of cars, RVs, powersports, marine, outdoor power and equipment: text review requests tied to the DMS, a reputation management suite with a managed review team, texting, web chat, voice AI and text-to-pay.",
+ "bestFor": "Franchise and independent dealers, including RV, powersports and equipment dealers, that want text-based review requests fired from the DMS and an outside team to answer and dispute reviews.",
+ "customers": [
+  {
+   "name": "Belk Ford (from under 200 reviews to over 1,000)",
+   "source": "https://www.kenect.com/product/reputation-management"
+  },
+  {
+   "name": "Moritz Kia",
+   "source": "https://www.kenect.com/product/private-feedback"
+  },
+  {
+   "name": "Coconut Creek Auto Mall (3 rooftops)",
+   "source": "https://www.kenect.com/product/online-reviews"
+  },
+  {
+   "name": "Austin Subaru and Ancira Nissan (case studies)",
+   "source": "https://www.kenect.com/"
+  }
+ ],
+ "updates": [],
+ "features": [
+  "Text review requests; Kenect says email produces reviews about 2% of the time and text up to 58% of the time",
+  "Automated review requests based on DMS triggers or events",
+  "Bulk review requests: select or upload a list and ask hundreds of customers at once",
+  "Connections to automotive review sites such as CarGurus, Cars.com and KBB.com, as well as Google",
+  "Reply to reviews on Google, Facebook and other sites from inside Kenect",
+  "Managed Reputation: Kenect's team replies to every review within 24 hours, with the dealer able to approve replies, and disputes negative Google reviews",
+  "Private Feedback: a text asks whether the customer had a good experience; unhappy customers leave private feedback and happy ones are sent to a public review site",
+  "Texting, web chat, broadcast messaging, Engage AI, Voice AI and Leads AI",
+  "Text to Pay and Pay Over Time",
+  "Social media publishing and a content library",
+  "DMS integrations; Kenect says it has the most DMS integrations in the industry (logos include CDK Global and DX1)"
+ ],
+ "featuresSource": [
+  "https://www.kenect.com/product/reputation-management",
+  "https://www.kenect.com/service/managed-reputation",
+  "https://www.kenect.com/product/online-reviews",
+  "https://www.kenect.com/product/private-feedback",
+  "https://www.kenect.com/"
+ ],
+ "pricing": {
+  "text": "No published prices; no pricing page found (kenect.com/pricing returns not found). Every product page offers a demo.",
+  "source": "https://www.kenect.com/",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: facts read from kenect.com (homepage, /product/reputation-management, /service/managed-reputation, /product/online-reviews, /product/private-feedback). Scale: 'Nearly 10,000 dealerships turn to Kenect for end-to-end reputation management' (reputation page, vendor claim). Vendor result claims dropped or kept only as Kenect's own figures: 2x-3x more positive reviews, 3x more reviews on average, 55% of qualifying negative reviews removed, 23% more monthly service revenue, 290+ five-star reviews in 14 months (testimonial). The 2% email / 58% text figures are Kenect's own and should be attributed to it. Private Feedback sends unhappy customers to private feedback and happy ones to public sites; Google's review policy prohibits selectively soliciting positive reviews, which is why this is listed as a con. No G2 rating checked.",
+ "pros": [
+  "Built for dealers across cars, RVs, powersports, marine and equipment",
+  "Review requests fire from DMS triggers, and requests go by text",
+  "Covers car review sites such as CarGurus, Cars.com and KBB.com as well as Google",
+  "Managed Reputation team replies to every review within 24 hours and disputes negative Google reviews",
+  "Texting, web chat, voice AI and payments in the same platform"
+ ],
+ "cons": [
+  {
+   "text": "No published prices",
+   "source": "https://www.kenect.com/"
+  },
+  {
+   "text": "Private Feedback routes unhappy customers to private feedback and happy ones to public review sites, which can conflict with Google's policy against selectively soliciting positive reviews",
+   "source": "https://www.kenect.com/product/private-feedback"
+  },
+  {
+   "text": "Review replies are described as written by Kenect's managed team; AI-written review replies are not described on the reputation pages",
+   "source": "https://www.kenect.com/product/online-reviews"
+  },
+  {
+   "text": "Messaging-first platform; multi-rooftop review analytics get little space on its pages",
+   "source": "scope"
+  }
+ ],
+ "plans": {
+  "trial": null,
+  "billing": "custom quote",
+  "list": [],
+  "source": "https://www.kenect.com/",
+  "checked": "2026-12"
+ }
+}

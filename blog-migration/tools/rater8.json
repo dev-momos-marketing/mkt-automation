@@ -1,0 +1,94 @@
+{
+ "name": "rater8",
+ "website": "https://www.rater8.com/",
+ "oneLiner": "Healthcare-only reputation management platform from Austin, Texas (rater8, Inc.): its raVE platform builds patient reviews with the pollin8 review builder, monitors reviews, drafts AI-assisted replies, runs patient satisfaction and NPS surveys and manages listings, priced per physician.",
+ "bestFor": "Medical groups, hospitals and specialty practices that want reviews built for each provider across Google, Healthgrades, Vitals and WebMD, triggered from their EHR, with published per-physician prices.",
+ "customers": [
+  {
+   "name": "Midwest Orthopaedic Consultants, Heart and Vascular Care and NY Orthopedics (providers shown as rater8 customers)",
+   "source": "https://www.rater8.com/"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-01-15",
+   "text": "Debuted AI Insights, a conversational AI feature for asking questions of patient feedback.",
+   "source": "https://www.rater8.com/news/"
+  },
+  {
+   "date": "2026-04-09",
+   "text": "athenahealth announced a partnership with rater8 to add AI-powered reputation management to its athenaOne solution.",
+   "source": "https://www.rater8.com/news/"
+  },
+  {
+   "date": "2026-09-28",
+   "text": "Added social media management to the raVE platform: create, schedule and approve posts, reply to comments and messages, and publish to Apple Business Connect, Facebook, Google Business Profile, Instagram, LinkedIn, TikTok and websites from one calendar.",
+   "source": "https://rater8.com/blog/expands-social-media-management-capabilities/"
+  }
+ ],
+ "features": [
+  "pollin8 review builder: scans every location and provider profile daily and sends each patient one link to the profile that needs a review most, balancing Google, Healthgrades, Vitals, WebMD and location listings",
+  "Goal-based routing: set priorities such as building Google first, or route more patients to internal feedback (Survey+)",
+  "Review requests triggered after appointments by 100+ EHR and practice management integrations, such as athenahealth, eClinicalWorks, Epic, NextGen, ModMed and Nextech",
+  "Review dashboard with AI summaries, sentiment analysis, reputation scorecards and low-rating alerts",
+  "AI-assisted review responses",
+  "Patient satisfaction, NPS and employee satisfaction surveys, benchmarking and service recovery",
+  "Listings management, Verified Reviews listings, testimonial widgets and social media management",
+  "AI Insights: conversational questions over patient feedback"
+ ],
+ "featuresSource": [
+  "https://www.rater8.com/",
+  "https://www.rater8.com/pollin8/",
+  "https://www.rater8.com/integrations/",
+  "https://www.rater8.com/pricing/"
+ ],
+ "pricing": {
+  "text": "Monitoring is free (patient feedback inbox, AI summaries, automated ratings digest). raVE Lite $89 per physician per month (review generation, AI-assisted review responses, advanced reporting, dedicated CSM). raVE Pro $109 per physician per month (adds benchmarking, Verified Reviews listings, patient satisfaction surveys, NPS). raVE Pro+ is priced by sales (adds listings management and employee satisfaction surveys). Minimum monthly fee of $250; one-time setup fees not included. Annual plan, with 24- or 36-month terms optional.",
+  "source": "https://www.rater8.com/pricing/",
+  "checked": "2026-12"
+ },
+ "status": "active",
+ "notes": "December 2026: facts read from rater8.com pages (homepage, pricing, pollin8, integrations, news) with curl. HIPAA wording is rater8's own: the homepage says 'Fully secure & HIPAA-compliant', and the pricing FAQ says it is a SOC 2-certified vendor that stores only the patient's name, email address and (optionally) mobile number from the EHR/PM HL7 file, with no diagnoses, prescriptions or procedures. No BAA statement was found on the pages read. The integrations page lists 100+ medical EHR/PM systems; no dental practice management system (Dentrix, Open Dental, Eaglesoft) appears in the list. Vendor stats dropped: 1,559% average increase in reviews, 97% of pollin8 reviews 5 stars, 4.89 average physician rating, 300% more reviews in 90 days. '25,000+ providers' and '80+ specialties' are rater8's own counts. 'Rated #1 on Capterra & G2' is a vendor claim; no G2 score was checked, so no rating is used. Ownership and funding not researched.",
+ "pros": [
+  "Built only for healthcare, with provider-level review building across Google, Healthgrades, Vitals and WebMD",
+  "Published per-physician prices and a free monitoring plan",
+  "100+ EHR and practice management integrations, with a partnership with athenahealth announced in April 2026",
+  "Hands-free setup: rater8 sets up provider and location URLs and the EHR integration",
+  "Dedicated client success manager on paid plans",
+  "Says it stores only the patient's name, email and optional mobile number from the EHR, with no medical details"
+ ],
+ "cons": [
+  {
+   "text": "Priced per physician, with a $250 minimum monthly fee and one-time setup fees on top",
+   "source": "https://www.rater8.com/pricing/"
+  },
+  {
+   "text": "Listings management and employee surveys need raVE Pro+, which is priced by sales",
+   "source": "https://www.rater8.com/pricing/"
+  },
+  {
+   "text": "Annual plan; longer 24- or 36-month terms are offered for savings",
+   "source": "https://www.rater8.com/pricing/"
+  },
+  {
+   "text": "Its integrations list names medical EHRs and no dental practice management systems such as Dentrix or Open Dental",
+   "source": "https://www.rater8.com/integrations/"
+  },
+  {
+   "text": "pollin8 can route some patients to internal feedback (Survey+) instead of a review site, so check how that fits Google's policy against review gating",
+   "source": "https://www.rater8.com/pollin8/"
+  }
+ ],
+ "plans": {
+  "trial": "Free Monitoring plan",
+  "billing": "per physician per month; annual plan, with 24- or 36-month options",
+  "list": [
+   {"name": "Monitoring", "price": "$0", "unit": "free", "note": "feedback inbox, AI summaries, ratings digest"},
+   {"name": "raVE Lite", "price": "$89", "unit": "per physician per month", "note": "review generation, AI-assisted responses, advanced reporting"},
+   {"name": "raVE Pro", "price": "$109", "unit": "per physician per month", "note": "adds benchmarking, Verified Reviews listings, patient surveys, NPS"},
+   {"name": "raVE Pro+", "price": null, "unit": "contact sales", "note": "adds listings management and employee surveys"}
+  ],
+  "source": "https://www.rater8.com/pricing/",
+  "checked": "2026-12"
+ }
+}

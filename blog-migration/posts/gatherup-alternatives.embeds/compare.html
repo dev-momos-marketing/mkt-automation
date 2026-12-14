@@ -1,0 +1,98 @@
+<div id="cmp">
+<style>
+#cmp,#cmp *{box-sizing:border-box;margin:0;padding:0}
+#cmp{font-family:'Poppins',sans-serif;color:#15181E;width:100%}
+#cmp input{position:absolute;opacity:0;pointer-events:none}
+#cmp .tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:#F5EFEC;border:1px solid #E3DCDA;border-radius:999px;padding:4px;margin-bottom:12px}
+#cmp .tabs label{cursor:pointer;font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;color:#353D4D;transition:background .15s,color .15s}
+#t-not:checked~.tabs label[for=t-not],#t-feat:checked~.tabs label[for=t-feat],#t-cons:checked~.tabs label[for=t-cons]{background:#D73E33;color:#fff}
+#t-not:focus-visible~.tabs label[for=t-not],#t-feat:focus-visible~.tabs label[for=t-feat],#t-cons:focus-visible~.tabs label[for=t-cons]{outline:2px solid #15181E;outline-offset:2px}
+#cmp .wrap{border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
+#cmp table{width:100%;border-collapse:collapse;font-size:16px}
+#cmp thead tr{background:#D73E33}
+#cmp th{text-align:left;padding:14px 20px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+#cmp th:first-child{width:56px}
+#cmp td{padding:16px 20px;vertical-align:middle}
+#cmp td.n{font-size:15px;font-weight:600;color:#D73E33}
+#cmp tr.pick td.n{font-weight:700}
+#cmp td.p a{color:#15181E;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+#cmp tr.pick td.p a{font-weight:600}
+#cmp td.p{white-space:nowrap}
+#cmp .badge{background:#D73E33;color:#fff;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-left:8px;vertical-align:middle}
+#cmp td.c{font-size:16px;line-height:1.6;color:#15181E}
+#cmp .v-not,#cmp .v-feat,#cmp .v-cons,#cmp .h-not,#cmp .h-feat,#cmp .h-cons{display:none}
+#t-not:checked~.wrap .v-not,#t-feat:checked~.wrap .v-feat,#t-cons:checked~.wrap .v-cons,#t-not:checked~.wrap .h-not,#t-feat:checked~.wrap .h-feat,#t-cons:checked~.wrap .h-cons{display:inline}
+@media (max-width:640px){#cmp .tabs{border-radius:14px}#cmp .tabs label{padding:6px 10px;font-size:12px}#cmp th,#cmp td{padding:12px 12px}#cmp th:first-child{width:40px}#cmp td.p{white-space:normal}#cmp .badge{display:inline-block;margin:4px 0 0}#cmp td.c{font-size:15px}}
+</style>
+<input type="radio" name="cmp-tab" id="t-not" checked>
+<input type="radio" name="cmp-tab" id="t-feat">
+<input type="radio" name="cmp-tab" id="t-cons">
+<div class="tabs" role="tablist" aria-label="Compare GatherUp alternatives"><label for="t-not">Notable for</label><label for="t-feat">Key features</label><label for="t-cons">Watch out for</label></div>
+<div class="wrap">
+<table>
+<thead><tr><th>#</th><th>Platform</th><th><span class="h-not">Notable For</span><span class="h-feat">Key Features</span><span class="h-cons">Watch Out For</span></th></tr></thead>
+<tbody>
+<tr style="background:#FEF2F2;border-bottom:1px solid #FECACA" class="pick">
+<td class="n">01</td>
+<td class="p"><a href="#th-3">Momos</a><span class="badge">Best Pick</span></td>
+<td class="c"><span class="v-not">AI Review Replies · Multi-Location Recovery</span><span class="v-feat">AI Review Manager · Alfie, the Experience Agent · Review-triggered recovery · Rockie, the Intelligence Agent · Location dashboards</span><span class="v-cons">Not for single shops · Setup takes about a week · Hospitality-heavy proof</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">02</td>
+<td class="p"><a href="#th-4">Birdeye</a></td>
+<td class="c"><span class="v-not">AI Review Agents · Ticketing</span><span class="v-feat">Review generation agent · Review response agent · Post or hold · Ticketing agent · Reputation Score</span><span class="v-cons">Busy interface · Setup · Reseller overlap</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">03</td>
+<td class="p"><a href="#th-5">Grade.us</a></td>
+<td class="c"><span class="v-not">White-Label Reviews For Agencies</span><span class="v-feat">White label · Multi-client setup · Review monitoring · Automated requests · Templates</span><span class="v-cons">AI replies not highlighted · SMS reliability · Same owner as GatherUp</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">04</td>
+<td class="p"><a href="#th-6">BrightLocal</a></td>
+<td class="c"><span class="v-not">Local SEO &amp; Reputation</span><span class="v-feat">Monitoring on 80+ sites · Review requests · AI-assisted replies · Review widgets · Local SEO suite</span><span class="v-cons">Direct replies limited · Learning curve · No recovery flow</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">05</td>
+<td class="p"><a href="#th-7">NiceJob</a></td>
+<td class="c"><span class="v-not">Google Reviews For Home Services</span><span class="v-feat">Automated review collection · Staff tracking · Automated replies · NPS surveys · Reviews page and widgets</span><span class="v-cons">Limited customization · Service business focus · Support reports vary</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">06</td>
+<td class="p"><a href="#th-8">ReviewTrackers</a></td>
+<td class="c"><span class="v-not">Review Analytics &amp; Competitive Data</span><span class="v-feat">Review analytics · Competitive analysis · Review collection · Feedback routing · Compliance alerts</span><span class="v-cons">Replies on some sites · Campaign setup · Reporting style</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">07</td>
+<td class="p"><a href="#th-9">Podium</a></td>
+<td class="c"><span class="v-not">Text-First Review Invites</span><span class="v-feat">AI Reputation Specialist · Review automations · All-in-one inbox · Reporting · Mobile app</span><span class="v-cons">Support complaints · Cancellation trouble · Glitches</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">08</td>
+<td class="p"><a href="#th-10">Alchemer Reputation Management (formerly Chatmeter)</a></td>
+<td class="c"><span class="v-not">Reviews &amp; Surveys · Large Networks</span><span class="v-feat">Review monitoring · Alerts · AI responses · Sentiment themes · Benchmarking</span><span class="v-cons">Recent ownership change · Separate products · More than small groups need</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">09</td>
+<td class="p"><a href="#th-11">Reputation</a></td>
+<td class="c"><span class="v-not">Enterprise Reviews, Surveys &amp; Listings</span><span class="v-feat">One review inbox · Triggered requests · Surveys next to reviews · Theme analytics · AI Reputation Manager</span><span class="v-cons">Surveys depend on the plan · Add-ons quoted separately · No free trial</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">10</td>
+<td class="p"><a href="#th-12">Yext</a></td>
+<td class="c"><span class="v-not">Listings-Led Review Management</span><span class="v-feat">Knowledge Graph · Review monitoring · AI-drafted replies · Balanced review requests · Scout</span><span class="v-cons">No price list · No free trial · Small businesses go through resellers</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">11</td>
+<td class="p"><a href="#th-13">Synup</a></td>
+<td class="c"><span class="v-not">Listings, Reviews &amp; Social Bundled</span><span class="v-feat">Listings included · Review monitoring and responses · Sydekick · Local rank and AI visibility · Agency tools</span><span class="v-cons">Capped plans · Premium billed at once · Agency features</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">12</td>
+<td class="p"><a href="#th-14">Weave</a></td>
+<td class="c"><span class="v-not">Dental Practice Reviews &amp; Texting</span><span class="v-feat">Automatic review requests · Multi-location responses · Reminders and recall · Missed-call texting · Insurance eligibility</span><span class="v-cons">Partial pricing · New owner · Google-only requests</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>

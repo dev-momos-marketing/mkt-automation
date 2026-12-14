@@ -1,9 +1,26 @@
 {
  "name": "Club OS",
  "website": "https://www.club-os.com/",
- "oneLiner": "Sales and marketing automation CRM for gyms and fitness clubs: lead follow-up, member and prospect messaging by email and text, and retention workflows.",
- "bestFor": "Gyms and fitness franchises that want sales staff and automated follow-ups to turn leads into members and keep members engaged, alongside their club management software.",
- "customers": [],
+ "oneLiner": "Gym CRM and member management software (ClubOS ONE bundles CRM, member management and a member mobile app) from Technique Fitness, Inc.: lead capture, email and SMS campaigns, sales follow-up, scheduling, check-in, POS and billing.",
+ "bestFor": "Gyms and fitness franchises that want sales follow-up, email and SMS marketing and member management from one gym-specific vendor.",
+ "customers": [
+  {
+   "name": "Retro Fitness (testimonial)",
+   "source": "https://www.club-os.com/"
+  },
+  {
+   "name": "World Gym (Tucson testimonial; World Gym Quebec Group case study, 12 locations migrated at once)",
+   "source": "https://www.club-os.com/products/all-in-one"
+  },
+  {
+   "name": "Gold's Gym (testimonial)",
+   "source": "https://www.club-os.com/"
+  },
+  {
+   "name": "Anytime Fitness Harbour View (testimonial)",
+   "source": "https://www.club-os.com/"
+  }
+ ],
  "updates": [
   {
    "date": "2018-04",
@@ -12,39 +29,49 @@
   }
  ],
  "features": [
-  "Automated follow-ups for members and prospects",
-  "In-house email marketing and text messaging",
-  "Sales engagement tools for gym sales teams",
-  "Member retention workflows",
-  "Integrations with club software and other tools, such as MotionSoft and HubSpot"
+  "CRM: lead capture (digital guest waiver, Facebook Lead Ads, referral program, phone inquiry form), sales engagement, personal training sales follow-up, analytics and reporting",
+  "Email and SMS marketing: email builder, targeted SMS campaigns with replies routed to staff, audience segmentation, automated class, appointment and membership reminders by text and email, campaign analytics",
+  "Member management: online sign-ups, scheduling, check-in, POS and inventory, billing and payment processing, digital contracts, employee timeclock",
+  "Member mobile app: check-in, class and equipment booking, in-app payments, class packs and referrals",
+  "Integrations: ASF Payment Solutions, Jonas, MotionSoft and MINDBODY (billing systems); Facebook Lead Ads, HubSpot and Perkville (marketing)"
  ],
  "pricing": {
-  "text": "No published prices; pricing on request. Software directories list a free trial.",
-  "source": "https://www.softwareadvice.com/fitness/club-os-profile",
+  "text": "No published prices; the site offers a free demo, and no free trial is mentioned.",
+  "source": "https://www.club-os.com/products/all-in-one",
   "checked": "2026-12"
  },
  "status": "active",
- "notes": "club-os.com could not be fetched and was not in search results, so every fact comes from software directories (Software Advice, SourceForge, Capterra) and PR Newswire; treat the feature list as unconfirmed on the vendor's site. Independent: no acquisition of Club OS found; it sponsored the 2025 Fitness Technology Summit (LinkedIn). Integration lists differ between directories (some add Brivo, Passport, EGYM), so only MotionSoft and HubSpot are listed. No customers, prices, 2026 news or rating confirmed. Needs a vendor-page check before publishing.",
+ "notes": "December 2026: club-os.com fetched directly (homepage, /products/all-in-one, /features/gym-marketing-software/, /integrations/). The footer names Technique Fitness, Inc. The site now sells CRM, Member Management and a bundle, ClubOS ONE; earlier directory-only facts were replaced. No review management, reputation, survey or NPS feature appears on these pages. No prices on the site; it offers a free demo and mentions no trial (directories that list a free trial and a third-party 'from $149/mo' figure are not used). The vendor's '22% higher conversion' and '95%+ collection rate' claims are not used. Ratings: Capterra 4.2 (192) and G2 3.9 (26) from search snippets, not used. 2018 Lead Dolphin acquisition from PR Newswire.",
  "pros": [
-  "Built for gym sales and member follow-up",
-  "Email and text from one CRM",
-  "Works alongside existing club management software"
+  "Built for gyms: lead capture, sales follow-up and personal training sales in one CRM",
+  "Email and SMS campaigns with automated reminders by text and email",
+  "CRM, member management and a member app available as one bundle (ClubOS ONE)",
+  "Integrates with MotionSoft, MINDBODY, Jonas, HubSpot and Facebook Lead Ads"
  ],
  "cons": [
   {
-   "text": "No published prices",
-   "source": "https://www.softwareadvice.com/fitness/club-os-profile"
+   "text": "No published prices; the site offers a demo and mentions no free trial",
+   "source": "https://www.club-os.com/products/all-in-one"
   },
   {
    "text": "No review management found; reviews need a separate tool",
    "source": "scope"
+  },
+  {
+   "text": "The branded member app is only available with Member Management or the full ClubOS ONE suite",
+   "source": "https://www.club-os.com/features/branded-member-app"
   }
  ],
  "plans": {
-  "trial": "free trial listed in software directories",
-  "billing": "custom quote",
+  "trial": null,
+  "billing": "custom quote after a demo",
   "list": [],
-  "source": "https://www.softwareadvice.com/fitness/club-os-profile",
+  "source": "https://www.club-os.com/products/all-in-one",
   "checked": "2026-12"
- }
+ },
+ "featuresSource": [
+  "https://www.club-os.com/products/all-in-one",
+  "https://www.club-os.com/features/gym-marketing-software/",
+  "https://www.club-os.com/integrations/"
+ ]
 }

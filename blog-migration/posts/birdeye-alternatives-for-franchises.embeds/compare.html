@@ -1,0 +1,98 @@
+<div id="cmp">
+<style>
+#cmp,#cmp *{box-sizing:border-box;margin:0;padding:0}
+#cmp{font-family:'Poppins',sans-serif;color:#15181E;width:100%}
+#cmp input{position:absolute;opacity:0;pointer-events:none}
+#cmp .tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:#F5EFEC;border:1px solid #E3DCDA;border-radius:999px;padding:4px;margin-bottom:12px}
+#cmp .tabs label{cursor:pointer;font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;color:#353D4D;transition:background .15s,color .15s}
+#t-not:checked~.tabs label[for=t-not],#t-feat:checked~.tabs label[for=t-feat],#t-cons:checked~.tabs label[for=t-cons]{background:#D73E33;color:#fff}
+#t-not:focus-visible~.tabs label[for=t-not],#t-feat:focus-visible~.tabs label[for=t-feat],#t-cons:focus-visible~.tabs label[for=t-cons]{outline:2px solid #15181E;outline-offset:2px}
+#cmp .wrap{border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
+#cmp table{width:100%;border-collapse:collapse;font-size:16px}
+#cmp thead tr{background:#D73E33}
+#cmp th{text-align:left;padding:14px 20px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+#cmp th:first-child{width:56px}
+#cmp td{padding:16px 20px;vertical-align:middle}
+#cmp td.n{font-size:15px;font-weight:600;color:#D73E33}
+#cmp tr.pick td.n{font-weight:700}
+#cmp td.p a{color:#15181E;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+#cmp tr.pick td.p a{font-weight:600}
+#cmp td.p{white-space:nowrap}
+#cmp .badge{background:#D73E33;color:#fff;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-left:8px;vertical-align:middle}
+#cmp td.c{font-size:16px;line-height:1.6;color:#15181E}
+#cmp .v-not,#cmp .v-feat,#cmp .v-cons,#cmp .h-not,#cmp .h-feat,#cmp .h-cons{display:none}
+#t-not:checked~.wrap .v-not,#t-feat:checked~.wrap .v-feat,#t-cons:checked~.wrap .v-cons,#t-not:checked~.wrap .h-not,#t-feat:checked~.wrap .h-feat,#t-cons:checked~.wrap .h-cons{display:inline}
+@media (max-width:640px){#cmp .tabs{border-radius:14px}#cmp .tabs label{padding:6px 10px;font-size:12px}#cmp th,#cmp td{padding:12px 12px}#cmp th:first-child{width:40px}#cmp td.p{white-space:normal}#cmp .badge{display:inline-block;margin:4px 0 0}#cmp td.c{font-size:15px}}
+</style>
+<input type="radio" name="cmp-tab" id="t-not" checked>
+<input type="radio" name="cmp-tab" id="t-feat">
+<input type="radio" name="cmp-tab" id="t-cons">
+<div class="tabs" role="tablist" aria-label="Compare Birdeye alternatives"><label for="t-not">Notable for</label><label for="t-feat">Key features</label><label for="t-cons">Watch out for</label></div>
+<div class="wrap">
+<table>
+<thead><tr><th>#</th><th>Platform</th><th><span class="h-not">Notable For</span><span class="h-feat">Key Features</span><span class="h-cons">Watch Out For</span></th></tr></thead>
+<tbody>
+<tr style="background:#FEF2F2;border-bottom:1px solid #FECACA" class="pick">
+<td class="n">01</td>
+<td class="p"><a href="#th-3">Momos</a><span class="badge">Best Pick</span></td>
+<td class="c"><span class="v-not">AI Review Replies · Multi-Location Recovery</span><span class="v-feat">AI Review Manager · Unified Inbox · Alfie, the Experience Agent · Rockie, the Intelligence Agent · Review-triggered recovery</span><span class="v-cons">Built for networks · Setup time · Restaurant-heavy proof</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">02</td>
+<td class="p"><a href="#th-4">Reputation</a></td>
+<td class="c"><span class="v-not">HQ, Regional &amp; Unit Views</span><span class="v-feat">Role-based access · Review requests and AI replies · RepScore · Reputation IQ · Competitive benchmarking</span><span class="v-cons">Enterprise weight · Bigger rollout · Few franchise specifics</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">03</td>
+<td class="p"><a href="#th-5">Uberall</a></td>
+<td class="c"><span class="v-not">Flexible HQ &amp; Franchisee Control</span><span class="v-feat">Flexible control · Mobile-friendly tools · AI review responses · Approved templates · Theme tracking</span><span class="v-cons">Listings-first · Approval effort · No recovery flow described</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">04</td>
+<td class="p"><a href="#th-6">Rio SEO</a></td>
+<td class="c"><span class="v-not">Local Search &amp; Review Scorecards</span><span class="v-feat">Local Reviews · Location scorecards · Custom alerts · Text analytics · Review response service</span><span class="v-cons">Ownership changes · AI replies unclear · Review requests not described</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">05</td>
+<td class="p"><a href="#th-7">GatherUp</a></td>
+<td class="c"><span class="v-not">Fake Review Defense</span><span class="v-feat">Review Defense · Review requests · AI-drafted replies · Competitor monitoring · Transparency Certificate</span><span class="v-cons">Final call is the platform&#x27;s · Feature limits by account · No surveys described</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">06</td>
+<td class="p"><a href="#th-8">Synup</a></td>
+<td class="c"><span class="v-not">AI Agent With HQ Approvals</span><span class="v-feat">Review monitoring · Review generation · Brand-voice replies · Approvals inbox · Franchisee guardrails</span><span class="v-cons">Listings-first · Agent trust · Light analytics detail</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">07</td>
+<td class="p"><a href="#th-9">Alchemer Reputation Management</a></td>
+<td class="c"><span class="v-not">Reviews &amp; Survey Feedback</span><span class="v-feat">Review monitoring · AI responses · Alerts and routing · Location analytics · Review generation</span><span class="v-cons">Recent merger · Survey-heavy suite · No mobile app mentioned</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">08</td>
+<td class="p"><a href="#th-10">Yext</a></td>
+<td class="c"><span class="v-not">Governance &amp; Approval Workflows</span><span class="v-feat">Review monitoring · Review requests · AI replies · Governance · Mobile app</span><span class="v-cons">Broad platform · Setup work · No recovery flow described</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">09</td>
+<td class="p"><a href="#th-11">SOCi</a></td>
+<td class="c"><span class="v-not">Franchise AI Agents &amp; No Seat Fees</span><span class="v-feat">Genius Reviews · Review solicitation and surveys · Role-based controls · Listings and local search · Local social</span><span class="v-cons">Custom quotes · No free trial · Usage caps</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">10</td>
+<td class="p"><a href="#th-12">ReviewTrackers</a></td>
+<td class="c"><span class="v-not">Brand-Approved Reply Templates</span><span class="v-feat">Reviews from 100+ sources · Smart Response templates · AI-generated replies · Review requests · Franchise-shaped access</span><span class="v-cons">Quote after a meeting · Analysis on the top plan · AI replies to confirm</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">11</td>
+<td class="p"><a href="#th-13">Pluspoint</a></td>
+<td class="c"><span class="v-not">One Published Price Per Location</span><span class="v-feat">Four ways to ask · Central inbox · Real-time alerts · Surveys by unit · MCP connector</span><span class="v-cons">Custom price for large systems · Listings sync costs extra · Few seats included</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">12</td>
+<td class="p"><a href="#th-14">BrightLocal</a></td>
+<td class="c"><span class="v-not">Local Rankings &amp; Citations</span><span class="v-feat">Local rank tracking · Citation Builder · Listings and profile management · Reputation Manager · AI Insights</span><span class="v-cons">Lighter on reviews · Quote above 100 locations · Changing platform</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>

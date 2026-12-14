@@ -1,0 +1,98 @@
+<div id="cmp">
+<style>
+#cmp,#cmp *{box-sizing:border-box;margin:0;padding:0}
+#cmp{font-family:'Poppins',sans-serif;color:#15181E;width:100%}
+#cmp input{position:absolute;opacity:0;pointer-events:none}
+#cmp .tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:#F5EFEC;border:1px solid #E3DCDA;border-radius:999px;padding:4px;margin-bottom:12px}
+#cmp .tabs label{cursor:pointer;font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;color:#353D4D;transition:background .15s,color .15s}
+#t-not:checked~.tabs label[for=t-not],#t-feat:checked~.tabs label[for=t-feat],#t-cons:checked~.tabs label[for=t-cons]{background:#D73E33;color:#fff}
+#t-not:focus-visible~.tabs label[for=t-not],#t-feat:focus-visible~.tabs label[for=t-feat],#t-cons:focus-visible~.tabs label[for=t-cons]{outline:2px solid #15181E;outline-offset:2px}
+#cmp .wrap{border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
+#cmp table{width:100%;border-collapse:collapse;font-size:16px}
+#cmp thead tr{background:#D73E33}
+#cmp th{text-align:left;padding:14px 20px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+#cmp th:first-child{width:56px}
+#cmp td{padding:16px 20px;vertical-align:middle}
+#cmp td.n{font-size:15px;font-weight:600;color:#D73E33}
+#cmp tr.pick td.n{font-weight:700}
+#cmp td.p a{color:#15181E;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+#cmp tr.pick td.p a{font-weight:600}
+#cmp td.p{white-space:nowrap}
+#cmp .badge{background:#D73E33;color:#fff;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-left:8px;vertical-align:middle}
+#cmp td.c{font-size:16px;line-height:1.6;color:#15181E}
+#cmp .v-not,#cmp .v-feat,#cmp .v-cons,#cmp .h-not,#cmp .h-feat,#cmp .h-cons{display:none}
+#t-not:checked~.wrap .v-not,#t-feat:checked~.wrap .v-feat,#t-cons:checked~.wrap .v-cons,#t-not:checked~.wrap .h-not,#t-feat:checked~.wrap .h-feat,#t-cons:checked~.wrap .h-cons{display:inline}
+@media (max-width:640px){#cmp .tabs{border-radius:14px}#cmp .tabs label{padding:6px 10px;font-size:12px}#cmp th,#cmp td{padding:12px 12px}#cmp th:first-child{width:40px}#cmp td.p{white-space:normal}#cmp .badge{display:inline-block;margin:4px 0 0}#cmp td.c{font-size:15px}}
+</style>
+<input type="radio" name="cmp-tab" id="t-not" checked>
+<input type="radio" name="cmp-tab" id="t-feat">
+<input type="radio" name="cmp-tab" id="t-cons">
+<div class="tabs" role="tablist" aria-label="Compare Feefo alternatives"><label for="t-not">Notable for</label><label for="t-feat">Key features</label><label for="t-cons">Watch out for</label></div>
+<div class="wrap">
+<table>
+<thead><tr><th>#</th><th>Platform</th><th><span class="h-not">Notable For</span><span class="h-feat">Key Features</span><span class="h-cons">Watch Out For</span></th></tr></thead>
+<tbody>
+<tr style="background:#FEF2F2;border-bottom:1px solid #FECACA" class="pick">
+<td class="n">01</td>
+<td class="p"><a href="#th-3">Momos</a><span class="badge">Best Pick</span></td>
+<td class="c"><span class="v-not">AI Review Replies · Multi-Location Recovery</span><span class="v-feat">Unified Inbox · Alfie, the Experience Agent · Review-triggered recovery · Rockie, the Intelligence Agent · Location dashboards and live translation</span><span class="v-cons">Built for many locations · Setup time · Case study mix</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">02</td>
+<td class="p"><a href="#th-4">Birdeye</a></td>
+<td class="c"><span class="v-not">AI Review Agents · Local Business</span><span class="v-feat">Review response agent · Review generation agent · Ticketing agent · Reputation Score · Enterprise controls</span><span class="v-cons">Many modules · Approval rules matter · Lots to learn</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">03</td>
+<td class="p"><a href="#th-5">Reputation</a></td>
+<td class="c"><span class="v-not">Location Hierarchies &amp; RepScore</span><span class="v-feat">Review Booster · AI Auto-Response · Unified review inbox · Location views · Competitive Insights</span><span class="v-cons">Enterprise scale · Wide platform · Drafts need a person</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">04</td>
+<td class="p"><a href="#th-6">Yext</a></td>
+<td class="c"><span class="v-not">Reviews &amp; Listings At Scale</span><span class="v-feat">Review generation · AI drafts with approval · Sentiment by location · Governance · Scout app</span><span class="v-cons">Large-brand focus · Broad platform · Rules take work</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">05</td>
+<td class="p"><a href="#th-7">Uberall</a></td>
+<td class="c"><span class="v-not">Franchise Brand Voice &amp; Approvals</span><span class="v-feat">AI drafts with approval · 80+ languages · Bulk replies · Review requests · Location benchmarking</span><span class="v-cons">Approval load · Bigger than reviews · Guidelines take work</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">06</td>
+<td class="p"><a href="#th-8">Alchemer Reputation Management</a></td>
+<td class="c"><span class="v-not">Reviews &amp; Survey Data</span><span class="v-feat">Monitoring and alerts · AI responses · AI Removal Assistant · Analytics · AI sentiment analysis</span><span class="v-cons">Listings sold apart · Recent acquisition · Survey tilt</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">07</td>
+<td class="p"><a href="#th-9">ReviewTrackers</a></td>
+<td class="c"><span class="v-not">Review Monitoring &amp; Insights</span><span class="v-feat">Review solicitation · AI Review Response · Keywords and alerts · Experience Analysis · Competitor Insights</span><span class="v-cons">Reply limits · Alert timing · Ownership changes</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">08</td>
+<td class="p"><a href="#th-10">Trustpilot</a></td>
+<td class="c"><span class="v-not">Verified Reviews · Public Branch Profiles</span><span class="v-feat">QR Code Review Collector · Automatic invitations · AI replies · Location insights · Bulk management</span><span class="v-cons">Add-on for locations · Trustpilot-first · Public by design</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">09</td>
+<td class="p"><a href="#th-11">REVIEWS.io</a></td>
+<td class="c"><span class="v-not">Ecommerce &amp; In-Store Reviews</span><span class="v-feat">Company and product reviews · Local review collection · Store comparison · AI replies · Ecommerce integrations</span><span class="v-cons">Online-first · Support · Setup and errors</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">10</td>
+<td class="p"><a href="#th-12">SOCi</a></td>
+<td class="c"><span class="v-not">AI Agents for Multi-Location Reviews</span><span class="v-feat">Genius Reviews · Voice of Customer · Listings · Genius Social Agent · Customer surveys</span><span class="v-cons">Custom quotes only · No free trial · Usage limits</span></td>
+</tr>
+<tr style="background:#FAFAFA;border-bottom:1px solid #F3F4F6">
+<td class="n">11</td>
+<td class="p"><a href="#th-13">Synup</a></td>
+<td class="c"><span class="v-not">Published Prices &amp; Local Listings</span><span class="v-feat">Review monitoring · Listings · Social publishing · Rank and AI visibility tracking · Sydekick</span><span class="v-cons">50-location ceiling · Trial covers Solo only · Mixed price pages</span></td>
+</tr>
+<tr style="background:#fff;border-bottom:1px solid #F3F4F6">
+<td class="n">12</td>
+<td class="p"><a href="#th-14">GatherUp</a></td>
+<td class="c"><span class="v-not">Feedback, NPS &amp; Review Defense</span><span class="v-feat">Feedback and review requests · NPS surveys · 100+ review sites · AI-crafted replies · Location and regional tags</span><span class="v-cons">Listings are extra · Cost at scale · No social tools</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
