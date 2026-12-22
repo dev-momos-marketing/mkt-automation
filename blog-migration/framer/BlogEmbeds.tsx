@@ -157,10 +157,11 @@ const TOOL_LOGOS: Record<string, string> = {
 // tool-logos:end
 
 // "2. Medallia" → Medallia's logo; "5. Alchemer Reputation Management (formerly Chatmeter)" too.
-// Headings that don't start with a number, and tools without a logo, get none.
+// Upper and lower case don't matter. Headings that don't start with a number, and tools without a
+// logo, get none.
 export function toolLogo(heading: string, logos: Record<string, string> = TOOL_LOGOS): string | undefined {
-    const name = heading.trim().match(/^\d+\.\s+(.+?)(?:\s*\([^)]*\))?$/)?.[1]
-    return name && Object.prototype.hasOwnProperty.call(logos, name) ? logos[name] : undefined
+    const name = heading.trim().match(/^\d+\.\s+(.+?)(?:\s*\([^)]*\))?$/)?.[1]?.toLowerCase()
+    return Object.entries(logos).find(([tool]) => tool.toLowerCase() === name)?.[1]
 }
 
 type Props = { embeds: string; spacing: number; h2: number; h3: number }

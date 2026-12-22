@@ -12,6 +12,7 @@ const toolLogo = new Function("heading", "logos", body)
 test("a numbered tool heading gets its logo", () => {
     const logos = { Medallia: "m.png", "Grade.us": "g.png" }
     assert.equal(toolLogo("2. Medallia", logos), "m.png")
+    assert.equal(toolLogo("2. MEDALLIA", logos), "m.png")
     assert.equal(toolLogo("10. Grade.us", logos), "g.png")
     assert.equal(toolLogo("3. Medallia (formerly X)", logos), "m.png")
     for (const h of ["Medallia", "2. Set up Medallia", "1. constructor"]) assert.equal(toolLogo(h, logos), undefined)

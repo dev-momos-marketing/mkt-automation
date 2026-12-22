@@ -1,4 +1,8 @@
 {
+  "7shifts": {
+    "file": "7shifts.png",
+    "site": "7shifts.com"
+  },
   "ABC Fitness": {
     "file": "abcfitness.png",
     "site": "abcfitness.com"
@@ -23,9 +27,21 @@
     "file": "alchemer.png",
     "site": "alchemer.com"
   },
+  "Apicbase": {
+    "file": "apicbase.png",
+    "site": "apicbase.com"
+  },
+  "AskNicely": {
+    "file": "asknicely.png",
+    "site": "asknicely.com"
+  },
   "Asksuite": {
     "file": "asksuite.png",
     "site": "asksuite.com"
+  },
+  "Avero": {
+    "file": "averoinc.png",
+    "site": "averoinc.com"
   },
   "Bazaarvoice": {
     "file": "bazaarvoice.png",
@@ -39,13 +55,25 @@
     "file": "birdeye.png",
     "site": "birdeye.com"
   },
+  "Bloom Intelligence": {
+    "file": "bloomintelligence.png",
+    "site": "bloomintelligence.com"
+  },
   "Bookboost": {
     "file": "bookboost.png",
     "site": "bookboost.io"
   },
+  "Botpress": {
+    "file": "botpress.png",
+    "site": "botpress.com"
+  },
   "Brand24": {
     "file": "brand24.png",
     "site": "brand24.com"
+  },
+  "BrandWide": {
+    "file": "meetbrandwide.png",
+    "site": "meetbrandwide.com"
   },
   "BrightLocal": {
     "file": "brightlocal.png",
@@ -55,6 +83,10 @@
     "file": "broadly.png",
     "site": "broadly.com"
   },
+  "BuyerGenomics": {
+    "file": "buyergenomics.png",
+    "site": "buyergenomics.com"
+  },
   "Caliber": {
     "file": "groupcaliber.png",
     "site": "groupcaliber.com"
@@ -62,6 +94,10 @@
   "Canary Technologies": {
     "file": "canarytechnologies.png",
     "site": "canarytechnologies.com"
+  },
+  "Chatmeter": {
+    "file": "chatmeter.png",
+    "site": "chatmeter.com"
   },
   "Chatmeter (now Alchemer Reputation Management)": {
     "file": "chatmeter.png",
@@ -71,6 +107,10 @@
     "file": "chattermill.png",
     "site": "chattermill.com"
   },
+  "ClearCOGS": {
+    "file": "clearcogs.png",
+    "site": "clearcogs.com"
+  },
   "Cloutly": {
     "file": "cloutly.png",
     "site": "cloutly.com"
@@ -79,13 +119,37 @@
     "file": "club-os.png",
     "site": "club-os.com"
   },
+  "Como": {
+    "file": "como.png",
+    "site": "como.com"
+  },
   "Connexup": {
     "file": "connexup.png",
     "site": "connexup.ai"
   },
+  "ConverseNow": {
+    "file": "conversenow.png",
+    "site": "conversenow.ai"
+  },
+  "Crunchtime": {
+    "file": "crunchtime.png",
+    "site": "crunchtime.com"
+  },
   "Customer Alliance": {
     "file": "customer-alliance.png",
     "site": "customer-alliance.com"
+  },
+  "DataDelivers": {
+    "file": "datadelivers.png",
+    "site": "datadelivers.com"
+  },
+  "Delighted": {
+    "file": "delighted.png",
+    "site": "delighted.com"
+  },
+  "Deliverect": {
+    "file": "deliverect.png",
+    "site": "deliverect.com"
   },
   "DemandHub": {
     "file": "demandhub.png",
@@ -127,6 +191,10 @@
     "file": "fishbowl.png",
     "site": "fishbowl.com"
   },
+  "Fivestars": {
+    "file": "sumup.png",
+    "site": "sumup.com"
+  },
   "Fivestars by SumUp": {
     "file": "sumup.png",
     "site": "sumup.com"
@@ -134,6 +202,22 @@
   "Fivestars by SumUp (SumUp Connect)": {
     "file": "sumup.png",
     "site": "sumup.com"
+  },
+  "Forsta": {
+    "file": "forsta.png",
+    "site": "forsta.com"
+  },
+  "Fourth": {
+    "file": "fourth.png",
+    "site": "fourth.com"
+  },
+  "FranConnect": {
+    "file": "franconnect.png",
+    "site": "franconnect.com"
+  },
+  "Freshchat": {
+    "file": "freshworks.png",
+    "site": "freshworks.com"
   },
   "Freshdesk": {
     "file": "freshdesk.png",
@@ -171,6 +255,10 @@
     "file": "helpscout.png",
     "site": "helpscout.com"
   },
+  "Hi Auto": {
+    "file": "hi.png",
+    "site": "hi.auto"
+  },
   "HiJiffy": {
     "file": "hijiffy.png",
     "site": "hijiffy.com"
@@ -178,6 +266,10 @@
   "Hootsuite": {
     "file": "hootsuite.png",
     "site": "hootsuite.com"
+  },
+  "HotSchedules": {
+    "file": "hotschedules.png",
+    "site": "hotschedules.com"
   },
   "Housecall Pro": {
     "file": "housecallpro.png",
@@ -187,6 +279,10 @@
     "file": "hubspot.png",
     "site": "hubspot.com"
   },
+  "Hyperleap AI": {
+    "file": "hyperleap.png",
+    "site": "hyperleap.ai"
+  },
   "Incentivio": {
     "file": "incentivio.png",
     "site": "incentivio.com"
@@ -194,6 +290,10 @@
   "InMoment": {
     "file": "inmoment.png",
     "site": "inmoment.com"
+  },
+  "Intercom": {
+    "file": "intercom.png",
+    "site": "intercom.com"
   },
   "Intercom (by Fin, a Salesforce company)": {
     "file": "intercom.png",
@@ -203,21 +303,57 @@
     "file": "getjobber.png",
     "site": "getjobber.com"
   },
+  "Jolt": {
+    "file": "jolt.png",
+    "site": "jolt.com"
+  },
+  "Jotform": {
+    "file": "jotform.png",
+    "site": "jotform.com"
+  },
   "Kenect": {
     "file": "kenect.png",
     "site": "kenect.com"
+  },
+  "Kitro": {
+    "file": "kitro.png",
+    "site": "kitro.ch"
   },
   "Kustomer": {
     "file": "kustomer.png",
     "site": "kustomer.com"
   },
+  "Landbot": {
+    "file": "landbot.png",
+    "site": "landbot.io"
+  },
+  "Legion": {
+    "file": "legion.png",
+    "site": "legion.co"
+  },
+  "Lightspeed": {
+    "file": "lightspeedhq.png",
+    "site": "lightspeedhq.com"
+  },
   "Lightspeed Loyalty": {
     "file": "lightspeedhq.png",
     "site": "lightspeedhq.com"
   },
+  "Lineup.ai": {
+    "file": "lineup.png",
+    "site": "lineup.ai"
+  },
   "LiveAgent": {
     "file": "liveagent.png",
     "site": "liveagent.com"
+  },
+  "Loman": {
+    "file": "loman.png",
+    "site": "loman.ai"
+  },
+  "Lumiform": {
+    "file": "lumiformapp.png",
+    "site": "lumiformapp.com"
   },
   "Lunchbox": {
     "file": "lunchbox.png",
@@ -231,9 +367,25 @@
     "file": "malou.png",
     "site": "malou.io"
   },
+  "ManyChat": {
+    "file": "manychat.png",
+    "site": "manychat.com"
+  },
+  "Mapchise": {
+    "file": "mapchise.png",
+    "site": "mapchise.com"
+  },
   "MARA": {
     "file": "mara-solutions.png",
     "site": "mara-solutions.com"
+  },
+  "MarginEdge": {
+    "file": "marginedge.png",
+    "site": "marginedge.com"
+  },
+  "MarketMan": {
+    "file": "marketman.png",
+    "site": "marketman.com"
   },
   "Marqii": {
     "file": "marqii.png",
@@ -242,6 +394,10 @@
   "Medallia": {
     "file": "medallia.png",
     "site": "medallia.com"
+  },
+  "Miso Robotics": {
+    "file": "misorobotics.png",
+    "site": "misorobotics.com"
   },
   "Momos": {
     "file": "momos.png",
@@ -259,6 +415,14 @@
     "file": "semperi.png",
     "site": "semperi.com"
   },
+  "Nuxa.ai": {
+    "file": "semperi.png",
+    "site": "semperi.com"
+  },
+  "Olo": {
+    "file": "olo.png",
+    "site": "olo.com"
+  },
   "Olo Engage": {
     "file": "olo.png",
     "site": "olo.com"
@@ -267,9 +431,33 @@
     "file": "opentable.png",
     "site": "opentable.com"
   },
+  "Operandio": {
+    "file": "operandio.png",
+    "site": "operandio.com"
+  },
+  "Oracle Food & Beverage Analytics": {
+    "file": "oracle.png",
+    "site": "oracle.com"
+  },
+  "Otter": {
+    "file": "tryotter.png",
+    "site": "tryotter.com"
+  },
+  "Otter Pulse": {
+    "file": "tryotter.png",
+    "site": "tryotter.com"
+  },
   "Ovation": {
     "file": "ovationup.png",
     "site": "ovationup.com"
+  },
+  "OvationUp": {
+    "file": "ovationup.png",
+    "site": "ovationup.com"
+  },
+  "Owner.com": {
+    "file": "owner.png",
+    "site": "owner.com"
   },
   "PAR Punchh": {
     "file": "punchh.png",
@@ -287,6 +475,10 @@
     "file": "podium.png",
     "site": "podium.com"
   },
+  "Popmenu": {
+    "file": "popmenu.png",
+    "site": "popmenu.com"
+  },
   "PowerReviews": {
     "file": "powerreviews.png",
     "site": "powerreviews.com"
@@ -295,7 +487,27 @@
     "file": "praising.png",
     "site": "praising.ai"
   },
+  "PreciTaste": {
+    "file": "precitaste.png",
+    "site": "precitaste.com"
+  },
+  "Presto": {
+    "file": "presto.png",
+    "site": "presto.com"
+  },
+  "Presto Automation": {
+    "file": "presto.png",
+    "site": "presto.com"
+  },
+  "Punchh": {
+    "file": "punchh.png",
+    "site": "punchh.com"
+  },
   "Qualtrics": {
+    "file": "qualtrics.png",
+    "site": "qualtrics.com"
+  },
+  "Qualtrics XM": {
     "file": "qualtrics.png",
     "site": "qualtrics.com"
   },
@@ -322,6 +534,14 @@
   "Reputation": {
     "file": "reputation.png",
     "site": "reputation.com"
+  },
+  "Reputation.com": {
+    "file": "reputation.png",
+    "site": "reputation.com"
+  },
+  "Restaurant365": {
+    "file": "restaurant365.png",
+    "site": "restaurant365.com"
   },
   "Resy": {
     "file": "resy.png",
@@ -351,6 +571,10 @@
     "file": "rioseo.png",
     "site": "rioseo.com"
   },
+  "Salesforce Service Cloud": {
+    "file": "salesforce.png",
+    "site": "salesforce.com"
+  },
   "Salesforce Service Cloud (Agentforce Service)": {
     "file": "salesforce.png",
     "site": "salesforce.com"
@@ -371,6 +595,18 @@
     "file": "shijigroup.png",
     "site": "shijigroup.com"
   },
+  "Slang": {
+    "file": "slang.png",
+    "site": "slang.ai"
+  },
+  "Slang AI": {
+    "file": "slang.png",
+    "site": "slang.ai"
+  },
+  "Sling": {
+    "file": "getsling.png",
+    "site": "getsling.com"
+  },
   "SMG": {
     "file": "smg.png",
     "site": "smg.com"
@@ -382,6 +618,10 @@
   "SOCi": {
     "file": "soci.png",
     "site": "soci.ai"
+  },
+  "SoundHound AI": {
+    "file": "soundhound.png",
+    "site": "soundhound.com"
   },
   "SpotOn": {
     "file": "spoton.png",
@@ -399,6 +639,10 @@
     "file": "sproutsocial.png",
     "site": "sproutsocial.com"
   },
+  "Square for Franchises": {
+    "file": "squareup.png",
+    "site": "squareup.com"
+  },
   "Stamp Me": {
     "file": "stampme.png",
     "site": "stampme.com"
@@ -407,13 +651,25 @@
     "file": "superorder.png",
     "site": "superorder.com"
   },
+  "Survey Sparrow": {
+    "file": "surveysparrow.png",
+    "site": "surveysparrow.com"
+  },
   "SurveyMonkey": {
     "file": "surveymonkey.png",
     "site": "surveymonkey.com"
   },
+  "SurveySparrow": {
+    "file": "surveysparrow.png",
+    "site": "surveysparrow.com"
+  },
   "Swell": {
     "file": "swellcx.png",
     "site": "swellcx.com"
+  },
+  "SynergySuite": {
+    "file": "synergysuite.png",
+    "site": "synergysuite.com"
   },
   "Synup": {
     "file": "synup.png",
@@ -423,6 +679,10 @@
     "file": "tattleapp.png",
     "site": "get.tattleapp.com"
   },
+  "Tenzo": {
+    "file": "gotenzo.png",
+    "site": "gotenzo.com"
+  },
   "Thanx": {
     "file": "thanx.png",
     "site": "thanx.com"
@@ -431,17 +691,37 @@
     "file": "theforkmanager.png",
     "site": "theforkmanager.com"
   },
+  "Thematic": {
+    "file": "getthematic.png",
+    "site": "getthematic.com"
+  },
   "Tidio": {
     "file": "tidio.png",
     "site": "tidio.com"
   },
+  "Toast": {
+    "file": "toasttab.png",
+    "site": "pos.toasttab.com"
+  },
   "Toast Loyalty": {
+    "file": "toasttab.png",
+    "site": "pos.toasttab.com"
+  },
+  "Toast POS": {
     "file": "toasttab.png",
     "site": "pos.toasttab.com"
   },
   "Toast Tables": {
     "file": "toasttab.png",
     "site": "pos.toasttab.com"
+  },
+  "TouchBistro": {
+    "file": "touchbistro.png",
+    "site": "touchbistro.com"
+  },
+  "TripeSeat": {
+    "file": "tripleseat.png",
+    "site": "tripleseat.com"
   },
   "Trustpilot": {
     "file": "trustpilot.png",
@@ -451,6 +731,10 @@
     "file": "trustyou.png",
     "site": "trustyou.com"
   },
+  "Typeform": {
+    "file": "typeform.png",
+    "site": "typeform.com"
+  },
   "Uberall": {
     "file": "uberall.png",
     "site": "uberall.com"
@@ -458,6 +742,10 @@
   "Vendasta": {
     "file": "vendasta.png",
     "site": "vendasta.com"
+  },
+  "Voiceflow": {
+    "file": "voiceflow.png",
+    "site": "voiceflow.com"
   },
   "Way Car Wash": {
     "file": "way.png",
@@ -470,6 +758,10 @@
   "Widewail": {
     "file": "widewail.png",
     "site": "widewail.com"
+  },
+  "xtraCHEF": {
+    "file": "toasttab.png",
+    "site": "pos.toasttab.com"
   },
   "Yelp Guest Manager": {
     "file": "yelp.png",
@@ -491,8 +783,16 @@
     "file": "zendesk.png",
     "site": "zendesk.com"
   },
+  "Zenput": {
+    "file": "zenput.png",
+    "site": "zenput.com"
+  },
   "Zoho Desk": {
     "file": "zoho.png",
     "site": "zoho.com"
+  },
+  "Zonka Feedback": {
+    "file": "zonkafeedback.png",
+    "site": "zonkafeedback.com"
   }
 }
