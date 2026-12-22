@@ -283,6 +283,15 @@ export function addTableLogos(root: ParentNode, logos: Record<string, string> = 
         for (const badge of badges) badge.dataset.toolBadge = ""
         const headers = Array.from(table.querySelectorAll<HTMLElement>("th, th span")).filter(el => !el.children.length)
         for (const el of [...headers, ...badges]) el.textContent = sentenceCase(el.textContent ?? "")
+        // Three or more columns (not counting "#") are too wide for a phone: there each row stacks,
+        // with the column's header as a label above each detail.
+        const columns = Array.from(table.rows[0]?.cells ?? []).map(cell => cell.textContent?.trim() ?? "")
+        if (columns.filter(name => name !== "#").length < 3) continue
+        table.dataset.toolStack = ""
+        for (const link of links) {
+            const nameCell = link.closest("td")!
+            for (const cell of Array.from(link.closest("tr")!.cells)) if (cell.cellIndex > nameCell.cellIndex) cell.dataset.label = columns[cell.cellIndex] ?? ""
+        }
     }
 }
 
@@ -304,12 +313,23 @@ const TABLE_CSS = `
 [data-tool-table] [data-table-tool] a:hover{color:#D73E33!important;text-decoration-color:currentColor!important}
 [data-tool-table=numbered] td:first-child{color:#595959!important;font-size:14px!important;font-weight:500!important;font-variant-numeric:tabular-nums}
 [data-tool-table=numbered] [data-tool-pick] td:first-child{color:#D73E33!important;font-weight:700!important}
+div:has(>[data-tool-table]){box-sizing:border-box}
 #cmp .wrap{border-color:#EAEAEA;border-radius:16px}
 #cmp .tabs{background:#fff;border-color:#EAEAEA;border-radius:16px}
 #cmp .tabs label{padding:8px 20px;border-radius:12px;color:#15181E;font-size:14px;line-height:24px;font-weight:600}
 #cmp .tabs label:hover{background:#F9F9F9}
 [data-tool-badge]{display:inline-block!important;padding:4px 10px!important;border-radius:999px!important;font-size:12px!important;line-height:16px!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap}
-@media (max-width:640px){[data-table-tool]{gap:8px}[data-table-logo]{width:24px;height:24px;border-radius:6px}[data-tool-table] th,[data-tool-table] td{padding:12px 10px!important}[data-tool-table=numbered] th:first-child,[data-tool-table=numbered] td:first-child{display:none}#cmp .tabs label{padding:6px 10px;font-size:13px}#cmp td.p{width:44%}#cmp .badge{margin:6px 0 0 32px}}
+@media (max-width:640px){[data-table-tool]{gap:8px}[data-table-logo]{width:24px;height:24px;border-radius:6px}[data-tool-table] th,[data-tool-table] td{padding:12px 10px!important}[data-tool-table=numbered] th:first-child,[data-tool-table=numbered] td:first-child{display:none}#cmp .tabs label{padding:6px 8px;font-size:13px}#cmp td.p{width:44%}[data-tool-table] [data-table-tool] a{font-size:15px}
+[data-tool-table]:not([data-tool-stack]) [data-tool-badge]{display:block!important;width:max-content;margin:6px 0 0 32px!important}
+[data-tool-table] td,[data-tool-table] td>div{white-space:normal!important;flex-wrap:wrap!important}
+[data-tool-stack]{display:block!important;width:100%!important;min-width:0!important}
+[data-tool-stack] thead{display:none!important}
+[data-tool-stack] tbody{display:block}
+[data-tool-stack] tbody tr{display:block;padding:14px 12px;border-bottom:1px solid #EAEAEA!important}
+[data-tool-stack] tbody tr:last-child{border-bottom:0!important}
+[data-tool-stack] tbody td{display:block;width:auto!important;min-width:0!important;max-width:none!important;padding:0!important;border:0!important;text-align:left!important;white-space:normal!important}
+[data-tool-stack] tbody td[data-label]{margin-top:10px!important}
+[data-tool-stack] td[data-label]::before{content:attr(data-label);display:block;color:#595959;font-size:12px;line-height:16px;font-weight:600}}
 `
 
 type Props = { embeds: string; spacing: number; h2: number; h3: number }
