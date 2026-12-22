@@ -1,0 +1,498 @@
+{
+  "ABC Fitness": {
+    "file": "abc-fitness.png",
+    "site": "abcfitness.com"
+  },
+  "Ada": {
+    "file": "ada.png",
+    "site": "ada.cx"
+  },
+  "Aircall": {
+    "file": "aircall.png",
+    "site": "aircall.io"
+  },
+  "Akia": {
+    "file": "akia.png",
+    "site": "akia.com"
+  },
+  "Alchemer Reputation Management": {
+    "file": "alchemer-reputation-management.png",
+    "site": "chatmeter.com"
+  },
+  "Alchemer Survey": {
+    "file": "alchemer-survey.png",
+    "site": "alchemer.com"
+  },
+  "Asksuite": {
+    "file": "asksuite.png",
+    "site": "asksuite.com"
+  },
+  "Bazaarvoice": {
+    "file": "bazaarvoice.png",
+    "site": "bazaarvoice.com"
+  },
+  "Bikky": {
+    "file": "bikky.png",
+    "site": "bikky.com"
+  },
+  "Birdeye": {
+    "file": "birdeye.png",
+    "site": "birdeye.com"
+  },
+  "Bookboost": {
+    "file": "bookboost.png",
+    "site": "bookboost.io"
+  },
+  "Brand24": {
+    "file": "brand24.png",
+    "site": "brand24.com"
+  },
+  "BrightLocal": {
+    "file": "brightlocal.png",
+    "site": "brightlocal.com"
+  },
+  "Broadly": {
+    "file": "broadly.png",
+    "site": "broadly.com"
+  },
+  "Caliber": {
+    "file": "caliber.png",
+    "site": "groupcaliber.com"
+  },
+  "Canary Technologies": {
+    "file": "canary-technologies.png",
+    "site": "canarytechnologies.com"
+  },
+  "Chatmeter (now Alchemer Reputation Management)": {
+    "file": "chatmeter-now-alchemer-reputation-management.png",
+    "site": "chatmeter.com"
+  },
+  "Chattermill": {
+    "file": "chattermill.png",
+    "site": "chattermill.com"
+  },
+  "Cloutly": {
+    "file": "cloutly.png",
+    "site": "cloutly.com"
+  },
+  "Club OS": {
+    "file": "club-os.png",
+    "site": "club-os.com"
+  },
+  "Connexup": {
+    "file": "connexup.png",
+    "site": "connexup.ai"
+  },
+  "Customer Alliance": {
+    "file": "customer-alliance.png",
+    "site": "customer-alliance.com"
+  },
+  "DemandHub": {
+    "file": "demandhub.png",
+    "site": "demandhub.co"
+  },
+  "Digital Air Strike": {
+    "file": "digital-air-strike.png",
+    "site": "digitalairstrike.com"
+  },
+  "DRB": {
+    "file": "drb.png",
+    "site": "drb.com"
+  },
+  "Drift": {
+    "file": "drift.png",
+    "site": "drift.com"
+  },
+  "Duve": {
+    "file": "duve.png",
+    "site": "duve.com"
+  },
+  "Eat App": {
+    "file": "eat-app.png",
+    "site": "eatapp.co"
+  },
+  "Eat App Review Management": {
+    "file": "eat-app-review-management.png",
+    "site": "eatapp.co"
+  },
+  "EverWash": {
+    "file": "everwash.png",
+    "site": "everwash.com"
+  },
+  "Feefo": {
+    "file": "feefo.png",
+    "site": "business.feefo.com"
+  },
+  "Fishbowl by GoTab": {
+    "file": "fishbowl-by-gotab.png",
+    "site": "fishbowl.com"
+  },
+  "Fivestars by SumUp": {
+    "file": "fivestars-by-sumup.png",
+    "site": "sumup.com"
+  },
+  "Fivestars by SumUp (SumUp Connect)": {
+    "file": "fivestars-by-sumup-sumup-connect.png",
+    "site": "sumup.com"
+  },
+  "Freshdesk": {
+    "file": "freshdesk.png",
+    "site": "freshdesk.com"
+  },
+  "Front": {
+    "file": "front.png",
+    "site": "front.com"
+  },
+  "GatherUp": {
+    "file": "gatherup.png",
+    "site": "gatherup.com"
+  },
+  "Gladly": {
+    "file": "gladly.png",
+    "site": "gladly.com"
+  },
+  "Gorgias": {
+    "file": "gorgias.png",
+    "site": "gorgias.com"
+  },
+  "Grade.us": {
+    "file": "grade-us.png",
+    "site": "grade.us"
+  },
+  "GuestRevu": {
+    "file": "guestrevu.png",
+    "site": "guestrevu.com"
+  },
+  "Hapana": {
+    "file": "hapana.png",
+    "site": "hapana.com"
+  },
+  "Help Scout": {
+    "file": "help-scout.png",
+    "site": "helpscout.com"
+  },
+  "HiJiffy": {
+    "file": "hijiffy.png",
+    "site": "hijiffy.com"
+  },
+  "Hootsuite": {
+    "file": "hootsuite.png",
+    "site": "hootsuite.com"
+  },
+  "Housecall Pro": {
+    "file": "housecall-pro.png",
+    "site": "housecallpro.com"
+  },
+  "HubSpot Service Hub": {
+    "file": "hubspot-service-hub.png",
+    "site": "hubspot.com"
+  },
+  "Incentivio": {
+    "file": "incentivio.png",
+    "site": "incentivio.com"
+  },
+  "InMoment": {
+    "file": "inmoment.png",
+    "site": "inmoment.com"
+  },
+  "Intercom (by Fin, a Salesforce company)": {
+    "file": "intercom-by-fin-a-salesforce-company.png",
+    "site": "intercom.com"
+  },
+  "Jobber": {
+    "file": "jobber.png",
+    "site": "getjobber.com"
+  },
+  "Kenect": {
+    "file": "kenect.png",
+    "site": "kenect.com"
+  },
+  "Kustomer": {
+    "file": "kustomer.png",
+    "site": "kustomer.com"
+  },
+  "Lightspeed Loyalty": {
+    "file": "lightspeed-loyalty.png",
+    "site": "lightspeedhq.com"
+  },
+  "LiveAgent": {
+    "file": "liveagent.png",
+    "site": "liveagent.com"
+  },
+  "Lunchbox": {
+    "file": "lunchbox.png",
+    "site": "lunchbox.io"
+  },
+  "MagicReply": {
+    "file": "magicreply.png",
+    "site": "magicreply.ai"
+  },
+  "Malou": {
+    "file": "malou.png",
+    "site": "malou.io"
+  },
+  "MARA": {
+    "file": "mara.png",
+    "site": "mara-solutions.com"
+  },
+  "Marqii": {
+    "file": "marqii.png",
+    "site": "marqii.com"
+  },
+  "Medallia": {
+    "file": "medallia.png",
+    "site": "medallia.com"
+  },
+  "Momos": {
+    "file": "momos.png",
+    "site": "momos.com"
+  },
+  "NexHealth": {
+    "file": "nexhealth.png",
+    "site": "nexhealth.com"
+  },
+  "NiceJob": {
+    "file": "nicejob.png",
+    "site": "get.nicejob.com"
+  },
+  "Nuxa (now Semperi)": {
+    "file": "nuxa-now-semperi.png",
+    "site": "semperi.com"
+  },
+  "Olo Engage": {
+    "file": "olo-engage.png",
+    "site": "olo.com"
+  },
+  "OpenTable": {
+    "file": "opentable.png",
+    "site": "opentable.com"
+  },
+  "Ovation": {
+    "file": "ovation.png",
+    "site": "ovationup.com"
+  },
+  "PAR Punchh": {
+    "file": "par-punchh.png",
+    "site": "punchh.com"
+  },
+  "Paytronix": {
+    "file": "paytronix.png",
+    "site": "paytronix.com"
+  },
+  "Pluspoint": {
+    "file": "pluspoint.png",
+    "site": "pluspoint.io"
+  },
+  "Podium": {
+    "file": "podium.png",
+    "site": "podium.com"
+  },
+  "PowerReviews": {
+    "file": "powerreviews.png",
+    "site": "powerreviews.com"
+  },
+  "Praising.ai": {
+    "file": "praising-ai.png",
+    "site": "praising.ai"
+  },
+  "Qualtrics": {
+    "file": "qualtrics.png",
+    "site": "qualtrics.com"
+  },
+  "Quivio by Sonny's": {
+    "file": "quivio-by-sonny-s.png",
+    "site": "sonnysdirect.com"
+  },
+  "rater8": {
+    "file": "rater8.png",
+    "site": "rater8.com"
+  },
+  "Re:amaze": {
+    "file": "re-amaze.png",
+    "site": "reamaze.com"
+  },
+  "RepliFast": {
+    "file": "replifast.png",
+    "site": "replifast.com"
+  },
+  "RepuGen": {
+    "file": "repugen.png",
+    "site": "repugen.com"
+  },
+  "Reputation": {
+    "file": "reputation.png",
+    "site": "reputation.com"
+  },
+  "Resy": {
+    "file": "resy.png",
+    "site": "resy.com"
+  },
+  "RevenueWell": {
+    "file": "revenuewell.png",
+    "site": "revenuewell.com"
+  },
+  "REVIEWS.io": {
+    "file": "reviews-io.png",
+    "site": "reviews.io"
+  },
+  "ReviewTrackers": {
+    "file": "reviewtrackers.png",
+    "site": "reviewtrackers.com"
+  },
+  "Revinate": {
+    "file": "revinate.png",
+    "site": "revinate.com"
+  },
+  "Rinsed": {
+    "file": "rinsed.png",
+    "site": "rinsed.co"
+  },
+  "Rio SEO": {
+    "file": "rio-seo.png",
+    "site": "rioseo.com"
+  },
+  "Salesforce Service Cloud (Agentforce Service)": {
+    "file": "salesforce-service-cloud-agentforce-service.png",
+    "site": "salesforce.com"
+  },
+  "Semrush Local": {
+    "file": "semrush-local.png",
+    "site": "semrush.com"
+  },
+  "ServiceTitan Marketing Pro Reputation": {
+    "file": "servicetitan-marketing-pro-reputation.png",
+    "site": "servicetitan.com"
+  },
+  "SevenRooms": {
+    "file": "sevenrooms.png",
+    "site": "sevenrooms.com"
+  },
+  "Shiji ReviewPro": {
+    "file": "shiji-reviewpro.png",
+    "site": "shijigroup.com"
+  },
+  "SMG": {
+    "file": "smg.png",
+    "site": "smg.com"
+  },
+  "SMG (Service Management Group)": {
+    "file": "smg-service-management-group.png",
+    "site": "smg.com"
+  },
+  "SOCi": {
+    "file": "soci.png",
+    "site": "soci.ai"
+  },
+  "SpotOn": {
+    "file": "spoton.png",
+    "site": "spoton.com"
+  },
+  "SpotOn Loyalty": {
+    "file": "spoton-loyalty.png",
+    "site": "spoton.com"
+  },
+  "Sprinklr Service": {
+    "file": "sprinklr-service.png",
+    "site": "sprinklr.com"
+  },
+  "Sprout Social": {
+    "file": "sprout-social.png",
+    "site": "sproutsocial.com"
+  },
+  "Stamp Me": {
+    "file": "stamp-me.png",
+    "site": "stampme.com"
+  },
+  "Superorder": {
+    "file": "superorder.png",
+    "site": "superorder.com"
+  },
+  "SurveyMonkey": {
+    "file": "surveymonkey.png",
+    "site": "surveymonkey.com"
+  },
+  "Swell": {
+    "file": "swell.png",
+    "site": "swellcx.com"
+  },
+  "Synup": {
+    "file": "synup.png",
+    "site": "synup.com"
+  },
+  "Tattle": {
+    "file": "tattle.png",
+    "site": "get.tattleapp.com"
+  },
+  "Thanx": {
+    "file": "thanx.png",
+    "site": "thanx.com"
+  },
+  "TheFork Manager": {
+    "file": "thefork-manager.png",
+    "site": "theforkmanager.com"
+  },
+  "Tidio": {
+    "file": "tidio.png",
+    "site": "tidio.com"
+  },
+  "Toast Loyalty": {
+    "file": "toast-loyalty.png",
+    "site": "pos.toasttab.com"
+  },
+  "Toast Tables": {
+    "file": "toast-tables.png",
+    "site": "pos.toasttab.com"
+  },
+  "Trustpilot": {
+    "file": "trustpilot.png",
+    "site": "business.trustpilot.com"
+  },
+  "TrustYou": {
+    "file": "trustyou.png",
+    "site": "trustyou.com"
+  },
+  "Uberall": {
+    "file": "uberall.png",
+    "site": "uberall.com"
+  },
+  "Vendasta": {
+    "file": "vendasta.png",
+    "site": "vendasta.com"
+  },
+  "Way Car Wash": {
+    "file": "way-car-wash.png",
+    "site": "way.com"
+  },
+  "Weave": {
+    "file": "weave.png",
+    "site": "getweave.com"
+  },
+  "Widewail": {
+    "file": "widewail.png",
+    "site": "widewail.com"
+  },
+  "Yelp Guest Manager": {
+    "file": "yelp-guest-manager.png",
+    "site": "business.yelp.com"
+  },
+  "Yext": {
+    "file": "yext.png",
+    "site": "yext.com"
+  },
+  "Yotpo Reviews": {
+    "file": "yotpo-reviews.png",
+    "site": "yotpo.com"
+  },
+  "Zenchef": {
+    "file": "zenchef.png",
+    "site": "zenchef.com"
+  },
+  "Zendesk": {
+    "file": "zendesk.png",
+    "site": "zendesk.com"
+  },
+  "Zoho Desk": {
+    "file": "zoho-desk.png",
+    "site": "zoho.com"
+  }
+}

@@ -24,7 +24,8 @@
     "banners": "node scripts/add-banners.mjs",
     "featured-images": "node scripts/add-featured-images.mjs",
     "drafts": "node scripts/set-drafts.mjs",
-    "release": "node scripts/release-next.mjs"
+    "release": "node scripts/release-next.mjs",
+    "tool-logos": "node scripts/tool-logos.mjs"
   },
   "dependencies": {
     "acorn": "^8.14.0",

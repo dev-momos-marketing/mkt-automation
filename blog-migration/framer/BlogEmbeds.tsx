@@ -18,12 +18,25 @@
 //   article. The CSS is in the server's HTML, so the headings never jump. The same CSS gives
 //   numbered lists small, light number circles and keeps the text (and the frame around it)
 //   within the screen's width on tablets and phones.
+// - It puts a tool's logo before its numbered H2 ("2. Medallia"), for the tools in TOOL_LOGOS.
 import { useEffect, useRef } from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 
 const MARKER = /^\s*⟦embed:([A-Za-z0-9_-]+)⟧\s*$/
 const BLOCK = /<template data-embed="([A-Za-z0-9_-]+)">\n?([\s\S]*?)\n?<\/template>/g
 const MESSAGE = "momos-blog-embed:height"
+
+// Tool name, as in its heading → its logo in Framer. Written by npm run tool-logos -- --apply.
+// tool-logos:start
+const TOOL_LOGOS: Record<string, string> = {}
+// tool-logos:end
+
+// "2. Medallia" → Medallia's logo; "5. Alchemer Reputation Management (formerly Chatmeter)" too.
+// Headings that don't start with a number, and tools without a logo, get none.
+export function toolLogo(heading: string, logos: Record<string, string> = TOOL_LOGOS): string | undefined {
+    const name = heading.trim().match(/^\d+\.\s+(.+?)(?:\s*\([^)]*\))?$/)?.[1]
+    return name && Object.prototype.hasOwnProperty.call(logos, name) ? logos[name] : undefined
+}
 
 type Props = { embeds: string; spacing: number; h2: number; h3: number }
 
@@ -41,7 +54,22 @@ export default function BlogEmbeds({ embeds = "", spacing = 24, h2 = 36, h3 = 28
         const sources = ref.current
         const placed = new Map<string, HTMLElement>()
 
+        // The logo is a CSS ::before on the heading, so the heading's own content isn't touched.
+        const addLogos = () => {
+            for (const h of Array.from(document.querySelectorAll<HTMLElement>('[data-framer-component-type="RichTextContainer"] h2'))) {
+                const logo = toolLogo(h.textContent ?? "")
+                if (logo) {
+                    h.dataset.toolLogo = ""
+                    h.style.setProperty("--tool-logo", `url("${logo}")`)
+                } else if (h.dataset.toolLogo != null) {
+                    delete h.dataset.toolLogo
+                    h.style.removeProperty("--tool-logo")
+                }
+            }
+        }
+
         const place = () => {
+            addLogos()
             for (const p of Array.from(document.querySelectorAll<HTMLElement>("p"))) {
                 const id = p.textContent?.match(MARKER)?.[1]
                 if (!id || p.dataset.embedPlaced) continue
@@ -144,9 +172,15 @@ function headingCss(h2: number, h3: number) {
     const sizes = (a: number, b: number) =>
         `${text} h2{--framer-font-size:${a}px!important;--framer-line-height:1.35!important}` +
         `${text} h3{--framer-font-size:${b}px!important;--framer-line-height:1.4!important}`
+    // Sized in em, so the logo follows the heading's size on tablets and phones.
+    const logos =
+        `${text} h2[data-tool-logo]::before{content:"";display:inline-block;box-sizing:border-box;width:1.2em;height:1.2em;` +
+        `margin:-0.1em 0.35em 0 0;vertical-align:middle;border:1px solid rgba(0,0,0,.1);border-radius:.25em;` +
+        `background:#fff var(--tool-logo) center/contain no-repeat}`
     return (
         fit +
         lists +
+        logos +
         sizes(h2, h3) +
         `@media (max-width:1199px){${sizes(Math.round(h2 * 0.89), Math.round(h3 * 0.89))}}` +
         `@media (max-width:809px){${sizes(Math.round(h2 * 0.72), Math.round(h3 * 0.78))}}`
