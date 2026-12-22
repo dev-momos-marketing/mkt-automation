@@ -9,17 +9,28 @@ const items = [
     { slug: "c", draft: true, publish: "" },
 ]
 
-test("pickNext takes the first queued post that is still a draft", () => {
-    assert.deepEqual(pickNext(["a", "b", "c"], items, "2026-12-15"), { next: "b", left: 1, missing: [] })
+test("pickNext takes the first queued posts that are still drafts, perDay of them", () => {
+    assert.deepEqual(pickNext(["a", "b", "c"], items, "2026-12-15"), { next: ["b"], done: [], left: 1, missing: [] })
+    assert.deepEqual(pickNext(["a", "b", "c"], items, "2026-12-15", 2), { next: ["b", "c"], done: [], left: 0, missing: [] })
 })
 
-test("pickNext does nothing when a queued post already left Draft today", () => {
+test("pickNext counts the queued posts that already left Draft today", () => {
     const live = [{ ...items[0], publish: "2026-12-15" }, ...items.slice(1)]
-    assert.deepEqual(pickNext(["a", "b", "c"], live, "2026-12-15"), { done: "a", missing: [] })
+    assert.deepEqual(pickNext(["a", "b", "c"], live, "2026-12-15"), { next: [], done: ["a"], left: 2, missing: [] })
+    assert.deepEqual(pickNext(["a", "b", "c"], live, "2026-12-15", 2), { next: ["b"], done: ["a"], left: 1, missing: [] })
 })
 
-test("pickNext lists slugs that aren't in Framer and finishes when nothing is a draft", () => {
-    assert.deepEqual(pickNext(["x", "a"], items, "2026-12-15"), { finished: true, missing: ["x"] })
+test("pickNext lists slugs that aren't in Framer and has nothing to do when nothing is a draft", () => {
+    assert.deepEqual(pickNext(["x", "a"], items, "2026-12-15", 2), { next: [], done: [], left: 0, missing: ["x"] })
+})
+
+test("pickNext refuses a perDay that isn't a whole number of 1 or more", () => {
+    for (const perDay of [0, 1.5, "2"]) assert.throws(() => pickNext(["b"], items, "2026-12-15", perDay), /perDay/)
+})
+
+test("the queue file's perDay is valid", () => {
+    const { posts, perDay } = JSON.parse(readFileSync(new URL("../release-queue.json", import.meta.url), "utf8"))
+    assert.doesNotThrow(() => pickNext(posts, [], "2026-12-15", perDay))
 })
 
 test("today uses the time zone", () => {

@@ -1,6 +1,6 @@
-# Blog release: once a day, takes the next post in blog-migration/release-queue.json out of Draft,
-# sets its Publish date to today, then publishes the site and deploys it to momos.com so the post
-# goes live. The deploy also puts live any other unpublished edits in Framer. This is the only
+# Blog release: once a day, takes the next posts in blog-migration/release-queue.json (perDay of them)
+# out of Draft, sets their Publish date to today, then publishes the site and deploys it to momos.com
+# so they go live. The deploy also puts live any other unpublished edits in Framer. This is the only
 # workflow that publishes. Run by hand with "apply" unticked for a dry run.
 name: Blog release
 
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       apply:
-        description: Take the next post out of Draft (leave unticked for a dry run)
+        description: Take the next posts out of Draft (leave unticked for a dry run)
         type: boolean
         default: false
       publish:
@@ -49,7 +49,7 @@ jobs:
           cache-dependency-path: blog-migration/package-lock.json
       - run: npm ci
       - run: npm test
-      - name: Take the next post out of Draft
+      - name: Take the next posts out of Draft
         run: |
           set -o pipefail
           if [ -z "$FRAMER_API_KEY" ]; then
