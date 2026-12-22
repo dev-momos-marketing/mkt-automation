@@ -279,6 +279,6 @@ To turn Draft back on: **Actions → Blog drafts → Run workflow**, with the po
 
 ## Daily release
 
-The **Blog release** workflow runs every day at 13:07 UTC (8:07 in New York in winter). It takes the next post in `release-queue.json` out of Draft, sets its Publish date to today, then publishes the site and deploys it to momos.com, so the post goes live. Posts already out of Draft are skipped. If a queued post already left Draft that day, it only publishes again, so running it twice is safe. To change the order, edit `release-queue.json`.
+The **Blog release** workflow runs every day at 13:07 UTC (8:07 in New York in winter). It takes the next `perDay` posts (now 2) in `release-queue.json` out of Draft, sets their Publish date to today, then publishes the site and deploys it to momos.com, so the posts go live. Posts already out of Draft are skipped. If that day's posts already left Draft, it only publishes again, so running it twice is safe. To change the order or the number a day, edit `release-queue.json`.
 
-The deploy also puts live any other unpublished edits in Framer at that time. It is the only workflow that publishes. Run it by hand with "apply" unticked for a dry run; untick "publish" to only take the post out of Draft.
+The deploy also puts live any other unpublished edits in Framer at that time. It is the only workflow that publishes. Run it by hand with "apply" unticked for a dry run; untick "publish" to only take the posts out of Draft.

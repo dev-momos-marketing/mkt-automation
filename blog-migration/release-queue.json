@@ -1,5 +1,6 @@
 {
-  "note": "One post a day leaves Draft, in this order. Reorder or remove lines to change the plan. Posts already live are skipped.",
+  "note": "perDay posts leave Draft each day, in this order. Change perDay, or reorder or remove lines to change the plan. Posts already live are skipped.",
+  "perDay": 2,
   "posts": [
     "sevenrooms-alternatives",
     "ovation-alternatives",
