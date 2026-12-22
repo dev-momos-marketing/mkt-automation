@@ -31,3 +31,12 @@ test("every logo in BlogEmbeds is a Framer image for a known tool", () => {
         assert.match(url, /^https:\/\/framerusercontent\.com\/images\//)
     }
 })
+
+test("every tool in the queued posts' comparison tables has a logo in BlogEmbeds", () => {
+    const logos = JSON.parse(source.match(/const TOOL_LOGOS: Record<string, string> = (\{[\s\S]*?\})\n/)[1])
+    for (const slug of JSON.parse(read("release-queue.json")).posts) {
+        const names = [...read(`posts/${slug}.embeds/compare.html`).matchAll(/<td class="p"><a href="#[^"]*">(.*?)<\/a>/g)].map(m => m[1].replaceAll("&amp;", "&").replaceAll("&#39;", "'"))
+        assert.ok(names.length > 0, slug)
+        for (const name of names) assert.ok(toolLogo(`1. ${name}`, logos), `${slug}: ${name}`)
+    }
+})

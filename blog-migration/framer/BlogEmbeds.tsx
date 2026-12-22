@@ -19,6 +19,8 @@
 //   numbered lists small, light number circles and keeps the text (and the frame around it)
 //   within the screen's width on tablets and phones.
 // - It puts a tool's logo before its numbered H2 ("2. Medallia"), for the tools in TOOL_LOGOS.
+// - In a table of tools it puts each tool's small logo before its name, and gives
+//   those tables one look, so the posts' saved code needs no change.
 import { useEffect, useRef } from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 
@@ -113,6 +115,7 @@ const TOOL_LOGOS: Record<string, string> = {
     "Landbot": "https://framerusercontent.com/images/VcfFzcSvBJ1Babx1CdkjWOiPvw.png",
     "Legion": "https://framerusercontent.com/images/ZcXWX8njwBx2dZNqWqhz0t4b0jw.png",
     "Lightspeed": "https://framerusercontent.com/images/vQZYunGR2EilrneesrXGfQYhFNs.png",
+    "Lightspeed Restaurant": "https://framerusercontent.com/images/vQZYunGR2EilrneesrXGfQYhFNs.png",
     "Lightspeed Loyalty": "https://framerusercontent.com/images/vQZYunGR2EilrneesrXGfQYhFNs.png",
     "Lineup.ai": "https://framerusercontent.com/images/nGS3kmI6x8dmKMdpXD5F4mB5g.png",
     "LiveAgent": "https://framerusercontent.com/images/oIBCxcM5MVLszbI4emQ0Q2si2wo.png",
@@ -180,11 +183,13 @@ const TOOL_LOGOS: Record<string, string> = {
     "Shiji ReviewPro": "https://framerusercontent.com/images/lB370MnQXEgrVVDTNZXdqZXx4.png",
     "Slang": "https://framerusercontent.com/images/tGg1PDOeVmUkIhrJ5BbfSUjfrWY.png",
     "Slang AI": "https://framerusercontent.com/images/tGg1PDOeVmUkIhrJ5BbfSUjfrWY.png",
+    "Slang.ai": "https://framerusercontent.com/images/tGg1PDOeVmUkIhrJ5BbfSUjfrWY.png",
     "Sling": "https://framerusercontent.com/images/jcz1Z8b9xmah7ceMZzlD1Vlv4.png",
     "SMG": "https://framerusercontent.com/images/gX7KEAT09aE8P9DKi4Xy8IMkgAM.png",
     "SMG (Service Management Group)": "https://framerusercontent.com/images/gX7KEAT09aE8P9DKi4Xy8IMkgAM.png",
     "SOCi": "https://framerusercontent.com/images/NiFt2caEcaCftCuFDByqjk7r2Q.png",
     "SoundHound AI": "https://framerusercontent.com/images/0xenpht47Z8i1VWZOAgfdQqb0.png",
+    "SoundHound": "https://framerusercontent.com/images/0xenpht47Z8i1VWZOAgfdQqb0.png",
     "SpotOn": "https://framerusercontent.com/images/c3BJEKtG8FCrlxdfMAfb6PXpVBY.png",
     "SpotOn Loyalty": "https://framerusercontent.com/images/c3BJEKtG8FCrlxdfMAfb6PXpVBY.png",
     "Sprinklr Service": "https://framerusercontent.com/images/E18PcsJsMT77rVcYFLgjYUkHcM.png",
@@ -205,6 +210,7 @@ const TOOL_LOGOS: Record<string, string> = {
     "Thematic": "https://framerusercontent.com/images/6uihZYulKsWrpLKVnWPw2Q7UwA.png",
     "Tidio": "https://framerusercontent.com/images/rG3ZsreWFsF5ZK7GXiHixRKvQcE.png",
     "Toast": "https://framerusercontent.com/images/BxCvxIcBEg5Ruxl1N7HQrZemYlY.png",
+    "Toast KDS": "https://framerusercontent.com/images/BxCvxIcBEg5Ruxl1N7HQrZemYlY.png",
     "Toast Loyalty": "https://framerusercontent.com/images/BxCvxIcBEg5Ruxl1N7HQrZemYlY.png",
     "Toast POS": "https://framerusercontent.com/images/BxCvxIcBEg5Ruxl1N7HQrZemYlY.png",
     "Toast Tables": "https://framerusercontent.com/images/BxCvxIcBEg5Ruxl1N7HQrZemYlY.png",
@@ -238,6 +244,73 @@ export function toolLogo(heading: string, logos: Record<string, string> = TOOL_L
     const name = heading.trim().match(/^\d+\.\s+(.+?)(?:\s*\([^)]*\))?$/)?.[1]?.toLowerCase()
     return Object.entries(logos).find(([tool]) => tool.toLowerCase() === name)?.[1]
 }
+
+// "Best Known For" -> "Best known for", "AI Agent" -> "AI agent".
+const sentenceCase = (text: string) => text.trim().replace(/ [A-Z](?=[a-z])/g, letter => letter.toLowerCase())
+
+// Puts each tool's logo before its name in the embed's tables, and marks those tables for TABLE_CSS.
+// A tool's name is the row's first link to a heading on the page. In a table where some tools have
+// a logo, the others get a tile with their first letter, so the names line up. Tables without any
+// known tool are left alone.
+export function addTableLogos(root: ParentNode, logos: Record<string, string> = TOOL_LOGOS) {
+    for (const table of Array.from(root.querySelectorAll("table"))) {
+        if (table.dataset.toolTable != null) continue
+        const links = Array.from(table.rows).flatMap(row => row.querySelector<HTMLAnchorElement>('td a[href*="#"]') ?? [])
+        const names = links.map(link => link.textContent?.trim() ?? "")
+        const found = names.map(name => toolLogo(`1. ${name}`, logos))
+        if (!found.some(Boolean)) continue
+        table.dataset.toolTable = table.rows[0]?.cells[0]?.textContent?.trim() === "#" ? "numbered" : ""
+        links.forEach((link, i) => {
+            if (names[i] === "Momos") link.closest("tr")!.dataset.toolPick = ""
+            const tile = document.createElement("span")
+            tile.dataset.tableLogo = ""
+            tile.setAttribute("aria-hidden", "true")
+            if (found[i]) {
+                const img = document.createElement("img")
+                img.alt = ""
+                img.loading = "lazy"
+                img.src = found[i]!
+                tile.append(img)
+            } else tile.textContent = names[i].charAt(0).toUpperCase()
+            // Logo and name in one box, so a long name wraps next to its logo, not under it.
+            const tool = document.createElement("span")
+            tool.dataset.tableTool = ""
+            link.before(tool)
+            tool.append(tile, link)
+        })
+        // "Best Pick" tags: each generation of posts styled its own (some with a star icon), so mark them for TABLE_CSS.
+        const badges = Array.from(table.querySelectorAll<HTMLElement>("td span")).filter(el => !el.querySelector(":not(svg, svg *)") && /^(best|top) pick$/i.test(el.textContent?.trim() ?? ""))
+        for (const badge of badges) badge.dataset.toolBadge = ""
+        const headers = Array.from(table.querySelectorAll<HTMLElement>("th, th span")).filter(el => !el.children.length)
+        for (const el of [...headers, ...badges]) el.textContent = sentenceCase(el.textContent ?? "")
+    }
+}
+
+// Added to each embed. The posts' tables carry their own, partly inline, styles, hence !important.
+// Colors and shapes follow the Marketing Brand Design System: buttons are rounded rectangles (12px at
+// this size), pills are only for tags such as "Best pick", and labels are in sentence case.
+const TABLE_CSS = `
+[data-table-tool]{display:inline-flex;align-items:center;gap:10px;max-width:100%;vertical-align:middle}
+[data-table-logo]{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:28px;height:28px;overflow:hidden;border:1px solid rgba(21,24,30,.1);border-radius:7px;background:#fff;color:#595959;font-size:13px;font-weight:600;line-height:1}
+[data-table-logo] img{display:block;width:100%;height:100%;object-fit:contain}
+[data-tool-table] thead,[data-tool-table] thead tr,[data-tool-table] th{background:#FBF8F4!important}
+[data-tool-table] th{color:#595959!important;font-size:14px!important;letter-spacing:0!important;text-transform:none!important;border:0!important;border-bottom:1px solid #EAEAEA!important}
+[data-tool-table] tbody tr{background:#fff!important;border:0!important;transition:background .15s}
+[data-tool-table] tbody td{border:0!important;border-bottom:1px solid #EAEAEA!important;color:#4D4D4D!important;font-size:15px!important;vertical-align:middle!important}
+[data-tool-table] tbody tr:last-child td{border-bottom:0!important}
+[data-tool-table] tbody tr:hover{background:#FCFCFC!important}
+[data-tool-table] tbody tr[data-tool-pick]{background:#FFEBEB!important;box-shadow:inset 3px 0 0 #D73E33}
+[data-tool-table] [data-table-tool] a{color:#15181E!important;font-size:16px;line-height:1.35;font-weight:600!important;text-decoration-color:#A0A0A0!important;text-underline-offset:4px!important}
+[data-tool-table] [data-table-tool] a:hover{color:#D73E33!important;text-decoration-color:currentColor!important}
+[data-tool-table=numbered] td:first-child{color:#595959!important;font-size:14px!important;font-weight:500!important;font-variant-numeric:tabular-nums}
+[data-tool-table=numbered] [data-tool-pick] td:first-child{color:#D73E33!important;font-weight:700!important}
+#cmp .wrap{border-color:#EAEAEA;border-radius:16px}
+#cmp .tabs{background:#fff;border-color:#EAEAEA;border-radius:16px}
+#cmp .tabs label{padding:8px 20px;border-radius:12px;color:#15181E;font-size:14px;line-height:24px;font-weight:600}
+#cmp .tabs label:hover{background:#F9F9F9}
+[data-tool-badge]{display:inline-block!important;padding:4px 10px!important;border-radius:999px!important;font-size:12px!important;line-height:16px!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap}
+@media (max-width:640px){[data-table-tool]{gap:8px}[data-table-logo]{width:24px;height:24px;border-radius:6px}[data-tool-table] th,[data-tool-table] td{padding:12px 10px!important}[data-tool-table=numbered] th:first-child,[data-tool-table=numbered] td:first-child{display:none}#cmp .tabs label{padding:6px 10px;font-size:13px}#cmp td.p{width:44%}#cmp .badge{margin:6px 0 0 32px}}
+`
 
 type Props = { embeds: string; spacing: number; h2: number; h3: number }
 
@@ -300,6 +373,10 @@ export default function BlogEmbeds({ embeds = "", spacing = 24, h2 = 36, h3 = 28
                             parsed.innerHTML = html
                             root.appendChild(parsed.content)
                         }
+                        const style = document.createElement("style")
+                        style.textContent = TABLE_CSS
+                        root.appendChild(style)
+                        addTableLogos(root)
                     }
                     placed.set(id, box)
                 }
