@@ -279,7 +279,7 @@ To turn Draft back on: **Actions → Blog drafts → Run workflow**, with the po
 
 ## Tool logos
 
-BlogEmbeds puts a tool's logo before its numbered H2 ("2. Medallia") in every post, so posts need no change. `tool-logos.json` maps each tool's name, as in its heading, to its file in `tool-logos/` (a square PNG) and its site. To add or change one: add the file and the name, run **Actions → Blog tool logos** with "apply" ticked, paste the `TOOL_LOGOS` block it prints into `framer/BlogEmbeds.tsx`, commit, and run **Blog setup**. A tool without a logo shows its heading as before.
+BlogEmbeds puts a tool's logo before its numbered H2 ("2. Medallia") in every post, so posts need no change. `tool-logos.json` maps each tool's name, as in its heading, to its file in `tool-logos/` (a square PNG) and its site. To add or change one: add the file and the name, run **Actions → Blog setup** with "logos" and "apply" ticked, paste the `TOOL_LOGOS` block it prints into `framer/BlogEmbeds.tsx`, commit, and run **Blog setup** with only "apply" ticked. A tool without a logo shows its heading as before.
 
 ## Daily release
 

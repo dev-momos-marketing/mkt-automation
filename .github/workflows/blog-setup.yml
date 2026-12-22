@@ -10,6 +10,10 @@ on:
         description: Make the changes (leave unticked for a dry run)
         type: boolean
         default: false
+      logos:
+        description: Upload the tool logos and print their URLs instead (see Tool logos in the README)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -49,6 +53,6 @@ jobs:
             exit 1
           fi
           status=0
-          npm run -s setup -- ${{ inputs.apply && '--apply' || '' }} 2>&1 | tee setup.log || status=$?
+          npm run -s ${{ inputs.logos && 'tool-logos' || 'setup' }} -- ${{ inputs.apply && '--apply' || '' }} 2>&1 | tee setup.log || status=$?
           { echo "## Blog setup (${{ inputs.apply && 'applied' || 'dry run' }})"; echo; sed 's/^/- /' setup.log; } >> "$GITHUB_STEP_SUMMARY"
           exit $status
