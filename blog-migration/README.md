@@ -277,6 +277,10 @@ Every script that saves posts keeps each post's **Draft** setting (`scripts/draf
 
 To turn Draft back on: **Actions → Blog drafts → Run workflow**, with the post slugs. Leave **apply** unticked first to see which posts would change. Tick **apply** to turn Draft on. Nothing else on the post changes, and it never publishes.
 
+## Tool logos
+
+BlogEmbeds puts a tool's logo before its numbered H2 ("2. Medallia") in every post, so posts need no change. `tool-logos.json` maps each tool's name, as in its heading, to its file in `tool-logos/` (a square PNG) and its site. To add or change one: add the file and the name, run **Actions → Blog setup** with "logos" and "apply" ticked, paste the `TOOL_LOGOS` block it prints into `framer/BlogEmbeds.tsx`, commit, and run **Blog setup** with only "apply" ticked. A tool without a logo shows its heading as before.
+
 ## Daily release
 
 The **Blog release** workflow runs every day at 13:07 UTC (8:07 in New York in winter). It takes the next `perDay` posts (now 2) in `release-queue.json` out of Draft, sets their Publish date to today, then publishes the site and deploys it to momos.com, so the posts go live. Posts already out of Draft are skipped. If that day's posts already left Draft, it only publishes again, so running it twice is safe. To change the order or the number a day, edit `release-queue.json`.
