@@ -279,23 +279,32 @@ export function addTableLogos(root: ParentNode, logos: Record<string, string> = 
 }
 
 // Added to each embed. The posts' tables carry their own, partly inline, styles, hence !important.
+// Colors and shapes follow the Marketing Brand Design System: buttons are rounded rectangles (12px at
+// this size), pills are only for tags such as "Best pick", and labels are in sentence case.
 const TABLE_CSS = `
 [data-table-tool]{display:inline-flex;align-items:center;gap:10px;max-width:100%;vertical-align:middle}
-[data-table-logo]{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:28px;height:28px;overflow:hidden;border:1px solid rgba(21,24,30,.1);border-radius:7px;background:#fff;color:#5B6270;font-size:13px;font-weight:600;line-height:1}
+[data-table-logo]{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:28px;height:28px;overflow:hidden;border:1px solid rgba(21,24,30,.1);border-radius:7px;background:#fff;color:#595959;font-size:13px;font-weight:600;line-height:1}
 [data-table-logo] img{display:block;width:100%;height:100%;object-fit:contain}
-[data-tool-table] thead,[data-tool-table] thead tr,[data-tool-table] th{background:#FAF6F4!important}
-[data-tool-table] th{color:#5B6270!important;font-size:12px!important;border:0!important;border-bottom:1px solid #EAE4E1!important}
+[data-tool-table] thead,[data-tool-table] thead tr,[data-tool-table] th{background:#FBF8F4!important}
+[data-tool-table] th{color:#595959!important;font-size:14px!important;letter-spacing:0!important;text-transform:none!important;border:0!important;border-bottom:1px solid #EAEAEA!important}
 [data-tool-table] tbody tr{background:#fff!important;border:0!important;transition:background .15s}
-[data-tool-table] tbody td{border:0!important;border-bottom:1px solid #F1ECE9!important;color:#353D4D!important;font-size:15px!important;vertical-align:middle!important}
+[data-tool-table] tbody td{border:0!important;border-bottom:1px solid #EAEAEA!important;color:#4D4D4D!important;font-size:15px!important;vertical-align:middle!important}
 [data-tool-table] tbody tr:last-child td{border-bottom:0!important}
-[data-tool-table] tbody tr:hover{background:#FCFAF9!important}
-[data-tool-table] tbody tr[data-tool-pick]{background:#FEF4F3!important;box-shadow:inset 3px 0 0 #D73E33}
-[data-tool-table] [data-table-tool] a{color:#15181E!important;font-size:16px;line-height:1.35;font-weight:600!important;text-decoration-color:#D5CCC8!important;text-underline-offset:4px!important}
+[data-tool-table] tbody tr:hover{background:#FCFCFC!important}
+[data-tool-table] tbody tr[data-tool-pick]{background:#FFEBEB!important;box-shadow:inset 3px 0 0 #D73E33}
+[data-tool-table] [data-table-tool] a{color:#15181E!important;font-size:16px;line-height:1.35;font-weight:600!important;text-decoration-color:#A0A0A0!important;text-underline-offset:4px!important}
 [data-tool-table] [data-table-tool] a:hover{color:#D73E33!important;text-decoration-color:currentColor!important}
-[data-tool-table=numbered] td:first-child{color:#5B6270!important;font-size:14px!important;font-weight:500!important;font-variant-numeric:tabular-nums}
+[data-tool-table=numbered] td:first-child{color:#595959!important;font-size:14px!important;font-weight:500!important;font-variant-numeric:tabular-nums}
 [data-tool-table=numbered] [data-tool-pick] td:first-child{color:#D73E33!important;font-weight:700!important}
-#cmp .wrap{border-color:#EAE4E1}
-@media (max-width:640px){[data-table-tool]{gap:8px}[data-table-logo]{width:24px;height:24px;border-radius:6px}[data-tool-table] th,[data-tool-table] td{padding:12px 10px!important}[data-tool-table=numbered] th:first-child,[data-tool-table=numbered] td:first-child{display:none}#cmp td.p{width:44%}#cmp .badge{margin:6px 0 0 32px}}
+#cmp .wrap{border-color:#EAEAEA;border-radius:16px}
+#cmp th:last-child{text-transform:lowercase!important}
+#cmp th:last-child::first-letter{text-transform:uppercase}
+#cmp .tabs{background:#fff;border-color:#EAEAEA;border-radius:16px}
+#cmp .tabs label{padding:8px 20px;border-radius:12px;color:#15181E;font-size:14px;line-height:24px;font-weight:600}
+#cmp .tabs label:hover{background:#F9F9F9}
+#cmp .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;line-height:16px;letter-spacing:0;text-transform:lowercase}
+#cmp .badge::first-letter{text-transform:uppercase}
+@media (max-width:640px){[data-table-tool]{gap:8px}[data-table-logo]{width:24px;height:24px;border-radius:6px}[data-tool-table] th,[data-tool-table] td{padding:12px 10px!important}[data-tool-table=numbered] th:first-child,[data-tool-table=numbered] td:first-child{display:none}#cmp .tabs label{padding:6px 10px;font-size:13px}#cmp td.p{width:44%}#cmp .badge{margin:6px 0 0 32px}}
 `
 
 type Props = { embeds: string; spacing: number; h2: number; h3: number }
