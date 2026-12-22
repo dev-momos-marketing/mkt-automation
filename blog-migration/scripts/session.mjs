@@ -108,10 +108,8 @@ export async function openBlogSession() {
     // Publishes the site and deploys it to the custom domain (momos.com). Only the Blog release
     // workflow calls this. On main with staging on, publish() goes to staging; deploy() then puts
     // that version on the custom domain once Framer reports it ready.
+    // (framer-api has no isAllowedTo(), so a key that may not publish fails at publish() itself.)
     async function publishAndDeploy({ waitMinutes = 15 } = {}) {
-        for (const action of ["publish", "deploy"]) {
-            if (!(await framer.isAllowedTo(action))) throw new Error(`The Framer API key may not ${action}. Use a key from a user who can publish.`)
-        }
         const { deployment } = await framer.publish()
         console.log(`Published version ${deployment.id}; waiting for Framer to finish it...`)
         let current = deployment
