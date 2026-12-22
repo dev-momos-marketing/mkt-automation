@@ -245,6 +245,9 @@ export function toolLogo(heading: string, logos: Record<string, string> = TOOL_L
     return Object.entries(logos).find(([tool]) => tool.toLowerCase() === name)?.[1]
 }
 
+// "Best Known For" -> "Best known for", "AI Agent" -> "AI agent".
+const sentenceCase = (text: string) => text.trim().replace(/ [A-Z](?=[a-z])/g, letter => letter.toLowerCase())
+
 // Puts each tool's logo before its name in the embed's tables, and marks those tables for TABLE_CSS.
 // A tool's name is the row's first link to a heading on the page. In a table where some tools have
 // a logo, the others get a tile with their first letter, so the names line up. Tables without any
@@ -275,6 +278,11 @@ export function addTableLogos(root: ParentNode, logos: Record<string, string> = 
             link.before(tool)
             tool.append(tile, link)
         })
+        // "Best Pick" tags: each generation of posts styled its own (some with a star icon), so mark them for TABLE_CSS.
+        const badges = Array.from(table.querySelectorAll<HTMLElement>("td span")).filter(el => !el.querySelector(":not(svg, svg *)") && /^(best|top) pick$/i.test(el.textContent?.trim() ?? ""))
+        for (const badge of badges) badge.dataset.toolBadge = ""
+        const headers = Array.from(table.querySelectorAll<HTMLElement>("th, th span")).filter(el => !el.children.length)
+        for (const el of [...headers, ...badges]) el.textContent = sentenceCase(el.textContent ?? "")
     }
 }
 
@@ -297,13 +305,10 @@ const TABLE_CSS = `
 [data-tool-table=numbered] td:first-child{color:#595959!important;font-size:14px!important;font-weight:500!important;font-variant-numeric:tabular-nums}
 [data-tool-table=numbered] [data-tool-pick] td:first-child{color:#D73E33!important;font-weight:700!important}
 #cmp .wrap{border-color:#EAEAEA;border-radius:16px}
-#cmp th:last-child{text-transform:lowercase!important}
-#cmp th:last-child::first-letter{text-transform:uppercase}
 #cmp .tabs{background:#fff;border-color:#EAEAEA;border-radius:16px}
 #cmp .tabs label{padding:8px 20px;border-radius:12px;color:#15181E;font-size:14px;line-height:24px;font-weight:600}
 #cmp .tabs label:hover{background:#F9F9F9}
-#cmp .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;line-height:16px;letter-spacing:0;text-transform:lowercase}
-#cmp .badge::first-letter{text-transform:uppercase}
+[data-tool-badge]{display:inline-block!important;padding:4px 10px!important;border-radius:999px!important;font-size:12px!important;line-height:16px!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap}
 @media (max-width:640px){[data-table-tool]{gap:8px}[data-table-logo]{width:24px;height:24px;border-radius:6px}[data-tool-table] th,[data-tool-table] td{padding:12px 10px!important}[data-tool-table=numbered] th:first-child,[data-tool-table=numbered] td:first-child{display:none}#cmp .tabs label{padding:6px 10px;font-size:13px}#cmp td.p{width:44%}#cmp .badge{margin:6px 0 0 32px}}
 `
 
