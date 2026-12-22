@@ -339,6 +339,10 @@
     "file": "lightspeedhq.png",
     "site": "lightspeedhq.com"
   },
+  "Lightspeed Restaurant": {
+    "file": "lightspeedhq.png",
+    "site": "lightspeedhq.com"
+  },
   "Lineup.ai": {
     "file": "lineup.png",
     "site": "lineup.ai"
@@ -603,6 +607,10 @@
     "file": "slang.png",
     "site": "slang.ai"
   },
+  "Slang.ai": {
+    "file": "slang.png",
+    "site": "slang.ai"
+  },
   "Sling": {
     "file": "getsling.png",
     "site": "getsling.com"
@@ -618,6 +626,10 @@
   "SOCi": {
     "file": "soci.png",
     "site": "soci.ai"
+  },
+  "SoundHound": {
+    "file": "soundhound.png",
+    "site": "soundhound.com"
   },
   "SoundHound AI": {
     "file": "soundhound.png",
@@ -700,6 +712,10 @@
     "site": "tidio.com"
   },
   "Toast": {
+    "file": "toasttab.png",
+    "site": "pos.toasttab.com"
+  },
+  "Toast KDS": {
     "file": "toasttab.png",
     "site": "pos.toasttab.com"
   },
