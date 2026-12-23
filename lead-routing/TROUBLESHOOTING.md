@@ -80,6 +80,8 @@ Every lead gets a calendar unless it's spam or the AI is sure it's not a fit. So
 2. Reach out to them by hand. The popup also gave them **sales@momos.com**, so check that inbox too.
 3. Tell Vincent the company name so the AI's rules can be tuned.
 
+If the popup said **"You're already with Momos!"**, the form matched them to a customer in Salesforce. The Slack post says which account and why. If it's wrong, send them the AE's calendar by hand, and fix that account's stage, website or contacts in Salesforce. The list updates every day.
+
 ### Problem 5b: Testing and suddenly every lead gets the "thanks" popup
 **What it means:** you hit the spam guard. **More than 5 submissions in one minute from the same internet connection** get the popup, and nothing goes to Slack or Salesforce. Your whole office counts as one connection.
 

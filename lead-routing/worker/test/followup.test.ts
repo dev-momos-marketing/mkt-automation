@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { calendarEmail, digestMessage, followUpDigest, handleInboundEmail, questionEmail, readFollowUp, replyText, sendFollowUp, verifySvix, type FollowUp, type FollowUpEnv, type ReplyVerdict } from "../src/followup.ts";
+import { calendarEmail, emailSmallLead, digestMessage, followUpDigest, handleInboundEmail, questionEmail, readFollowUp, replyText, sendFollowUp, verifySvix, type FollowUp, type FollowUpEnv, type ReplyVerdict } from "../src/followup.ts";
 import { inboundMessage, readBooking, type InboundLead, type Kv } from "../src/inbound.ts";
 import { handleBooking } from "../src/booking.ts";
 
@@ -200,12 +200,14 @@ test("the daily list shows the last 24 hours and where each stands", async () =>
   ].join("\n"));
 
   const api = fakeApis();
-  const e = env();
+  const e = { ...env(), SMALL_LEADS_TO: "owner@example.com" };
   try {
     await sendFollowUp(e, lead(), {}, T0);
     await sendFollowUp(e, lead({ email: "old@gmail.com" }), {}, T0 - OLD_DAYS * MS_PER_DAY);
     assert.deepEqual(await followUpDigest(e, new Date(T0 + MS_PER_HOUR)), { sent: true });
-    const text = String(api.slack().at(-1)!.body.text);
+    assert.equal(api.slack().length, 0, "emailed, not posted");
+    assert.deepEqual(api.emails().at(-1)!.body.to, ["owner@example.com"]);
+    const text = String(api.emails().at(-1)!.body.text);
     has(text, "(1)");
     has(text, "Sam Rivera (Taco Place) → Jill: no reply yet");
     assert.deepEqual(await followUpDigest(e, new Date(T0 + LATER_DAYS * MS_PER_DAY)), { sent: false }, "nothing new: no post");
@@ -245,6 +247,43 @@ test("without booking tracking, a qualified lead's post is left as it was", asyn
     await handleInboundEmail(await signed(reply()), e, verdict("qualified"));
     assert.equal(await readBooking(e.LEADS, "sam@gmail.com"), null);
     assert.equal(api.slack().filter((c) => c.url.endsWith("chat.update")).length, 0);
+  } finally {
+    api.restore();
+  }
+});
+
+test("a small personal-email lead is emailed to SMALL_LEADS_TO, with a DM as the backup", async () => {
+  const to = "owner@example.com";
+  const l = lead({ company: "Taco & Co", salesforce: { ok: false } });
+  const api = fakeApis();
+  try {
+    assert.equal(await emailSmallLead({ ...env(), SMALL_LEADS_TO: to }, l), "email");
+    const mail = api.emails()[0].body;
+    assert.deepEqual(mail.to, [to]);
+    assert.equal(mail.subject, "Small demo lead: Taco & Co");
+    for (const part of ["Sam Rivera, Owner", "sam@gmail.com", "form said 1-5", "Not in Salesforce yet"]) has(mail.text, part);
+    assert.equal(api.slack().length, 0);
+    assert.equal(await emailSmallLead({ ...env(), SMALL_LEADS_TO: "UOWNER", RESEND_API_KEY: "" }, l), "dm");
+    assert.equal(api.slack().at(-1)!.body.channel, "UOWNER");
+    const before = api.calls.length;
+    assert.equal(await emailSmallLead(env(), l), "none", "never falls back to the channel");
+    assert.equal(api.calls.length, before);
+  } finally {
+    api.restore();
+  }
+});
+
+test("with no Slack post, only a qualified reply reaches the channel", async () => {
+  const e = { ...env(), SMALL_LEADS_TO: "owner@example.com", BOOKING_HOOK_SECRET: "s" };
+  const api = fakeApis();
+  try {
+    await sendFollowUp(e, lead(), {});
+    await handleInboundEmail(await signed(reply()), e, verdict("unclear"));
+    assert.equal(api.slack().length, 0);
+    assert.deepEqual(api.emails().at(-1)!.body.to, ["owner@example.com"]);
+    await handleInboundEmail(await signed(reply()), e, verdict("qualified"));
+    has(api.slack()[0].body.text, "<@UJILL> ✅");
+    assert.equal((await readBooking(e.LEADS, "sam@gmail.com"))?.ts, "1.1", "tracked on the new post");
   } finally {
     api.restore();
   }

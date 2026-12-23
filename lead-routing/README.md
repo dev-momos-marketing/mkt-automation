@@ -7,7 +7,8 @@ Framer form ──► Cloudflare Worker
                   │
                   ├─ any lead that isn't spam, Jill  ──► Jill's Google Calendar
                   ├─ any lead that isn't spam, James ──► James's Google Calendar
-                  ├─ Gmail etc. under 6 locations    ──► thank-you popup, AE follows up by email
+                  ├─ Gmail etc. under 6 locations    ──► thank-you popup, emailed to SMALL_LEADS_TO, no Slack post
+                  ├─ existing customer               ──► "already with Momos" popup, account manager tagged in Slack
                   └─ spam                            ──► thank-you popup
 
                   optional, after the redirect:
@@ -37,12 +38,32 @@ To change who gets which region, edit `ROUTES` in `worker/src/route.ts`.
 
  The same email within 30 days goes back to the AE it got before. Leads with 1-5 or 6-49 locations keep region routing. The turn is kept in the `LEADS` KV store; if it's missing or fails, the region's AE is used. Each lead's log line shows `round_robin: true` and `round_robin_reason` (`50+ locations` or `region unclear`) when it applied. Zapier gets `routing.round_robin_reason` too. Code: `worker/src/roundrobin.ts` (`ROUND_ROBIN_BUCKETS` and `ROUND_ROBIN_AES`).
 
+## Existing customers
+
+A customer who fills in the form gets the "You're already with Momos!" popup, not an AE's calendar. Beacon posts it in the inbound channel and tags their account manager. Code: `worker/src/customers.ts`.
+
+**The list:** every day at 01:00 UTC the Worker reads the accounts whose `Account_Stage__c` is Onboarding, Adoption, Expansion or Advocacy (`CUSTOMER_STAGES` in `worker/wrangler.toml`), their contacts' emails and their account managers (`AccountManager__c`). The list is kept in the `LEADS` store, never in GitHub. If it's missing or over 25 hours old, the 30-minute cron tries again. A failed sync keeps the last list and sends a 🚨 message to `DAILY_REPORT_TO`.
+
+| What matches | What happens |
+|---|---|
+| The email is a contact on the account (Gmail included) | Popup |
+| The email domain is the account's website or its contacts' domain | Popup |
+| The company name, and the email domain spells it (`jo@tacoplace.com`, "Taco Place") | Popup |
+| Only the company name | Books as usual. The Slack post says "⚠️ May already be a customer" with the account manager's name |
+
+- Order: spam → existing customer → ICP → region. Customers skip Claude and the round robin, and no Salesforce lead is made (only if the Slack post fails does the request go to Zapier).
+- Churned accounts aren't on the list, so they book with an AE.
+- An account with no website or contacts in Salesforce is only recognised by its name. The daily log line `customers: synced` counts these as `name_only`. Adding a contact or website fixes it at the next sync.
+- Someone who opens a calendar link directly skips the form, so this doesn't catch them.
+
+**Setup:** the Salesforce integration user (`SF_CLIENT_ID`) needs read access to Account (with `Account_Stage__c`, `AccountManager__c` and `Website`), Contact and User. Then paste the new `framer/LeadForm.tsx` into Framer and publish it. Until then customers book with an AE as before, and the Slack post says "⚠️ Already a customer".
+
 ## ICP check
 
 Before answering the form, the Worker asks Claude Haiku 5.5 whether the lead is an ICP fit. Claude sees the company name, job title, email domain, country and location count, and judges from what it already knows. There is no web search or website lookup here, so it stays fast (about 1 to 1.5 seconds).
 
 - Every lead that isn't spam gets their AE's calendar (`status: routed`), whatever the location count and whatever Claude answers. Spam gets the thank-you popup (`status: spam`).
-- Exception: a personal email books only with 6+ locations. It counts as personal when the domain is a free provider: Gmail, Outlook/Hotmail/Live, Yahoo, iCloud, Proton, AOL and about 50 more, including country versions such as `yahoo.co.uk` or `hotmail.com.au` (`FREE_EMAIL` and `FREE_EMAIL_FAMILY` in `worker/src/route.ts`). Only the answers `6-49`, `50-249` and `250+` book (spaces and long dashes are ignored). Anything else, `1-5`, blank or an odd value, gets the thank-you popup (`status: follow_up`, reason `personal email, 1-5 locations`). The lead still goes to Salesforce and Slack, and the post tells the region's AE to email them, with "Email them today" when the research finds 6+ locations anyway. Spam is checked first, so a junk Gmail is still spam. The rule is `PERSONAL_EMAIL_BOOKS` in `worker/src/route.ts`.
+- Exception: a personal email books only with 6+ locations. It counts as personal when the domain is a free provider: Gmail, Outlook/Hotmail/Live, Yahoo, iCloud, Proton, AOL and about 50 more, including country versions such as `yahoo.co.uk` or `hotmail.com.au` (`FREE_EMAIL` and `FREE_EMAIL_FAMILY` in `worker/src/route.ts`). Only the answers `6-49`, `50-249` and `250+` book (spaces and long dashes are ignored). Anything else, `1-5`, blank or an odd value, gets the thank-you popup (`status: follow_up`, reason `personal email, 1-5 locations`). The lead still goes to Salesforce and `SMALL_LEADS_TO` gets it by email, never the inbound channel. Spam is checked first, so a junk Gmail is still spam. The rule is `PERSONAL_EMAIL_BOOKS` in `worker/src/route.ts`.
 - **Brand size (Dec 2026):** people often answer the location question for their own store. The form now asks "How many locations does your brand have in total?" with the hint "Count every location of your brand or group, not just yours." The ICP check also gives `brand_locations`: the whole brand's size when Claude recognises the brand and is sure, else `unknown`. The Worker uses the bigger of the two (Claude never makes a lead smaller). So a Gmail lead that said 1-5 from a brand Claude knows has 6+ books a demo (reason `claude: brand has 250+ locations (form said 1-5)`), and a brand Claude knows has 50+ joins the round robin. Gmail 1-5 leads now wait for the ICP check too (up to 3 seconds). If it fails, they keep the popup. The log line shows `form_locations` and `size`. Code: `leadSize` and `sizeUp` in `worker/src/index.ts`, the prompt in `worker/src/fit.ts`.
 - The order is always **spam → ICP → region**. Every booking has an AE: if the country and time zone don't settle the region, the IP location is tried (country, and the state in North America). If that doesn't settle it either, the region is `unknown` and Jill and James take turns. Claude's guess of the company's HQ no longer picks the AE.
 - A `maybe`, a low-confidence answer, or Claude over 3 seconds or failing still books the calendar. `routing.reason` says why (for example `claude maybe 0.6: size unclear` or `fit check unavailable`), so the AE can see it in Slack.
@@ -97,7 +118,7 @@ Add a second secret, `ZAPIER_HOOK_URL`. Then, after each redirect, Claude Opus 5
 ```json
 {
   "lead": { "first_name": "", "last_name": "", "email": "", "company": "", "job_title": "", "country": "", "locations": "" },
-  "routing": { "status": "routed | follow_up | not_fit | spam", "reason": "ok", "ae": "James", "region": "us_west", "redirect_url": "", "region_mismatch": false },
+  "routing": { "status": "routed | follow_up | not_fit | spam | customer", "reason": "ok", "ae": "James", "region": "us_west", "redirect_url": "", "region_mismatch": false },
   "fit": { "icp_fit": "fit | maybe | not_fit | unavailable | skipped", "confidence": 0.9, "reason": "" },
   "verification": {
     "verdict": "verified | suspicious | spam",
@@ -162,6 +183,7 @@ After the research, Beacon posts each demo request to the channel in the `INBOUN
 - One fact per line, always in this order. A line with nothing to show is left out. Scores, verdicts and the research summary stay in Salesforce.
 - A lead sent to a calendar gets a booking line that only says what the calendar says: ⏳ not booked yet, ✅ booked (with the time), ❌ not booked after 24 hours, or 🚫 cancelled. See **Booking tracking** below.
 - The last line tags the AE, with one plain next step when there is one: "Bigger account than the form says." (the web found at least twice the form's answer, and 10 or more), "Confirm their role early in the call.", "Check they're a restaurant before the call.", "Check the company before the call." (research failed), or, for a personal-email lead booked only because Claude knows the brand, "Personal email: the size is Claude's (250+), the form said 1-5. Confirm they work at this brand." (plus "and that it's a restaurant" when Claude doubted the company).
+- A personal email with under 6 locations isn't posted (Dec 2026). The first request in 7 days is emailed to the address in the `SMALL_LEADS_TO` secret; repeats are ignored. The lead still goes to Salesforce. See **Small personal-email leads** below.
 - Spam and confident not-fits aren't posted. Neither is a booked lead the research calls spam: it goes in the daily 🚫 roll-up instead.
 - ⚠️ Not in Salesforce yet: Zapier failed. Add the lead by hand.
 - ↩️ the same email submitted again within 7 days: one short line in place of a new post.
@@ -171,6 +193,14 @@ After the research, Beacon posts each demo request to the channel in the `INBOUN
 
 Setup: add the Worker secret `INBOUND_SLACK_CHANNEL` (the channel's ID, `C...`; in Slack: channel name → About → Channel ID) and invite Beacon to that channel (`/invite @Beacon`). The `LEADS` KV store (repeats and daily counts) is created by Cloudflare on the first deploy. The Zap's own Slack step can stay: it keeps posting to its channel (#inbound-form-get-started), and Beacon posts to this one.
 
+## Small personal-email leads: by email, not Slack
+
+A lead with a personal email (Gmail etc.) and under 6 locations never posts to the inbound channel. One person gets an email with the details. Code: `emailSmallLead` in `worker/src/followup.ts`.
+
+1. Cloudflare secret `SMALL_LEADS_TO`: that person's email address. It's a secret because this repository is public.
+2. `RESEND_API_KEY` and `FOLLOWUP_FROM`: see the setup below. `FOLLOWUP_FROM` also turns on Beacon's emails to these leads. Until they're set, Beacon sends that person a Slack DM. Without `SMALL_LEADS_TO`, nobody is told and the lead is only in Salesforce.
+3. In Zapier, add a Filter just before the Zap's **Slack** step: only continue if `routing__status` exactly matches `routed`. Otherwise the Zap still posts these leads to #inbound-form-get-started. Leave the Salesforce step above it as it is.
+
 ## AI email follow-up: Beacon asks, then books
 
 A lead with a personal email (Gmail etc.) and 1-5 locations gets no calendar. Most are small, but some are big brands. So within a minute Beacon emails them one question, reads the answer, and sends the AE's calendar only to real brands. Code: `worker/src/followup.ts`.
@@ -178,15 +208,13 @@ A lead with a personal email (Gmail etc.) and 1-5 locations gets no calendar. Mo
 1. Beacon emails the lead: *"Could you reply with your restaurant brand's name and how many locations it has in total?"*
 2. The lead replies. Resend gets the reply and sends it to the Worker.
 3. Claude reads it:
-   - **Qualified** (food and drink business, 6+ locations): Beacon replies with the AE's calendar link, and tags the AE in the lead's Slack thread: "✅ … replied: Taco Place, 6-49 locations. Beacon sent them Jill's calendar."
-   - **Not a fit:** a note in the thread. No email, no tag.
-   - **Unclear:** the AE is tagged with what the lead wrote, to have a look.
-4. Every day at 01:00 UTC, Beacon posts "📬 Beacon's email follow-ups, last 24 hours" in the inbound channel: each lead, their AE, and where it stands (no reply yet, calendar sent, not a fit, needs a look).
+   - **Qualified** (food and drink business, 6+ locations): Beacon replies with the AE's calendar link, and tags the AE in the inbound channel (the first time the channel hears of this lead): "✅ … replied: Taco Place, 6-49 locations. Beacon sent them Jill's calendar."
+   - **Not a fit, or unclear:** `SMALL_LEADS_TO` is told. Nothing in the channel.
+4. Every day at 01:00 UTC, Beacon emails `SMALL_LEADS_TO` "📬 Beacon's email follow-ups, last 24 hours": each lead, their AE, and where it stands (no reply yet, calendar sent, not a fit, needs a look).
 
 - Leads that research calls spam get no email. Each address gets the first email once in 14 days.
-- Claude reads at most 3 replies per lead. After it decides, later replies only post a note in the thread.
-- If an email can't be sent, the thread says "⚠️ Beacon couldn't send its email. Email them yourself."
-- Until it's set up, the Slack post says "Email them." like before.
+- Claude reads at most 3 replies per lead. After it decides, later replies only send a note to `SMALL_LEADS_TO` (or the thread, once there is one).
+- If an email can't be sent, `SMALL_LEADS_TO` is told.
 
 ### Setup
 
@@ -195,7 +223,7 @@ A lead with a personal email (Gmail etc.) and 1-5 locations gets no calendar. Mo
 3. **API Keys → Create**, full access. In Cloudflare: **Worker → Settings → Variables and Secrets → Add → Secret**, name `RESEND_API_KEY`.
 4. **Webhooks → Add webhook.** URL: `https://momos-lead-routing.marketing-team-a27.workers.dev/email/inbound`. Event: `email.received`. Copy its signing secret (starts with `whsec_`) into a Cloudflare secret named `RESEND_WEBHOOK_SECRET`.
 5. In `worker/wrangler.toml`, set `FOLLOWUP_FROM = "Momos <hello@reply.momos.com>"` (your verified domain) and deploy.
-6. Test: fill in the form with a Gmail address and 1-5 locations. Check the email arrives, reply "Taco Place, 40 locations", and check the Slack thread gets the ✅ note and the calendar email arrives.
+6. Test: fill in the form with a Gmail address and 1-5 locations. Check the email arrives, reply "Taco Place, 40 locations", and check the inbound channel gets the ✅ note and the calendar email arrives.
 
 If the webhook shows `401` in Resend, the signing secret doesn't match. `503` means `RESEND_WEBHOOK_SECRET` or the other settings aren't set.
 

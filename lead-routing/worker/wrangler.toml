@@ -30,6 +30,9 @@ LEAD_LOCATIONS_FIELD = "NoofOutlets__c"
 # Salesforce users whose leads are never posted. Momos Marketing is the demo form's automation:
 # those Inbound leads already reach Slack through Zapier.
 SKIP_CREATORS = "Momos Marketing"
+# Existing customers (src/customers.ts): accounts whose Account_Stage__c is one of these get the
+# "already a customer" popup on the demo form. The list is read from Salesforce every day.
+CUSTOMER_STAGES = "Onboarding,Adoption,Expansion,Advocacy"
 # More than this many leads from one person in a run is an import: one line instead of each lead.
 BULK_LIMIT = "10"
 # Who inbound alerts tag: "James=<Slack member ID or email>,Jill=<Slack member ID or email>".
@@ -51,7 +54,7 @@ binding = "LEADS"
 # Cloudflare only runs crons on the live deployment, not on Previews.
 [triggers]
 # "*/30 * * * *": the lead notifier. If you change it, change WINDOW_MS in src/notify.ts to match.
-# "0 1 * * *": the daily health check and turned-away roll-up (DAILY_CRON in src/index.ts).
+# "0 1 * * *": the daily health check, turned-away roll-up and customer list (DAILY_CRON in src/index.ts).
 # "*/5 * * * *": research retries for leads Claude couldn't research in time (RETRY_CRON), and the
 #   24-hour "not booked" check (src/booking.ts).
 crons = ["*/30 * * * *", "0 1 * * *", "*/5 * * * *"]
@@ -87,7 +90,8 @@ simple = { limit = 5, period = 60 }
 #   ZAPIER_HOOK_URL     optional. When set, Claude researches each lead after the redirect
 #                       and sends the result to Zapier (Salesforce + Slack).
 #   SF_CLIENT_ID        lead notifier: Salesforce External Client App, client-credentials flow,
-#   SF_CLIENT_SECRET    read-only integration user (Lead read). SF_DOMAIN is above.
+#   SF_CLIENT_SECRET    read-only integration user (Lead read; for the customer list
+#                       also Account, Contact and User read). SF_DOMAIN is above.
 #   SLACK_SIGNING_SECRET  Ask Beacon (src/ask.ts): the Slack app's Signing Secret (Basic
 #                       Information). Without it, /slack/events answers 503.
 #   SLACK_CHANNEL       lead notifier (src/notify.ts): channel ID for leads reps add by hand
@@ -107,6 +111,9 @@ simple = { limit = 5, period = 60 }
 #                       (it sends the emails and reads the replies).
 #   RESEND_WEBHOOK_SECRET  the signing secret (whsec_...) of the Resend webhook for
 #                       email.received that points to /email/inbound.
+#   SMALL_LEADS_TO      one email address: who hears about personal-email leads with under 6
+#                       locations. They never post to Slack. Needs RESEND_API_KEY and
+#                       FOLLOWUP_FROM; without those, Beacon sends that person a DM.
 #   SLACK_BOT_TOKEN     lead notifier: Beacon's bot token (xoxb-...). Scopes: chat:write,
 #                       users:read (to find and tag people) and users:read.email (to tag the
 #                       lead owner). Invite Beacon to the channel.

@@ -1,5 +1,7 @@
 // The instant part. Pure functions, no network, runs in microseconds.
 
+import type { CustomerMatch } from "./customers.ts";
+
 export type Region = "us_west" | "us_east" | "emea" | "apac" | "unknown";
 export type AEKey = "james" | "jill";
 
@@ -23,7 +25,8 @@ export type FormData = {
 export type Instant = {
   // routed: books a demo now. follow_up: thank-you popup, and the region's AE follows up
   // (still sent to Zapier with `ae` set). not_fit / spam: thank-you popup, no follow-up.
-  status: "routed" | "follow_up" | "not_fit" | "spam";
+  // customer: "already a customer" popup, and their account manager follows up (customers.ts).
+  status: "routed" | "follow_up" | "not_fit" | "spam" | "customer";
   reason: string;
   region: Region;
   // False when the form's country and time zone and the IP didn't pin the region down.
@@ -33,6 +36,9 @@ export type Instant = {
   // True when Jill and James took turns on this lead (roundrobin.ts), and why.
   roundRobin?: boolean;
   roundRobinReason?: "50+ locations" | "region unclear";
+  // The customer account this lead belongs to (status customer), or may belong to: only the
+  // company name matched, so the lead keeps its normal route and the Slack post says to check.
+  customer?: CustomerMatch;
 };
 
 // Region -> AE

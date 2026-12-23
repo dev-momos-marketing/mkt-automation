@@ -148,7 +148,8 @@ const CSS = `
  */
 export default function LeadForm() {
   const [loading, setLoading] = useState(false)
-  const [thanks, setThanks] = useState(false)
+  // Which popup is open: "" (none), "thanks" (not a fit, spam) or "customer" (already a customer).
+  const [thanks, setThanks] = useState("")
   const loadedAt = useRef(Date.now())
 
   // Back button: the browser can restore this page as it was mid-submit. Unlock the button.
@@ -160,7 +161,7 @@ export default function LeadForm() {
 
   useEffect(() => {
     if (!thanks) return
-    const onKey = (e) => e.key === "Escape" && setThanks(false)
+    const onKey = (e) => e.key === "Escape" && setThanks("")
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
   }, [thanks])
@@ -178,6 +179,8 @@ export default function LeadForm() {
     data.timezone = params.get("tz") || Intl.DateTimeFormat().resolvedOptions().timeZone
     data.pageUrl = window.location.href
     data.referrer = document.referrer
+    // Tells the Worker this form can show the "already a customer" popup.
+    data.customerPopup = true
     ;["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_channel", "gclid"].forEach((k) => {
       if (params.get(k)) data[k] = params.get(k)
     })
@@ -199,7 +202,7 @@ export default function LeadForm() {
         form.reset()
         loadedAt.current = Date.now()
         setLoading(false)
-        setThanks(true)
+        setThanks(reply.status === "customer" ? "customer" : "thanks")
         return
       }
       window.top.location.href = url
@@ -269,21 +272,33 @@ export default function LeadForm() {
         </div>
       </form>
       {thanks && createPortal(
-        <div className="mlf-overlay" onClick={(e) => e.target === e.currentTarget && setThanks(false)}>
+        <div className="mlf-overlay" onClick={(e) => e.target === e.currentTarget && setThanks("")}>
           <div className="mlf-modal" role="dialog" aria-modal="true">
-            <button className="mlf-close" aria-label="Close" onClick={() => setThanks(false)}>×</button>
+            <button className="mlf-close" aria-label="Close" onClick={() => setThanks("")}>×</button>
             <div className="mlf-check">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#D73E33" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </div>
-            <h3>Thanks for reaching out!</h3>
-            <p>We've received your details. Our team reviews every request and will get back to you if Momos is a good fit.</p>
-            <div className="mlf-links">
-              <a href="/case-studies">See how brands use Momos →</a>
-              <a href="/blog">Read the Momos blog →</a>
-            </div>
-            <p className="mlf-small">
-              Run a restaurant or franchise group? Email <a href={`mailto:${SALES_EMAIL}`}>{SALES_EMAIL}</a> and we'll set up a demo.
-            </p>
+            {thanks === "customer" ? (
+              <>
+                <h3>You're already with Momos!</h3>
+                <p>It looks like your company is a Momos customer. We've passed your request to your account team, and they'll email you to set up a time.</p>
+                <p className="mlf-small" style={{ marginTop: 24 }}>
+                  Not a customer yet? Email <a href={`mailto:${SALES_EMAIL}`}>{SALES_EMAIL}</a> and we'll set up a demo.
+                </p>
+              </>
+            ) : (
+              <>
+                <h3>Thanks for reaching out!</h3>
+                <p>We've received your details. Our team reviews every request and will get back to you if Momos is a good fit.</p>
+                <div className="mlf-links">
+                  <a href="/case-studies">See how brands use Momos →</a>
+                  <a href="/blog">Read the Momos blog →</a>
+                </div>
+                <p className="mlf-small">
+                  Run a restaurant or franchise group? Email <a href={`mailto:${SALES_EMAIL}`}>{SALES_EMAIL}</a> and we'll set up a demo.
+                </p>
+              </>
+            )}
           </div>
         </div>,
         document.body

@@ -16,6 +16,8 @@
 // 9. Leads with no calendar (personal email, 1-5 locations): Beacon emails them one question, reads
 //    the reply with Claude, and sends the AE's calendar link if they qualify. POST /email/inbound
 //    takes the replies from Resend. See followup.ts.
+// 10. Existing customers: a daily list from Salesforce. A request from one gets the "already a
+//    customer" popup and Beacon tags their account manager. See customers.ts.
 import { biggerBucket, guessRegion, instantRoute, locationBucket, PERSONAL_EMAIL_BOOKS, ROUTES, type FormData, type Instant, type IpLocation } from "./route.ts";
 import { checkFit, FIT_MIN_CONFIDENCE, type Fit, type Timings } from "./fit.ts";
 import { verifyLead, type ResearchModel, type Verification } from "./verify.ts";
@@ -23,7 +25,8 @@ import { claudeRoute } from "./claude.ts";
 import { inRoundRobin, roundRobinAe } from "./roundrobin.ts";
 import { handleSlackEvents } from "./ask.ts";
 import { checkUnbooked, handleBooking } from "./booking.ts";
-import { claudeReplyClassifier, followUpDigest, followUpOn, handleInboundEmail, readFollowUp, sendFollowUp, type FollowUpEnv } from "./followup.ts";
+import { claudeReplyClassifier, followUpDigest, followUpOn, handleInboundEmail, readFollowUp, emailSmallLead, sendFollowUp, type FollowUpEnv } from "./followup.ts";
+import { dailyCustomerSync, matchCustomer, readCustomers, syncIfStale, type CustomerEnv } from "./customers.ts";
 import { notifyLeads, type NotifyEnv } from "./notify.ts";
 import { dailyReport, queueResearch, reportInbound, retryResearch, type InboundEnv, type InboundLead } from "./inbound.ts";
 
@@ -31,7 +34,7 @@ import { dailyReport, queueResearch, reportInbound, retryResearch, type InboundE
 export const DAILY_CRON = "0 1 * * *";
 export const RETRY_CRON = "*/5 * * * *";
 
-export interface Env extends NotifyEnv, InboundEnv, FollowUpEnv {
+export interface Env extends NotifyEnv, InboundEnv, FollowUpEnv, CustomerEnv {
   ANTHROPIC_API_KEY: string;
   ZAPIER_HOOK_URL?: string; // optional: no Zapier, no background research
   JAMES_URL: string;
@@ -205,11 +208,45 @@ function researchModel(env: Env): ResearchModel {
   return env.RESEARCH_MODEL?.trim().toLowerCase() === "opus" ? "opus" : "haiku";
 }
 
+// The lead as the Slack posts need it.
+function inboundLead(form: FormData, instant: Instant, fit: FitResult, research: InboundLead["research"], salesforce: InboundLead["salesforce"]): InboundLead {
+  const pick = (k: string) => (typeof form[k] === "string" ? (form[k] as string) : "");
+  return {
+    firstName: pick("firstName"),
+    lastName: pick("lastName"),
+    email: pick("email"),
+    company: pick("company"),
+    title: pick("title"),
+    country: pick("country"),
+    locations: pick("locations"),
+    status: instant.status,
+    reason: instant.reason,
+    ae: instant.ae ? AE_NAMES[instant.ae] : "",
+    region: instant.region,
+    roundRobin: !!instant.roundRobin,
+    roundRobinReason: instant.roundRobinReason,
+    customer: instant.customer,
+    fit: { icp_fit: fit.icp_fit, confidence: "confidence" in fit ? fit.confidence : undefined },
+    research,
+    utm: { source: pick("utm_source"), campaign: pick("utm_campaign") },
+    salesforce,
+  };
+}
+
 // After the visitor has their answer: research the lead (one retry), send it to Zapier for
 // Salesforce, then post it to Slack. Each step runs even if the one before failed.
 async function afterAnswer(form: FormData, instant: Instant, url: string, fit: FitResult, env: Env) {
   let v: Verification | null = null;
   let error: string | undefined;
+  // Customers are in Salesforce already: no research, and no new lead there. Only if Slack can't
+  // take the post does it go to Zapier, so the request isn't lost.
+  if (instant.status === "customer") {
+    const posted = await reportInbound(inboundLead(form, instant, fit, { verdict: "skipped" }, { ok: true }), env);
+    if (posted.posted === "none" && env.ZAPIER_HOOK_URL) {
+      await fetch(env.ZAPIER_HOOK_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(zapierPayload(form, instant, url, fit, null, "skipped for a customer")) }).catch((err) => console.error(JSON.stringify({ zapier: "failed", error: String(err) })));
+    }
+    return;
+  }
   // Obvious spam skips Claude to save time and money. It still goes to Zapier so nothing disappears.
   if (instant.status !== "spam") {
     const deadline = Date.now() + CLAUDE_BUDGET_MS;
@@ -236,27 +273,9 @@ async function afterAnswer(form: FormData, instant: Instant, url: string, fit: F
   } else {
     salesforce = { ok: false, error: "no ZAPIER_HOOK_URL set" };
   }
-  const lead: InboundLead = {
-    firstName: payload.lead.first_name,
-    lastName: payload.lead.last_name,
-    email: payload.lead.email,
-    company: payload.lead.company,
-    title: payload.lead.job_title,
-    country: payload.lead.country,
-    locations: payload.lead.locations,
-    status: instant.status,
-    reason: instant.reason,
-    ae: payload.routing.ae,
-    region: instant.region,
-    roundRobin: !!instant.roundRobin,
-    roundRobinReason: instant.roundRobinReason,
-    fit: { icp_fit: fit.icp_fit, confidence: "confidence" in fit ? fit.confidence : undefined },
-    research: v ? { ...v } : { verdict: "unavailable", error: error ?? (instant.status === "spam" ? "skipped for spam" : "") },
-    utm: { source: payload.utm.utm_source, campaign: payload.utm.utm_campaign },
-    salesforce,
-  };
+  const lead = inboundLead(form, instant, fit, v ? { ...v } : { verdict: "unavailable", error: error ?? (instant.status === "spam" ? "skipped for spam" : "") }, salesforce);
   // Research failed on a lead that gets posted: post now, marked pending, and retry from the cron.
-  const retry = !v && (instant.status === "routed" || instant.status === "follow_up") && !!env.LEADS?.list && !!env.INBOUND_SLACK_CHANNEL;
+  const retry = !v && instant.status === "routed" && !!env.LEADS?.list && !!env.INBOUND_SLACK_CHANNEL;
   if (retry) lead.research = { verdict: "pending", error };
   // No calendar for this lead: Beacon emails them, unless the research calls it spam or they were
   // already asked in the last 14 days. Decided before the post, so the post can say so.
@@ -265,6 +284,8 @@ async function afterAnswer(form: FormData, instant: Instant, url: string, fit: F
   if (retry && posted.posted === "lead" && posted.ts && posted.channel) {
     await queueResearch(env, { lead, form: form as Record<string, unknown>, instant: instant as unknown as Record<string, unknown>, channel: posted.channel, ts: posted.ts });
   }
+  // Small personal-email leads stay out of the channel: one email to SMALL_LEADS_TO.
+  if (posted.posted === "email") await emailSmallLead(env, lead);
   if (lead.aiEmail) await sendFollowUp(env, lead, { channel: posted.channel, ts: posted.ts });
 }
 
@@ -285,6 +306,9 @@ export default {
     ctx.waitUntil(job.catch((err) => console.error(`${name} failed`, err instanceof Error ? err.message : err)));
     // The daily list of Beacon's email follow-ups rides on the daily cron.
     if (event.cron === DAILY_CRON) ctx.waitUntil(followUpDigest(env, when).catch((err) => console.error("follow-up digest failed", err instanceof Error ? err.message : err)));
+    // The customer list: every day, and from the 30-minute cron when it's missing or old.
+    const customers = event.cron === DAILY_CRON ? dailyCustomerSync(env, when.getTime()) : event.cron === RETRY_CRON ? null : syncIfStale(env, when.getTime());
+    if (customers) ctx.waitUntil(customers.catch((err) => console.error("customer sync failed", err instanceof Error ? err.message : err)));
     // The 24-hour "not booked" check rides on the 5-minute cron.
     if (event.cron === RETRY_CRON) ctx.waitUntil(checkUnbooked(env, when.getTime()).catch((err) => console.error("booking check failed", err instanceof Error ? err.message : err)));
   },
@@ -327,7 +351,20 @@ export default {
     // 3. Region: if the visitor's clues weren't enough, try their IP location. If that doesn't
     //    settle it either, the region stays unknown and step 4 takes turns between the AEs.
     const ip: IpLocation = { country: cf.country, regionCode: cf.regionCode };
-    const gated = await gate(form, instantRoute(form, ip), env, timings);
+    const first = instantRoute(form, ip);
+    // 1a. Existing customers stop here: the popup, no Claude, no calendar and no turn in the round
+    //     robin. Only the company name matching isn't enough, that lead goes on with a note.
+    const customer = first.status === "spam" ? null : matchCustomer(form, await readCustomers(env.LEADS));
+    // A form without that popup (an old copy in Framer) would show customers the not-a-fit text, so
+    // they book as usual and the Slack post says they're a customer.
+    if (customer && customer.by !== "name" && form.customerPopup === true) {
+      const instant: Instant = { ...first, status: "customer", reason: `existing customer (${customer.by})`, ae: null, customer };
+      console.log(JSON.stringify({ company: form.company, status: instant.status, reason: instant.reason, account: customer.account, total_ms: Date.now() - started }));
+      ctx.waitUntil(afterAnswer(form, instant, env.NOT_FIT_URL, { icp_fit: "skipped" }, env));
+      return Response.json({ url: env.NOT_FIT_URL, status: "customer", ae: null, region: null }, { headers });
+    }
+    if (customer) first.customer = customer;
+    const gated = await gate(form, first, env, timings);
     const fit = gated.fit;
     // 1b. Size: Claude may know the brand is bigger than the form says. A Gmail lead from a big
     //     brand then books, and a big brand joins the round robin.
@@ -363,9 +400,10 @@ export default {
       region_guessed: !instant.regionSure, round_robin: roundRobin, round_robin_reason: instant.roundRobinReason ?? null,
       form_locations: form.locations ?? null, size, ae: instant.ae, icp_fit: fit.icp_fit, confidence: "confidence" in fit ? fit.confidence : null,
       fit_reason: "reason" in fit ? fit.reason : null, fit_error: "error" in fit ? fit.error : null,
+      maybe_customer: instant.customer?.account ?? null,
       total_ms: Date.now() - started, ...timings,
     }));
-    if (env.ZAPIER_HOOK_URL || env.INBOUND_SLACK_CHANNEL || env.LEADS) ctx.waitUntil(afterAnswer(form, instant, url, fit, env));
+    if (env.ZAPIER_HOOK_URL || env.INBOUND_SLACK_CHANNEL || env.LEADS || env.SMALL_LEADS_TO) ctx.waitUntil(afterAnswer(form, instant, url, fit, env));
     // ae and region are only for checking tests in the browser console. The form only uses url.
     return Response.json({ url, status: instant.status, ae: instant.status === "routed" ? instant.ae : null, region: instant.region }, { headers });
   },

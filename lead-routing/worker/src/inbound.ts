@@ -6,6 +6,8 @@
 //   next step. No scores or verdicts: those stay in Salesforce.
 // - A lead the research calls spam doesn't post either. It goes in the daily roll-up, since its
 //   demo is still booked.
+// - A personal email with under 6 locations (status follow_up) never posts. The first one in 7 days
+//   is emailed to SMALL_LEADS_TO (emailSmallLead in followup.ts), repeats are left out.
 // - A repeat submission from the same email within 7 days gets one short line, not a new post.
 // - "said 1-5, found 70+" shows both numbers, because people often answer for their own store.
 // - If Zapier fails, the post says the lead isn't in Salesforce.
@@ -20,6 +22,8 @@
 //
 // Off until INBOUND_SLACK_CHANNEL and SLACK_BOT_TOKEN are set. Counts and repeats need the LEADS
 // KV store; without it, every submission posts and the daily report is skipped.
+
+import type { CustomerMatch } from "./customers.ts";
 
 export type Kv = {
   get(key: string): Promise<string | null>;
@@ -69,12 +73,13 @@ export type InboundLead = {
   title: string;
   country: string;
   locations: string; // the form's bucket: 1-5, 6-49, 50-249, 250+
-  status: "routed" | "follow_up" | "not_fit" | "spam";
+  status: "routed" | "follow_up" | "not_fit" | "spam" | "customer";
   reason: string;
   ae: string; // James, Jill or ""
   region: string;
   roundRobin?: boolean; // Jill and James took turns on this lead
   roundRobinReason?: string; // "50+ locations" or "region unclear"
+  customer?: CustomerMatch; // an existing customer (status customer), or maybe one: only the name matched
   aiEmail?: boolean; // no calendar: Beacon emails them a question (followup.ts)
   fit: { icp_fit: string; confidence?: number };
   research: {
@@ -212,14 +217,31 @@ export function inboundMessage(l: InboundLead, aeSlackId?: string | null, bookin
     sizeLine(l) && `🏬 ${sizeLine(l)}`,
     r.company_website && `🔗 <${r.company_website}|${clean(host(r.company_website))}>`,
     l.status === "routed" && bookingLine(l, booking),
+    l.customer && `⚠️ ${l.customer.by === "name" ? "May already be" : "Already"} a customer: ${clean(l.customer.account)}${l.customer.manager ? ` (account manager ${clean(l.customer.manager)})` : ""}. ${l.customer.by === "name" ? "Only the company name matched, so check first." : "Their email matches the account, so loop in the account manager."}`,
     `👉 ${aeLabel(l, aeSlackId)} follow up.${step ? ` ${step}` : ""}`,
     !l.salesforce.ok && "⚠️ Not in Salesforce yet. Add it by hand.",
   ];
   return lines.filter(Boolean).join("\n");
 }
 
+// A customer who asked for a demo: their account manager follows up, not an AE.
+export function customerMessage(l: InboundLead, managerSlackId?: string | null): string {
+  const c = l.customer!;
+  const how = { email: "their email is a contact on the account", domain: "their email domain is the account's", "name and domain": "the company name and email domain match", name: "the company name matches" }[c.by];
+  const who = managerSlackId ? `<@${managerSlackId}>` : clean(c.manager);
+  return [
+    `*${clean(c.account) || "Unknown account"}* is already a customer and asked for a demo`,
+    `👤 ${[clean(`${l.firstName} ${l.lastName}`), clean(l.title)].filter(Boolean).join(", ")}`,
+    `✉️ ${clean(l.email)}`,
+    clean(l.company) && `🏢 Wrote "${clean(l.company)}" on the form`,
+    `🔎 Matched in Salesforce: ${how}`,
+    "🙋 No calendar shown. They were told their account team will email them.",
+    who ? `👉 ${who} email them to set up a call.` : "👉 No active account manager in Salesforce. Customer success, please pick this up.",
+  ].filter(Boolean).join("\n");
+}
+
 export function repeatMessage(l: InboundLead, count: number, aeSlackId?: string | null): string {
-  return `↩️ ${clean(`${l.firstName} ${l.lastName}`) || "Someone"} (${clean(l.company) || "unknown company"}) submitted the demo form again, the ${ordinal(count)} time this week. AE: ${aeLabel(l, aeSlackId)}`;
+  return `↩️ ${clean(`${l.firstName} ${l.lastName}`) || "Someone"} (${clean(l.company) || "unknown company"}) submitted the demo form again, the ${ordinal(count)} time this week. ${l.status === "customer" ? `Existing customer, account manager: ${aeSlackId ? `<@${aeSlackId}>` : clean(l.customer?.manager) || "none"}` : `AE: ${aeLabel(l, aeSlackId)}`}`;
 }
 
 type SlackResult = { ok: boolean; error?: string; ts?: string; channel?: string };
@@ -315,7 +337,7 @@ async function countSubmission(kv: Kv | undefined, email: string): Promise<numbe
 }
 
 // Called once per form submission, after the research and the Zapier send. Never throws.
-export async function reportInbound(l: InboundLead, env: InboundEnv, now = new Date()): Promise<{ posted: "lead" | "repeat" | "none"; error?: string; ts?: string; channel?: string }> {
+export async function reportInbound(l: InboundLead, env: InboundEnv, now = new Date()): Promise<{ posted: "lead" | "repeat" | "email" | "none"; error?: string; ts?: string; channel?: string }> {
   try {
     if (env.LEADS) {
       const key = dayKey(now);
@@ -328,13 +350,14 @@ export async function reportInbound(l: InboundLead, env: InboundEnv, now = new D
       if (l.status === "not_fit" || (l.status !== "spam" && l.research.verdict === "spam")) day.not_fit = [...day.not_fit, { company: l.company || "?", reason: l.status === "not_fit" ? l.reason.replace(/^claude: /, "") : l.status === "follow_up" ? "research says spam (personal email, not booked)" : "research says spam, but the demo is booked" }].slice(-50);
       await env.LEADS.put(key, JSON.stringify(day), { expirationTtl: DAY_TTL_S });
     }
+    if (l.status === "follow_up" && l.research.verdict !== "spam") return { posted: (await countSubmission(env.LEADS, l.email)) === 1 ? "email" : "none" };
     if (!env.SLACK_BOT_TOKEN || !env.INBOUND_SLACK_CHANNEL) return { posted: "none" };
     if (l.status === "spam" || l.status === "not_fit" || l.research.verdict === "spam") return { posted: "none" };
     const count = await countSubmission(env.LEADS, l.email);
-    const tag = await aeSlackId(env, l.ae);
+    const tag = l.status === "customer" ? await slackUserId(env, l.customer?.managerEmail ?? "") : await aeSlackId(env, l.ae);
     const track = count === 1 && l.status === "routed" && bookingTracked(env);
     const booking: Booking = { state: track ? "waiting" : "untracked" };
-    const text = count > 1 ? repeatMessage(l, count, tag) : inboundMessage(l, tag, booking);
+    const text = count > 1 ? repeatMessage(l, count, tag) : l.status === "customer" ? customerMessage(l, tag) : inboundMessage(l, tag, booking);
     const out = await slackPost(env.SLACK_BOT_TOKEN, env.INBOUND_SLACK_CHANNEL, text);
     if (!out.ok) {
       console.error(JSON.stringify({ inbound: "slack error", error: out.error }));
@@ -364,13 +387,24 @@ export function dailyMessages(day: DayStats, date: string): string[] {
   return out;
 }
 
+async function reportTargets(env: InboundEnv): Promise<string[]> {
+  const people = (env.DAILY_REPORT_TO ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+  const targets = (await Promise.all(people.map((p) => slackUserId(env, p)))).filter((x): x is string => !!x);
+  if (!targets.length && env.INBOUND_SLACK_CHANNEL) targets.push(env.INBOUND_SLACK_CHANNEL);
+  return targets;
+}
+
+// A problem worth a message now, to the same people as the daily check.
+export async function alertTeam(env: InboundEnv, text: string): Promise<void> {
+  if (!env.SLACK_BOT_TOKEN) return;
+  for (const to of await reportTargets(env)) await slackPost(env.SLACK_BOT_TOKEN, to, clean(text));
+}
+
 // Goes to each person in DAILY_REPORT_TO as a Beacon DM. Without anyone set (or found), it goes
 // to the inbound channel so the check is never lost.
 export async function dailyReport(now: Date, env: InboundEnv): Promise<{ sent: number }> {
   if (!env.LEADS || !env.SLACK_BOT_TOKEN) return { sent: 0 };
-  const people = (env.DAILY_REPORT_TO ?? "").split(",").map((x) => x.trim()).filter(Boolean);
-  const targets = (await Promise.all(people.map((p) => slackUserId(env, p)))).filter((x): x is string => !!x);
-  if (!targets.length && env.INBOUND_SLACK_CHANNEL) targets.push(env.INBOUND_SLACK_CHANNEL);
+  const targets = await reportTargets(env);
   if (!targets.length) return { sent: 0 };
   const yesterday = new Date(now.getTime() - 24 * 3600 * 1000);
   const day = await readDay(env.LEADS, dayKey(yesterday));

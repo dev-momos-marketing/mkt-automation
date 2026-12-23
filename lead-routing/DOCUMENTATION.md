@@ -75,13 +75,14 @@ lead-routing/
    - any UTMs in the URL (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `utm_channel`, `gclid`)
 
    It sends everything to the Worker as `text/plain`, which skips the browser's extra CORS round trip. The button shows "Matching you with the right person...".
-The Worker decides in a fixed priority order: **spam → ICP → region**. A lead only books a calendar if it passes all three.
+The Worker decides in a fixed priority order: **spam → existing customer → ICP → region**.
 
 2. **Spam check (Worker, instant).** First, more than 5 submissions a minute from one IP get the popup straight away. Then any of these marks the lead as spam, and Claude never sees it:
    - the hidden honeypot field `website` is filled
    - the form was filled in under 2 seconds
    - the email is invalid
    - the email is on the throwaway list (mailinator, yopmail, 10minutemail, etc.)
+   Then **existing customers**: a match with the daily customer list from Salesforce gets the "You're already with Momos!" popup and stops here. Their account manager is tagged in Slack. See README, Existing customers.
 3. **ICP check.** Claude Haiku 5.5 (max 3 s) answers fit, maybe or not_fit with a confidence score (see section 5). Nothing stops here: every lead that isn't spam continues, 1–5 locations and not-fits included. The answer only labels the lead for the AE.
 4. **Region → AE.** Country plus browser time zone, with Cloudflare's IP lookup as a backup (see section 4). **Every booked lead gets an AE.** If those clues don't settle the region (e.g. country "Other" with no usable time zone, or a US lead whose computer is on a non-US time zone), the Worker tries the visitor's IP location (country, and the state in North America). If that doesn't settle it either, the region is `unknown` and Jill and James take turns (round robin, `routing.round_robin_reason = "region unclear"`). Guessed regions are flagged `routing.region_guessed = true`. Since Dec 2026, Claude's guess of the company's HQ (`hq_region`) no longer picks the AE, and an unclear lead no longer defaults to Jill.
 5. **Answer.** The Worker returns one URL:
@@ -188,7 +189,7 @@ Runs only when the `ZAPIER_HOOK_URL` secret is set, and is skipped for spam.
 ```json
 {
   "lead": { "first_name": "", "last_name": "", "email": "", "company": "", "job_title": "", "country": "", "locations": "" },
-  "routing": { "status": "routed | follow_up | not_fit | spam", "reason": "ok", "ae": "James | Jill", "region": "us_west | us_east | emea | apac | unknown", "region_guessed": false, "redirect_url": "", "region_mismatch": false, "round_robin": false, "round_robin_reason": "50+ locations | region unclear | (empty)" },
+  "routing": { "status": "routed | follow_up | not_fit | spam | customer", "reason": "ok", "ae": "James | Jill", "region": "us_west | us_east | emea | apac | unknown", "region_guessed": false, "redirect_url": "", "region_mismatch": false, "round_robin": false, "round_robin_reason": "50+ locations | region unclear | (empty)" },
   "fit": { "icp_fit": "fit | maybe | not_fit | unavailable | skipped", "confidence": 0.9, "reason": "" },
   "verification": { "verdict": "verified | suspicious | spam | unavailable", "icp_fit": "", "confidence": 0.92, "company_name": "", "company_website": "", "industry": "", "locations_claimed": "", "locations_found": "", "hq_country": "", "region": "", "person_matches_company": true, "red_flags": [], "summary": "", "sources": [] },
   "utm": { "utm_source": "", "utm_medium": "", "utm_campaign": "", "utm_term": "", "utm_content": "", "utm_channel": "", "gclid_c": "" },
@@ -264,6 +265,8 @@ _Source: {{utm__utm_source}} / {{utm__utm_campaign}}_
 - **Smaller screens:** text steps down below 1200px and 810px, matching the site breakpoints.
 
 **Thank-you popup** (not-fit and spam): a check icon, "Thanks for reaching out!", links to Customer stories and the Blog, and an email line for real restaurants. It closes with ×, Esc or a click outside, and the form clears. It is added to `document.body`, so Framer layouts can't clip it.
+
+**Customer popup** (`status: customer`): "You're already with Momos!", says the account team will email them, and gives the sales email for anyone matched by mistake.
 
 **Framer layout:** the component is set to Width **Fill**, Height **Fit**, in the Hero row next to the text column.
 
@@ -363,6 +366,7 @@ Delete test leads in Salesforce afterwards.
 | Add a West Coast time zone or state | `WEST_ZONES` / `WEST_STATES` in `worker/src/route.ts` |
 | Add a country, or move one between regions | `CODES` in `framer/LeadForm.tsx` (what visitors can pick) and `EMEA` / `APAC` in `worker/src/route.ts` (where it routes). A code in neither region list routes by time zone. |
 | Change the countries pinned at the top | `TOP` in `framer/LeadForm.tsx` |
+| Change which accounts count as customers | `CUSTOMER_STAGES` in `worker/wrangler.toml` |
 | Block another throwaway email domain | `DISPOSABLE` in `worker/src/route.ts` |
 | Make the gate stricter or looser | `FIT_MIN_CONFIDENCE` (higher = fewer instant bookings) and `NOT_FIT_MIN_CONFIDENCE` (higher = fewer turned away) in `worker/src/fit.ts` |
 | Change what counts as ICP | The `SYSTEM` prompt in `worker/src/fit.ts` (gate) and `worker/src/verify.ts` (research) |
@@ -421,6 +425,8 @@ Worker changes go live when pushed to `main`. Form changes go live when pasted i
 | Unclear regions take turns between Jill and James (Dec 2026) | Defaulting them to Jill (and letting Claude's HQ guess pick the coast) caused arguments over who should get a lead. Turns are fair and easy to explain. |
 | AI email follow-up for personal emails with 1-5 locations (Dec 2026) | There is no SDR. Turning these leads away lost big brands, and sending them all to a calendar fills AE calendars with junk. Beacon emails one question, and sends the calendar only when the reply shows a real brand. See README, AI email follow-up. |
 | Booking tracking through a Zap (Dec 2026) | AEs couldn't tell if a lead booked: the post said "Demo is booked." as soon as the lead saw the calendar. Now a Zap reports each Google Calendar event to the Worker's `/booked` path, and the post says ⏳ / ✅ / ❌ / 🚫. See README, Booking tracking. |
+| Existing customers get a popup (Dec 2026) | They were booking calls with AEs. A daily Salesforce list catches them before a calendar shows, and their account manager follows up. A matching company name alone still books, since anyone can type one. |
+| Small personal-email leads go to one inbox, not Slack (Dec 2026) | They were noise in the channel. See README, Small personal-email leads. |
 | Research on Haiku instead of Opus | About 85% cheaper. The AE summary is a quick check, not a deep dossier. Switch back with one setting if summaries get worse. |
 
 ---
