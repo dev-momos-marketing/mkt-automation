@@ -179,6 +179,8 @@ export default function LeadForm() {
     data.timezone = params.get("tz") || Intl.DateTimeFormat().resolvedOptions().timeZone
     data.pageUrl = window.location.href
     data.referrer = document.referrer
+    // Tells the Worker this form can show the "already a customer" popup.
+    data.customerPopup = true
     ;["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_channel", "gclid"].forEach((k) => {
       if (params.get(k)) data[k] = params.get(k)
     })

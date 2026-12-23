@@ -25,7 +25,7 @@ import { claudeRoute } from "./claude.ts";
 import { inRoundRobin, roundRobinAe } from "./roundrobin.ts";
 import { handleSlackEvents } from "./ask.ts";
 import { checkUnbooked, handleBooking } from "./booking.ts";
-import { claudeReplyClassifier, followUpDigest, followUpOn, handleInboundEmail, readFollowUp, sendFollowUp, type FollowUpEnv } from "./followup.ts";
+import { claudeReplyClassifier, followUpDigest, followUpOn, handleInboundEmail, readFollowUp, emailSmallLead, sendFollowUp, type FollowUpEnv } from "./followup.ts";
 import { dailyCustomerSync, matchCustomer, readCustomers, syncIfStale, type CustomerEnv } from "./customers.ts";
 import { notifyLeads, type NotifyEnv } from "./notify.ts";
 import { dailyReport, queueResearch, reportInbound, retryResearch, type InboundEnv, type InboundLead } from "./inbound.ts";
@@ -275,7 +275,7 @@ async function afterAnswer(form: FormData, instant: Instant, url: string, fit: F
   }
   const lead = inboundLead(form, instant, fit, v ? { ...v } : { verdict: "unavailable", error: error ?? (instant.status === "spam" ? "skipped for spam" : "") }, salesforce);
   // Research failed on a lead that gets posted: post now, marked pending, and retry from the cron.
-  const retry = !v && (instant.status === "routed" || instant.status === "follow_up") && !!env.LEADS?.list && !!env.INBOUND_SLACK_CHANNEL;
+  const retry = !v && instant.status === "routed" && !!env.LEADS?.list && !!env.INBOUND_SLACK_CHANNEL;
   if (retry) lead.research = { verdict: "pending", error };
   // No calendar for this lead: Beacon emails them, unless the research calls it spam or they were
   // already asked in the last 14 days. Decided before the post, so the post can say so.
@@ -284,6 +284,8 @@ async function afterAnswer(form: FormData, instant: Instant, url: string, fit: F
   if (retry && posted.posted === "lead" && posted.ts && posted.channel) {
     await queueResearch(env, { lead, form: form as Record<string, unknown>, instant: instant as unknown as Record<string, unknown>, channel: posted.channel, ts: posted.ts });
   }
+  // Small personal-email leads stay out of the channel: one email to SMALL_LEADS_TO.
+  if (posted.posted === "email") await emailSmallLead(env, lead);
   if (lead.aiEmail) await sendFollowUp(env, lead, { channel: posted.channel, ts: posted.ts });
 }
 
@@ -353,7 +355,9 @@ export default {
     // 1a. Existing customers stop here: the popup, no Claude, no calendar and no turn in the round
     //     robin. Only the company name matching isn't enough, that lead goes on with a note.
     const customer = first.status === "spam" ? null : matchCustomer(form, await readCustomers(env.LEADS));
-    if (customer && customer.by !== "name") {
+    // A form without that popup (an old copy in Framer) would show customers the not-a-fit text, so
+    // they book as usual and the Slack post says they're a customer.
+    if (customer && customer.by !== "name" && form.customerPopup === true) {
       const instant: Instant = { ...first, status: "customer", reason: `existing customer (${customer.by})`, ae: null, customer };
       console.log(JSON.stringify({ company: form.company, status: instant.status, reason: instant.reason, account: customer.account, total_ms: Date.now() - started }));
       ctx.waitUntil(afterAnswer(form, instant, env.NOT_FIT_URL, { icp_fit: "skipped" }, env));
@@ -399,7 +403,7 @@ export default {
       maybe_customer: instant.customer?.account ?? null,
       total_ms: Date.now() - started, ...timings,
     }));
-    if (env.ZAPIER_HOOK_URL || env.INBOUND_SLACK_CHANNEL || env.LEADS) ctx.waitUntil(afterAnswer(form, instant, url, fit, env));
+    if (env.ZAPIER_HOOK_URL || env.INBOUND_SLACK_CHANNEL || env.LEADS || env.SMALL_LEADS_TO) ctx.waitUntil(afterAnswer(form, instant, url, fit, env));
     // ae and region are only for checking tests in the browser console. The form only uses url.
     return Response.json({ url, status: instant.status, ae: instant.status === "routed" ? instant.ae : null, region: instant.region }, { headers });
   },

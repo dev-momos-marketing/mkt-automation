@@ -6,6 +6,8 @@
 //   next step. No scores or verdicts: those stay in Salesforce.
 // - A lead the research calls spam doesn't post either. It goes in the daily roll-up, since its
 //   demo is still booked.
+// - A personal email with under 6 locations (status follow_up) never posts. The first one in 7 days
+//   is emailed to SMALL_LEADS_TO (emailSmallLead in followup.ts), repeats are left out.
 // - A repeat submission from the same email within 7 days gets one short line, not a new post.
 // - "said 1-5, found 70+" shows both numbers, because people often answer for their own store.
 // - If Zapier fails, the post says the lead isn't in Salesforce.
@@ -215,7 +217,7 @@ export function inboundMessage(l: InboundLead, aeSlackId?: string | null, bookin
     sizeLine(l) && `🏬 ${sizeLine(l)}`,
     r.company_website && `🔗 <${r.company_website}|${clean(host(r.company_website))}>`,
     l.status === "routed" && bookingLine(l, booking),
-    l.customer && `⚠️ May already be a customer: ${clean(l.customer.account)}${l.customer.manager ? ` (account manager ${clean(l.customer.manager)})` : ""}. Only the company name matched, so check first.`,
+    l.customer && `⚠️ ${l.customer.by === "name" ? "May already be" : "Already"} a customer: ${clean(l.customer.account)}${l.customer.manager ? ` (account manager ${clean(l.customer.manager)})` : ""}. ${l.customer.by === "name" ? "Only the company name matched, so check first." : "Their email matches the account, so loop in the account manager."}`,
     `👉 ${aeLabel(l, aeSlackId)} follow up.${step ? ` ${step}` : ""}`,
     !l.salesforce.ok && "⚠️ Not in Salesforce yet. Add it by hand.",
   ];
@@ -335,7 +337,7 @@ async function countSubmission(kv: Kv | undefined, email: string): Promise<numbe
 }
 
 // Called once per form submission, after the research and the Zapier send. Never throws.
-export async function reportInbound(l: InboundLead, env: InboundEnv, now = new Date()): Promise<{ posted: "lead" | "repeat" | "none"; error?: string; ts?: string; channel?: string }> {
+export async function reportInbound(l: InboundLead, env: InboundEnv, now = new Date()): Promise<{ posted: "lead" | "repeat" | "email" | "none"; error?: string; ts?: string; channel?: string }> {
   try {
     if (env.LEADS) {
       const key = dayKey(now);
@@ -348,6 +350,7 @@ export async function reportInbound(l: InboundLead, env: InboundEnv, now = new D
       if (l.status === "not_fit" || (l.status !== "spam" && l.research.verdict === "spam")) day.not_fit = [...day.not_fit, { company: l.company || "?", reason: l.status === "not_fit" ? l.reason.replace(/^claude: /, "") : l.status === "follow_up" ? "research says spam (personal email, not booked)" : "research says spam, but the demo is booked" }].slice(-50);
       await env.LEADS.put(key, JSON.stringify(day), { expirationTtl: DAY_TTL_S });
     }
+    if (l.status === "follow_up" && l.research.verdict !== "spam") return { posted: (await countSubmission(env.LEADS, l.email)) === 1 ? "email" : "none" };
     if (!env.SLACK_BOT_TOKEN || !env.INBOUND_SLACK_CHANNEL) return { posted: "none" };
     if (l.status === "spam" || l.status === "not_fit" || l.research.verdict === "spam") return { posted: "none" };
     const count = await countSubmission(env.LEADS, l.email);

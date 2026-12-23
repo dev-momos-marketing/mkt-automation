@@ -42,7 +42,7 @@ test("a name alone is only a hint, and shared domains never match", () => {
   assert.equal(by("jo@franchisegroup.com", "Taco Place"), "name");
   assert.equal(by("other@gmail.com"), null, "one Gmail contact doesn't make every Gmail a customer");
   assert.equal(by("jo@facebook.com"), null);
-  assert.equal(by("vincent@momos.com", "Taco Place"), null, "staff can test the form");
+  assert.equal(by("staff@momos.com", "Taco Place"), null, "staff can test the form");
   assert.equal(by("jo@nottacoplace.com"), null);
   assert.equal(by("jo@x.com", "constructor"), null);
   assert.equal(matchCustomer({ email: "new@tacoplace.com" }, null), null);
@@ -105,7 +105,7 @@ async function withFetch<T>(fake: Fake, run: () => Promise<T>) {
   }
 }
 
-const form = { firstName: "Ana", lastName: "Lopez", email: "ana@tacoplace.com", company: "Taco Place", title: "COO", country: "US", locations: "50-249", elapsedMs: 9000, timezone: "America/New_York" };
+const form = { firstName: "Ana", lastName: "Lopez", email: "ana@tacoplace.com", company: "Taco Place", title: "COO", country: "US", locations: "50-249", customerPopup: true, elapsedMs: 9000, timezone: "America/New_York" };
 async function submit(body: unknown, env: Env) {
   const waits: Promise<unknown>[] = [];
   const res = await worker.fetch(new Request("https://w.example", { method: "POST", headers: { origin: "https://www.momos.com" }, body: JSON.stringify(body) }), env, { waitUntil: (p) => waits.push(p) });
@@ -184,4 +184,21 @@ test("the daily cron syncs and reports a failure; the other cron only fills a ga
   assert.equal(fresh.soql.length, 0);
   await withFetch({}, () => syncIfStale({ ...base, LEADS: kv }, 2 + STALE_MS));
   assert.equal(JSON.parse(store.get(CUSTOMERS_KEY)!).synced, 2 + STALE_MS);
+});
+
+test("an old form without the customer popup books as usual, and the post says they're a customer", async () => {
+  const r = await withFetch({}, () => submit({ ...form, customerPopup: undefined, locations: "6-49" }, { ...base, LEADS: saved().kv }));
+  assert.equal(r.out.status, "routed");
+  assert.match(r.posts[0].text, /⚠️ Already a customer: .*loop in the account manager/);
+});
+
+test("a personal email under 6 locations never posts to the channel, and is sent once a week", async () => {
+  const env = { ...base, LEADS: saved().kv, SMALL_LEADS_TO: "UOWNER" };
+  const small = { ...form, email: "someone@gmail.com", company: "Corner Cafe", locations: "1-5" };
+  const first = await withFetch({}, () => submit(small, env));
+  assert.equal(first.out.status, "follow_up");
+  assert.equal(first.zapier.length, 1, "still goes to Salesforce");
+  assert.deepEqual(first.posts.map((p) => p.channel), ["UOWNER"]);
+  const again = await withFetch({}, () => submit(small, env));
+  assert.equal(again.posts.length, 0);
 });

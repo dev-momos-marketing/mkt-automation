@@ -111,6 +111,9 @@ simple = { limit = 5, period = 60 }
 #                       (it sends the emails and reads the replies).
 #   RESEND_WEBHOOK_SECRET  the signing secret (whsec_...) of the Resend webhook for
 #                       email.received that points to /email/inbound.
+#   SMALL_LEADS_TO      one email address: who hears about personal-email leads with under 6
+#                       locations. They never post to Slack. Needs RESEND_API_KEY and
+#                       FOLLOWUP_FROM; without those, Beacon sends that person a DM.
 #   SLACK_BOT_TOKEN     lead notifier: Beacon's bot token (xoxb-...). Scopes: chat:write,
 #                       users:read (to find and tag people) and users:read.email (to tag the
 #                       lead owner). Invite Beacon to the channel.

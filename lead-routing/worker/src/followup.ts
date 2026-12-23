@@ -7,19 +7,18 @@
 // 2. The lead replies. Resend receives it and POSTs it to /email/inbound (signed, see verifySvix).
 // 3. Claude reads the reply (classifyReply):
 //    - qualified (an F&B business with 6+ locations): Beacon replies with the AE's calendar link
-//      and tags the AE in the lead's Slack thread
-//    - not a fit: a note in the thread, no email, no tag
-//    - unclear: the AE is tagged with what they said, to have a look
-// 4. Every day, one Slack list of the last 24 hours' follow-ups and where each stands
-//    (followUpDigest, from the daily cron).
+//      and tags the AE in Slack, the first time the channel hears of this lead
+//    - not a fit, or unclear: SMALL_LEADS_TO is told, not the channel
+// 4. Every day, one email to SMALL_LEADS_TO with the last 24 hours' follow-ups and where
+//    each stands (followUpDigest, from the daily cron).
 //
 // Research that calls the lead spam skips the email. Only one first email per address in 14 days.
-// Off until RESEND_API_KEY and FOLLOWUP_FROM are set: the Slack post then asks the AE to email them.
+// Off until RESEND_API_KEY and FOLLOWUP_FROM are set.
 import { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { claudeClient, type ClaudeRoute } from "./claude.ts";
 import { emailsIn, listKeys } from "./booking.ts";
-import { aeSlackId, bookingTracked, inboundMessage, slackPost, slackReply, slackUpdate, trackBooking, type Booking, type InboundEnv, type InboundLead, type Kv } from "./inbound.ts";
+import { aeSlackId, bookingTracked, inboundMessage, slackPost, slackReply, slackUpdate, slackUserId, trackBooking, type Booking, type InboundEnv, type InboundLead, type Kv } from "./inbound.ts";
 
 export interface FollowUpEnv extends InboundEnv {
   ANTHROPIC_API_KEY: string;
@@ -27,6 +26,7 @@ export interface FollowUpEnv extends InboundEnv {
   JILL_URL: string;
   RESEND_API_KEY?: string; // secret
   RESEND_WEBHOOK_SECRET?: string; // secret: the inbound webhook's signing secret (whsec_...)
+  SMALL_LEADS_TO?: string; // secret: who hears about small personal-email leads, by email
   FOLLOWUP_FROM?: string; // e.g. "Momos <hello@reply.momos.com>", on a domain verified in Resend
 }
 
@@ -113,6 +113,53 @@ export const sendEmail = async (env: FollowUpEnv, to: string, subject: string, t
   }
 };
 
+// A message for the person in SMALL_LEADS_TO: an email, or a Beacon DM while email isn't set up or
+// fails. Never the channel. The lead is in Salesforce either way (Zapier). Never throws.
+export const tellOwner = async (env: FollowUpEnv, subject: string, text: string): Promise<"email" | "dm" | "none"> => {
+  const to = env.SMALL_LEADS_TO?.trim();
+  if (!to) {
+    console.error(JSON.stringify({ small_lead: "not sent", error: "SMALL_LEADS_TO isn't set" }));
+    return "none";
+  }
+  // Some callers share their text with Slack posts, so undo Slack's escaping first.
+  const plain = text.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  let error = "RESEND_API_KEY or FOLLOWUP_FROM isn't set";
+  if (env.RESEND_API_KEY?.trim() && env.FOLLOWUP_FROM?.trim()) {
+    const out = await sendEmail(env, to, subject.replace(SPACES, " ").trim(), plain);
+    if (out.ok) return "email";
+    error = out.error ?? "";
+  }
+  const id = await slackUserId(env, to);
+  const dm = id && env.SLACK_BOT_TOKEN ? await slackPost(env.SLACK_BOT_TOKEN, id, `*${clean(subject)}*\n${clean(plain)}`) : { ok: false };
+  console.error(JSON.stringify({ small_lead: dm.ok ? "sent as a DM" : "not sent", error }));
+  return dm.ok ? "dm" : "none";
+};
+
+// A personal email with under 6 locations: the facts, in plain text.
+export const smallLeadEmail = (l: InboundLead): { subject: string; text: string } => {
+  const r = l.research;
+  const name = `${l.firstName} ${l.lastName}`.trim();
+  const lines = [
+    [name, l.title.trim()].filter(Boolean).join(", "),
+    l.email,
+    `Company: ${r.company_name || l.company || "not given"}`,
+    r.company_website && `Website: ${r.company_website}`,
+    `Country: ${l.country || "not given"}`,
+    `Locations: form said ${l.locations || "nothing"}${r.locations_found ? `, web found ${r.locations_found}` : ""}`,
+    l.customer && `May already be a customer: ${l.customer.account}${l.customer.manager ? ` (account manager ${l.customer.manager})` : ""}`,
+    r.summary && `\n${r.summary}`,
+    r.verdict === "unavailable" && "\nThe web research didn't work for this one.",
+    `\nThey saw the thank-you popup, no calendar. ${l.aiEmail ? "Beacon is emailing them to ask about their brand." : "Nobody else was told."} AE for their region: ${l.ae || "none"}.`,
+    !l.salesforce.ok && "\nNot in Salesforce yet. Add it by hand.",
+  ];
+  return { subject: `Small demo lead: ${l.company || name || l.email}`, text: lines.filter(Boolean).join("\n") };
+};
+
+export const emailSmallLead = (env: FollowUpEnv, l: InboundLead) => {
+  const { subject, text } = smallLeadEmail(l);
+  return tellOwner(env, subject, text);
+};
+
 const firstName = (l: InboundLead) => l.firstName.trim() || "there";
 
 export const questionEmail = (l: InboundLead): string =>
@@ -144,7 +191,9 @@ export const sendFollowUp = async (env: FollowUpEnv, lead: InboundLead, post: { 
     const out = await sendEmail(env, lead.email, SUBJECT, questionEmail(lead));
     if (!out.ok) {
       console.error(JSON.stringify({ followup: "send failed", error: out.error }));
-      if (env.SLACK_BOT_TOKEN && post.channel && post.ts) await slackReply(env.SLACK_BOT_TOKEN, post.channel, post.ts, "⚠️ Beacon couldn't send its email. Email them yourself.");
+      const note = "⚠️ Beacon couldn't send its email. Email them yourself.";
+      if (env.SLACK_BOT_TOKEN && post.channel && post.ts) await slackReply(env.SLACK_BOT_TOKEN, post.channel, post.ts, note);
+      else await tellOwner(env, `Beacon couldn't email ${lead.company || lead.email}`, `${lead.email}\n${note}`);
       return false;
     }
     await saveFollowUp(env.LEADS!, { lead, channel: post.channel, ts: post.ts, sent: now, subject: SUBJECT, state: "emailed", replies: 0 });
@@ -244,10 +293,22 @@ const fetchReceived = async (env: FollowUpEnv, emailId: string): Promise<Receive
 };
 
 // A note in the lead's Slack thread, or a post of its own when the lead has no post.
-const tellSlack = async (env: FollowUpEnv, f: FollowUp, text: string) => {
-  if (!env.SLACK_BOT_TOKEN) return;
+// Returns where the lead's post is.
+const tellSlack = async (env: FollowUpEnv, f: FollowUp, text: string): Promise<{ channel?: string; ts?: string }> => {
+  const post = { channel: f.channel, ts: f.ts };
+  if (!env.SLACK_BOT_TOKEN) return post;
   if (f.channel && f.ts) await slackReply(env.SLACK_BOT_TOKEN, f.channel, f.ts, text);
-  else if (env.INBOUND_SLACK_CHANNEL) await slackPost(env.SLACK_BOT_TOKEN, env.INBOUND_SLACK_CHANNEL, text);
+  else if (env.INBOUND_SLACK_CHANNEL) {
+    const out = await slackPost(env.SLACK_BOT_TOKEN, env.INBOUND_SLACK_CHANNEL, text);
+    return { channel: out.channel, ts: out.ts };
+  }
+  return post;
+};
+
+// News about a lead that hasn't qualified: its thread if it has one, else SMALL_LEADS_TO.
+const tellQuietly = async (env: FollowUpEnv, f: FollowUp, text: string): Promise<void> => {
+  if (f.channel && f.ts) await tellSlack(env, f, text);
+  else await tellOwner(env, `Small demo lead: ${f.lead.company || f.lead.email}`, `${f.lead.email}\n${text}`);
 };
 
 const tagFor = async (env: FollowUpEnv, ae: string) => {
@@ -266,12 +327,13 @@ const actOn = async (env: FollowUpEnv, f: FollowUp, v: ReplyVerdict, reply: stri
   if (v.decision === "qualified") {
     const out = await sendEmail(env, f.lead.email, `Re: ${f.subject}`, calendarEmail(f.lead, ae || "our team", url, v.brand), messageId);
     const note = out.ok ? `Beacon sent them ${clean(ae)}'s calendar.` : "⚠️ Beacon couldn't email the calendar link. Send it yourself.";
-    await tellSlack(env, f, `${await tagFor(env, ae)} ✅ ${who(f.lead)} replied: ${brand}${sizeText(v.locations)}. ${note}`);
-    if (out.ok) await trackFromEmail(env, f, v);
+    const post = await tellSlack(env, f, `${await tagFor(env, ae)} ✅ ${who(f.lead)} replied: ${brand}${sizeText(v.locations)}. ${note}`);
+    Object.assign(next, post);
+    if (out.ok) await trackFromEmail(env, next, v);
   } else if (v.decision === "not_fit") {
-    await tellSlack(env, f, `${who(f.lead)} replied: ${clean(v.reason).replace(TRAILING_DOT, "")}. Not a fit, so no calendar was sent.`);
+    await tellQuietly(env, f, `${who(f.lead)} replied: ${clean(v.reason).replace(TRAILING_DOT, "")}. Not a fit, so no calendar was sent.`);
   } else {
-    await tellSlack(env, f, `${await tagFor(env, ae)} 🤔 ${who(f.lead)} replied, but it's unclear: "${clean(reply.slice(0, MAX_SNIPPET_CHARS))}". Have a look.`);
+    await tellQuietly(env, f, `${f.ts ? `${await tagFor(env, ae)} ` : ""}🤔 ${who(f.lead)} replied, but it's unclear: "${clean(reply.slice(0, MAX_SNIPPET_CHARS))}". Have a look.`);
   }
   return next;
 };
@@ -315,7 +377,7 @@ export const handleInboundEmail = async (req: Request, env: FollowUpEnv, classif
   if (!f) return Response.json({ handled: false }); // not someone Beacon emailed
   // Already decided, or replied too many times: a note only, Claude doesn't read it.
   if (f.state === "qualified" || f.state === "not_fit" || f.replies >= MAX_REPLIES_READ) {
-    await tellSlack(env, f, `↩️ ${who(f.lead)} replied to Beacon's email again. Check the inbox for ${clean(env.FOLLOWUP_FROM)}.`);
+    await tellQuietly(env, f, `↩️ ${who(f.lead)} replied to Beacon's email again. Check the inbox for ${clean(env.FOLLOWUP_FROM)}.`);
     await saveFollowUp(env.LEADS!, { ...f, replies: f.replies + 1 });
     return Response.json({ handled: true, decision: "noted" });
   }
@@ -330,7 +392,7 @@ export const handleInboundEmail = async (req: Request, env: FollowUpEnv, classif
   } catch (err) {
     const error = err instanceof Error ? err.message : String(err);
     console.error(JSON.stringify({ followup: "reply failed", error }));
-    await tellSlack(env, f, `${await tagFor(env, f.lead.ae)} ${who(f.lead)} replied to Beacon's email, but Beacon couldn't read it. Check the inbox for ${clean(env.FOLLOWUP_FROM)}.`);
+    await tellQuietly(env, f, `${f.ts ? `${await tagFor(env, f.lead.ae)} ` : ""}${who(f.lead)} replied to Beacon's email, but Beacon couldn't read it. Check the inbox for ${clean(env.FOLLOWUP_FROM)}.`);
     return Response.json({ handled: true, decision: "failed" });
   }
 };
@@ -351,7 +413,7 @@ export const digestMessage = (items: FollowUp[]): string =>
 
 // From the daily cron. Posts nothing on a day with no follow-ups.
 export const followUpDigest = async (env: FollowUpEnv, now: Date): Promise<{ sent: boolean }> => {
-  if (!followUpOn(env) || !env.LEADS?.list || !env.SLACK_BOT_TOKEN || !env.INBOUND_SLACK_CHANNEL) return { sent: false };
+  if (!followUpOn(env) || !env.LEADS?.list) return { sent: false };
   const kv = env.LEADS;
   const since = now.getTime() - MS_PER_DAY;
   const all = await Promise.all((await listKeys(kv, "followup:")).map(async (k) => kv.get(k)));
@@ -366,6 +428,5 @@ export const followUpDigest = async (env: FollowUpEnv, now: Date): Promise<{ sen
     .filter((f) => f.sent >= since && f.sent < now.getTime())
     .sort((a, b) => a.sent - b.sent);
   if (!items.length) return { sent: false };
-  const out = await slackPost(env.SLACK_BOT_TOKEN, env.INBOUND_SLACK_CHANNEL, digestMessage(items));
-  return { sent: out.ok };
+  return { sent: (await tellOwner(env, "Beacon's email follow-ups", digestMessage(items).replace(/\*/g, ""))) !== "none" };
 };
