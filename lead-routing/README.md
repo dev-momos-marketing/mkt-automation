@@ -8,6 +8,7 @@ Framer form ──► Cloudflare Worker
                   ├─ any lead that isn't spam, Jill  ──► Jill's Google Calendar
                   ├─ any lead that isn't spam, James ──► James's Google Calendar
                   ├─ Gmail etc. under 6 locations    ──► thank-you popup, AE follows up by email
+                  ├─ existing customer               ──► "already with Momos" popup, account manager tagged in Slack
                   └─ spam                            ──► thank-you popup
 
                   optional, after the redirect:
@@ -36,6 +37,26 @@ To change who gets which region, edit `ROUTES` in `worker/src/route.ts`.
 - **Unclear region** (Dec 2026): the form, time zone and IP don't say where the visitor is, for example a US lead browsing from Vietnam. Before, these defaulted to Jill. A personal-email follow-up with an unclear region takes a turn too, so the follow-up is shared.
 
  The same email within 30 days goes back to the AE it got before. Leads with 1-5 or 6-49 locations keep region routing. The turn is kept in the `LEADS` KV store; if it's missing or fails, the region's AE is used. Each lead's log line shows `round_robin: true` and `round_robin_reason` (`50+ locations` or `region unclear`) when it applied. Zapier gets `routing.round_robin_reason` too. Code: `worker/src/roundrobin.ts` (`ROUND_ROBIN_BUCKETS` and `ROUND_ROBIN_AES`).
+
+## Existing customers
+
+A customer who fills in the form gets the "You're already with Momos!" popup, not an AE's calendar. Beacon posts it in the inbound channel and tags their account manager. Code: `worker/src/customers.ts`.
+
+**The list:** every day at 01:00 UTC the Worker reads the accounts whose `Account_Stage__c` is Onboarding, Adoption, Expansion or Advocacy (`CUSTOMER_STAGES` in `worker/wrangler.toml`), their contacts' emails and their account managers (`AccountManager__c`). The list is kept in the `LEADS` store, never in GitHub. If it's missing or over 25 hours old, the 30-minute cron tries again. A failed sync keeps the last list and sends a 🚨 message to `DAILY_REPORT_TO`.
+
+| What matches | What happens |
+|---|---|
+| The email is a contact on the account (Gmail included) | Popup |
+| The email domain is the account's website or its contacts' domain | Popup |
+| The company name, and the email domain spells it (`jo@tacoplace.com`, "Taco Place") | Popup |
+| Only the company name | Books as usual. The Slack post says "⚠️ May already be a customer" with the account manager's name |
+
+- Order: spam → existing customer → ICP → region. Customers skip Claude and the round robin, and no Salesforce lead is made (only if the Slack post fails does the request go to Zapier).
+- Churned accounts aren't on the list, so they book with an AE.
+- An account with no website or contacts in Salesforce is only recognised by its name. The daily log line `customers: synced` counts these as `name_only`. Adding a contact or website fixes it at the next sync.
+- Someone who opens a calendar link directly skips the form, so this doesn't catch them.
+
+**Setup:** the Salesforce integration user (`SF_CLIENT_ID`) needs read access to Account (with `Account_Stage__c`, `AccountManager__c` and `Website`), Contact and User. Paste the new `framer/LeadForm.tsx` into Framer and publish it **before** the Worker goes live: the old form shows customers the general thank-you text.
 
 ## ICP check
 
@@ -97,7 +118,7 @@ Add a second secret, `ZAPIER_HOOK_URL`. Then, after each redirect, Claude Opus 5
 ```json
 {
   "lead": { "first_name": "", "last_name": "", "email": "", "company": "", "job_title": "", "country": "", "locations": "" },
-  "routing": { "status": "routed | follow_up | not_fit | spam", "reason": "ok", "ae": "James", "region": "us_west", "redirect_url": "", "region_mismatch": false },
+  "routing": { "status": "routed | follow_up | not_fit | spam | customer", "reason": "ok", "ae": "James", "region": "us_west", "redirect_url": "", "region_mismatch": false },
   "fit": { "icp_fit": "fit | maybe | not_fit | unavailable | skipped", "confidence": 0.9, "reason": "" },
   "verification": {
     "verdict": "verified | suspicious | spam",

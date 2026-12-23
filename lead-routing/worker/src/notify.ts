@@ -130,6 +130,20 @@ export async function query(sf: { token: string; instanceUrl: string }, soql: st
   return ((await res.json()) as { records: SfLead[] }).records;
 }
 
+// Every page of a query (Salesforce returns up to 2,000 rows at a time).
+export async function queryAll(sf: { token: string; instanceUrl: string }, soql: string): Promise<Record<string, unknown>[]> {
+  const rows: Record<string, unknown>[] = [];
+  let path: string | undefined = `/services/data/${API}/query?q=${encodeURIComponent(soql)}`;
+  while (path) {
+    const res: Response = await fetch(`${sf.instanceUrl}${path}`, { headers: { authorization: `Bearer ${sf.token}` } });
+    if (!res.ok) throw new Error(`Salesforce query returned ${res.status}: ${await res.text()}`);
+    const page = (await res.json()) as { records: Record<string, unknown>[]; nextRecordsUrl?: string };
+    rows.push(...page.records);
+    path = page.nextRecordsUrl;
+  }
+  return rows;
+}
+
 export async function notifyLeads(scheduled: Date, env: NotifyEnv): Promise<{ posted: number; skipped: number; imported: number }> {
   if (!env.SF_DOMAIN || !env.SF_CLIENT_ID || !env.SF_CLIENT_SECRET || !env.SLACK_BOT_TOKEN || !env.SLACK_CHANNEL) {
     console.log(JSON.stringify({ notifier: "off", reason: "missing Salesforce or Slack settings" }));
