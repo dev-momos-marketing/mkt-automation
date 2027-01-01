@@ -1,0 +1,33 @@
+{
+ "fields": {
+  "Title": [
+   [
+    "15 Best",
+    "16 Best"
+   ]
+  ],
+  "Description": [
+   [
+    "The 15 best",
+    "The 16 best"
+   ]
+  ]
+ },
+ "text": [
+  [
+   "here are 15 of such AI agents",
+   "here are 16 of such AI agents"
+  ]
+ ],
+ "add": {
+  "16": "RiseLocale"
+ },
+ "embedText": {
+  "jkKQ0YwAP": [
+   [
+    "<tr style=\"background:#FAFAFA;\">\n      <td style=\"padding:16px 20px;\"><a href=\"https://www.momos.com/blog/best-ai-agents-for-restaurants#th-15\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">Landbot</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">No-code chatbot builder with visual flows</td>\n    </tr>",
+    "<tr style=\"background:#FAFAFA;\">\n      <td style=\"padding:16px 20px;\"><a href=\"https://www.momos.com/blog/best-ai-agents-for-restaurants#th-15\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">Landbot</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">No-code chatbot builder with visual flows</td>\n    </tr>\n    <tr style=\"background:#FAFAFA;\">\n      <td style=\"padding:16px 20px;\"><a href=\"https://www.momos.com/blog/best-ai-agents-for-restaurants#th-16\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">RiseLocale</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">AI receptionist for phone calls, bookings and pickup orders</td>\n    </tr>"
+   ]
+  ]
+ }
+}

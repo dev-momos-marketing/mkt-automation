@@ -1,0 +1,37 @@
+{
+ "fields": {
+  "Title": [
+   [
+    "16 Best",
+    "17 Best"
+   ]
+  ],
+  "Description": [
+   [
+    "The 16 best",
+    "The 17 best"
+   ]
+  ]
+ },
+ "text": [
+  [
+   "here are 16 AI software tools best suited",
+   "here are 17 AI software tools best suited"
+  ],
+  [
+   "list of 16 best QSR software",
+   "list of 17 best QSR software"
+  ]
+ ],
+ "add": {
+  "17": "RiseLocale"
+ },
+ "embedText": {
+  "shQ_LJqnq": [
+   [
+    "<tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px;\"><a href=\"https://www.momos.com/blog/best-ai-for-quick-service-restaurants#th-16\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">Legion</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">AI-powered workforce management and labor optimization</td>\n    </tr>",
+    "<tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px;\"><a href=\"https://www.momos.com/blog/best-ai-for-quick-service-restaurants#th-16\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">Legion</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">AI-powered workforce management and labor optimization</td>\n    </tr>\n    <tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px;\"><a href=\"https://www.momos.com/blog/best-ai-for-quick-service-restaurants#th-17\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">RiseLocale</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">AI receptionist for phone calls, bookings and pickup orders</td>\n    </tr>"
+   ]
+  ]
+ }
+}

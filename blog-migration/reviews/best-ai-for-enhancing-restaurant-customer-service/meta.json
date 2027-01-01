@@ -1,0 +1,37 @@
+{
+ "fields": {
+  "Title": [
+   [
+    "16 Best",
+    "17 Best"
+   ]
+  ],
+  "Description": [
+   [
+    "The 16 best",
+    "The 17 best"
+   ]
+  ]
+ },
+ "text": [
+  [
+   "The 16 Best AI For Enhancing",
+   "The 17 Best AI For Enhancing"
+  ],
+  [
+   "list of the 16 best AI-powered",
+   "list of the 17 best AI-powered"
+  ]
+ ],
+ "add": {
+  "17": "MagpieReply"
+ },
+ "embedText": {
+  "qofYyDEhF": [
+   [
+    "<tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px;\"><a href=\"#th-16\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">Medallia</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">Enterprise experience management and VoC analytics platform</td>\n    </tr>",
+    "<tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px;\"><a href=\"#th-16\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">Medallia</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">Enterprise experience management and VoC analytics platform</td>\n    </tr>\n    <tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px;\"><a href=\"#th-17\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">MagpieReply</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">AI support agent that fact-checks replies, with a shared inbox</td>\n    </tr>"
+   ]
+  ]
+ }
+}

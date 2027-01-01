@@ -17,6 +17,27 @@ export function sections(html) {
     })
 }
 
+// Room for new tools in a list: {"16": "RiseLocale"} puts an empty "16. RiseLocale" section after
+// number 15. A slot already holding that tool is left alone, so it's safe to run twice.
+export function addSlots(parts, add = {}) {
+    const out = [...parts], problems = []
+    for (const [key, tool] of Object.entries(add).sort((a, b) => a[0] - b[0])) {
+        const n = Number(key), heading = `${n}. ${tool}`
+        const there = out.find(p => p.n === n)
+        if (there) { if (there.heading !== heading) problems.push(`number ${n} is already "${there.heading}"`); continue }
+        const before = out.findIndex(p => p.n === n - 1)
+        if (before < 0) { problems.push(`no number ${n - 1} to put "${heading}" after`); continue }
+        out.splice(before + 1, 0, { heading, n, html: `<h2>${heading}</h2>` })
+    }
+    return { parts: out, problems }
+}
+
+// `text` with `from` replaced by `to` once; unchanged if `to` is already there, null if neither is.
+export function fixText(text, from, to) {
+    if (text.includes(to)) return text
+    return text.includes(from) ? text.replace(from, () => to) : null
+}
+
 // The labels a review uses, in order. A review has four, each on its own line: Key features, Pros,
 // Cons and Price and plans. The older labels (Notable customers, What's new, What you can do with,
 // Why … stands out, It's best for, Pricing, Website, Category) are read too, so a leftover one is

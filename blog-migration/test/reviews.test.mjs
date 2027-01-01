@@ -1,7 +1,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { readFile, readdir } from "node:fs/promises"
-import { checkReview, labels, sections, sharedRuns, uniquePart } from "../scripts/reviews.mjs"
+import { addSlots, checkReview, fixText, labels, sections, sharedRuns, uniquePart } from "../scripts/reviews.mjs"
 import { checkPost } from "../scripts/posts.mjs"
 
 const original = '<h2 dir="auto">2. Zendesk</h2><p><br></p><img alt width="1470" height="791" src="https://framerusercontent.com/images/abc.png"><p>Old intro.</p><ul><li><p><strong>What you can do with Zendesk:</strong> old.</p></li><li><p><strong>Why Zendesk stands out:</strong> old.</p></li><li><p><strong>It\'s best for:</strong> old.</p></li><li><p><strong>Pricing:</strong> old.</p></li></ul><p><strong>Website:</strong> <a href="https://www.zendesk.com/">Zendesk</a></p>'
@@ -107,4 +107,21 @@ test("checkReview lets a different tool take a slot with swap", () => {
     const adaFacts = '{"website": "https://www.ada.cx/"}'
     assert.match(checkReview(ada, { original, facts: adaFacts }).join(), /heading should be "2. Zendesk"/)
     assert.deepEqual(checkReview(ada, { original, facts: adaFacts, swap: "2. Ada" }), [])
+})
+
+test("addSlots makes room for a new tool after the last number, once", () => {
+    const parts = sections("<p>Intro</p><h2>1. Momos</h2><p>a</p><h2>2. Zendesk</h2><p>b</p><h2>FAQ</h2>")
+    const { parts: out, problems } = addSlots(parts, { 3: "RiseLocale" })
+    assert.deepEqual(problems, [])
+    assert.deepEqual(out.map(p => p.heading), ["", "1. Momos", "2. Zendesk", "3. RiseLocale", "FAQ"])
+    assert.equal(addSlots(out, { 3: "RiseLocale" }).parts.length, out.length)
+    assert.match(addSlots(parts, { 2: "RiseLocale" }).problems.join(), /already "2. Zendesk"/)
+    assert.match(addSlots(parts, { 9: "RiseLocale" }).problems.join(), /no number 8/)
+})
+
+test("fixText replaces once and can run twice", () => {
+    const once = fixText("<tr>a</tr>", "<tr>a</tr>", "<tr>a</tr><tr>$1</tr>")
+    assert.equal(once, "<tr>a</tr><tr>$1</tr>")
+    assert.equal(fixText(once, "<tr>a</tr>", "<tr>a</tr><tr>$1</tr>"), once)
+    assert.equal(fixText("x", "y", "z"), null)
 })

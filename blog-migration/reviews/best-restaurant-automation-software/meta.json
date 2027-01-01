@@ -1,0 +1,35 @@
+{
+ "fields": {
+  "Title": [
+   [
+    "12 Best",
+    "13 Best"
+   ]
+  ]
+ },
+ "text": [
+  [
+   "The 12 tools to automate",
+   "The 13 tools to automate"
+  ],
+  [
+   "12 Best Restaurant Automation Software In 2026",
+   "13 Best Restaurant Automation Software In 2026"
+  ],
+  [
+   "list of 12 best restaurant automation software",
+   "list of 13 best restaurant automation software"
+  ]
+ ],
+ "add": {
+  "13": "RiseLocale"
+ },
+ "embedText": {
+  "XkBWTRJj1": [
+   [
+    "<tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px;\"><a href=\"#th-23\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">MarginEdge</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">Inventory &amp; Food Cost</td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">Invoice capture and food cost tracking pulled straight from vendor bills</td>\n    </tr>",
+    "<tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px;\"><a href=\"#th-23\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">MarginEdge</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">Inventory &amp; Food Cost</td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">Invoice capture and food cost tracking pulled straight from vendor bills</td>\n    </tr>\n    <tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px;\"><a href=\"#th-24\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">RiseLocale</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">Phone answering</td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">AI receptionist for calls, bookings and pickup orders</td>\n    </tr>"
+   ]
+  ]
+ }
+}
