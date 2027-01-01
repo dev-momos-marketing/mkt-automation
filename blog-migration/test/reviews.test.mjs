@@ -72,6 +72,19 @@ test("checkReview reports missing assets, wrong labels, a missing list, unsource
     assert.deepEqual(checkReview(good, { original: framerWebsite, facts }), [])
 })
 
+test("a review without the four labels is written freely, with its facts, assets and wording still checked", () => {
+    const filler = Array.from({ length: 30 }, (_, i) => `<p>Point ${"abcdefghij"[i % 10]}${"klm"[i % 3]} explains how a support lead would spend one shift with it.</p>`).join("\n")
+    const free = `<h2>2. Zendesk</h2>
+<p>If your inbox has turned into a wall of tickets, <a href="https://www.zendesk.com/">Zendesk</a> was made for that day.</p>
+<img alt="Zendesk" width="1470" height="791" src="https://framerusercontent.com/images/abc.png">
+<h3>Where it helps most</h3>
+${filler}`
+    assert.deepEqual(checkReview(free, { original, facts }), [])
+    const problems = checkReview(free.replace(/<img[^>]*>/, "").replace("that day", "that day, not every day, for $49").replace(filler, ""), { original, facts }).join("\n")
+    for (const part of ["image", "$49", "X, not Y", "250 or more"]) assert.ok(problems.includes(part), part)
+    assert.match(checkReview(free.replace('href="https://www.zendesk.com/"', 'href="/blog/x"'), { original, facts }).join(), /link the tool's website/)
+})
+
 test("checkReview doesn't count lead-ins or the price and plans toward copied text", () => {
     const other = good.replace("is a service suite for support teams", "helps service teams answer guests").replace("Zendesk shares prices on request.", "Zendesk shares prices on request.")
     assert.deepEqual(checkReview(good, { original, facts, others: [other.replace(/<p><a[^]*?<\/p>/, "<p>Another tool entirely, written in other words.</p>").replace(/<li><strong>([^<]+)<\/strong>[^<]*<\/li>/g, "<li><strong>$1</strong> different words here.</li>")] }), [])

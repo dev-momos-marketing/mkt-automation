@@ -27,6 +27,66 @@
   {
    "name": "Lee's Famous Recipe Chicken",
    "source": "https://www.momos.com/case-studies/how-lees-famous-recipe-chicken-boosted-review-response-rates-by-24-driving-faster-recovery-and-smarter-guest-feedback"
+  },
+  {
+   "name": "Taco Time NW",
+   "source": "https://www.momos.com/case-studies/taco-time"
+  },
+  {
+   "name": "Hopdoddy Burger Bar",
+   "source": "https://www.momos.com/case-studies/hopdoddy"
+  },
+  {
+   "name": "Black Rock Coffee Bar",
+   "source": "https://www.momos.com/case-studies/how-black-rock-coffee-responds-to-monthly-customers-in-under-6-hours"
+  },
+  {
+   "name": "Mr. Pickle's",
+   "source": "https://www.momos.com/case-studies/mr-pickles-cuts-incidents-by-46-and-scales-personalized-service-across-every-location"
+  },
+  {
+   "name": "Hash House A Go Go",
+   "source": "https://www.momos.com/case-studies/hash-house-a-go-go-increased-customer-satisfaction-by-23-and-improved-google-ratings-to-4-9-stars"
+  },
+  {
+   "name": "Sumo Sushi & Bento",
+   "source": "https://www.momos.com/case-studies/how-sumo-sushi-increased-customer-satisfaction-to-97-and-saved-5-000-hours-a-year-with-momos"
+  },
+  {
+   "name": "bb.q Chicken",
+   "source": "https://www.momos.com/case-studies/unlocking-engagement-excellence-momos-skyrockets-bb-q-chickens-response-rate-by-2-5x"
+  },
+  {
+   "name": "Guzman y Gomez Singapore",
+   "source": "https://www.momos.com/case-studies/guzman-y-gomez-achieves-96-csat-scores-and-enhances-customer-experience"
+  },
+  {
+   "name": "Paris Baguette Southeast Asia",
+   "source": "https://www.momos.com/case-studies/paris-baguette-achieves-97-csat-and-saves-350-hours-with-momos"
+  },
+  {
+   "name": "EN Group",
+   "source": "https://www.momos.com/case-studies/how-en-group-achieved-98-customer-response-rate"
+  },
+  {
+   "name": "Baskin-Robbins Malaysia",
+   "source": "https://www.momos.com/case-studies/how-baskin-robbins-malaysia-tripled-google-ratings-and-achieved-10x-roi-in-8-weeks"
+  },
+  {
+   "name": "Ezell's Famous Chicken",
+   "source": "https://www.momos.com/case-studies/ezells-famous-chicken"
+  },
+  {
+   "name": "Poke Theory",
+   "source": "https://www.momos.com/case-studies/poke-theory"
+  },
+  {
+   "name": "San Pedro Fish",
+   "source": "https://www.momos.com/case-studies/how-san-pedro-fish-transformed-their-restaurant-marketing"
+  },
+  {
+   "name": "Burger King",
+   "source": "Confirmed by the Momos team, January 2027 (not on momos.com)"
   }
  ],
  "updates": [
@@ -51,16 +111,24 @@
   "Alfie works on Google, Yelp, OpenTable and TripAdvisor reviews; Instagram DMs, SMS, WhatsApp, Facebook and X; Uber, Deliveroo, DoorDash, GrabFood and Grubhub; website chat, mobile app, post-visit surveys, contact forms, email and phone.",
   "Alfie recognizes high-value guests from visit history, spend and loyalty data, escalates to a person with the conversation history and a suggested next step, and tracks whether a guest returns after an issue.",
   "AI tagging, categorization and real-time alerts in the Unified Inbox; AI summaries of long threads; guest spend, order history and ratings shown beside each ticket.",
-  "Rockie, the Intelligence Agent, surfaces incidents, root causes and risks across locations, ranks locations, answers questions in chat and sends personalized operator reports to your phone; it plugs into POS, CDP, loyalty and review data.",
+  "Rockie, the Intelligence Agent, surfaces incidents, root causes and risks across locations, ranks locations, answers questions in chat and sends personalized operator reports to your phone.",
   "Setup is done with the Momos team: you share brand guidelines on day 1, Momos trains Alfie on brand voice, menu, FAQs and recovery playbooks on days 2-5, and you review and approve its replies before going live in week 1, with an onboarding specialist and ongoing customer success.",
-  "Surveys, customer recovery, customer data platform, direct email and SMS marketing, listings management and operational insights."
+  "Surveys, customer recovery, customer data platform, direct email and SMS marketing, listings management and operational insights.",
+  "Alfie's recovery rules: one recovery per order by default, caps per guest and per budget, duplicate claims blocked and suspected fraud flagged; it checks the order through the POS, online order or receipt. Source: momos.com/guides and /alfie.",
+  "Alfie Assist recommends points, offers or refunds with its reasons, and a person approves. Alfie can offer recovery inside the survey and sign a guest up to loyalty in one message.",
+  "Loyalty Actions work with Paytronix (a paid add-on in the US) and Spendgo, on desktop and mobile. Square is a native integration (US).",
+  "Listings management covers Google, Yelp, Meta, Apple, Bing, Amazon and TripAdvisor, with 30+ attributes.",
+  "Case Management has role-based permissions, auto-assignment, email reminders and auto-reply rules by platform and star rating. The interface is in English, French (Canada), Spanish and Japanese.",
+  "Surveys: two-click flow, conditional questions, sent by QR code, SMS or email.",
+  "Rockie has chat, Canvas dashboards with templates where each user sees their own locations, and operator reports sent to a phone. Per its guide (September 2026) it's in beta and reads reviews and surveys; POS, sales and labor data and cases aren't included yet.",
+  "Rosie, the Operator Agent, handles SOPs, tasks and impact tracking. Source: momos.com/rosie."
  ],
  "pricing": {
   "text": "Custom pricing; book a demo.",
   "source": "https://www.momos.com/book-a-demo",
   "checked": "2026-11"
  },
- "notes": "Dropped the old claim about Burger King, Shake Shack and 30,000+ locations: not on momos.com. momos.com says 20,000+ locations and 600+ brands. momos.com/pricing returns 404; prices are quoted after a demo. No G2 product page with reviews was found for Momos, so no rating. Homepage-only claims (90%+ auto-resolution, <4 min response, 63.5% return rate) left out; numbers used come from the named case studies. Condado Tacos' case study gives both 2024 (text) and 2025 (header) as its start, so no year is used for it.",
+ "notes": "Burger King is a confirmed relationship (Momos team, January 2027), so it can be named; describe no results for it. Shake Shack and 30,000+ locations stay out: no source. momos.com says 20,000+ locations and 600+ brands. momos.com/pricing returns 404; prices are quoted after a demo. No G2 product page with reviews was found for Momos, so no rating. Homepage-only claims (90%+ auto-resolution, <4 min response, 63.5% return rate) left out; numbers used come from the named case studies. Condado Tacos' case study gives both 2024 (text) and 2025 (header) as its start, so no year is used for it.",
  "results": [
   {
    "customer": "Papa Murphy's",
@@ -91,6 +159,76 @@
    "customer": "Potbelly",
    "text": "472 locations, partnered in 2025: reviews, cases and guest messages in one view; the Guest Care team uses loyalty actions in the Unified Inbox to recover loyalty guests, with full history in one place; a new Contact Us form raised feedback submissions.",
    "source": "https://www.momos.com/case-studies/potbelly"
+  },
+  {
+   "customer": "Taco Time NW",
+   "text": "75 locations: median resolution time from 614.92 hours (June 2025) to 9.25 hours (January 2026), response time from 49.96 to 9.3 hours, resolved cases from 4.51% to 100%, CSAT at the bottom 10% of stores from 80.08% to 88.46%, 97.82% AI-powered responses, 1,008 surveys in January.",
+   "source": "https://www.momos.com/case-studies/taco-time"
+  },
+  {
+   "customer": "Hopdoddy Burger Bar",
+   "text": "49 locations: response time from 302 hours to under 4 (82x faster), median down 89.4%, Google review volume up 128% (20.5 to 46.7 a day), rating from 4.26 to 4.67.",
+   "source": "https://www.momos.com/case-studies/hopdoddy"
+  },
+  {
+   "customer": "Black Rock Coffee Bar",
+   "text": "134 locations: response rate from 5% to 96%, response time from 715 hours to 6, 5,000+ customer interactions a month.",
+   "source": "https://www.momos.com/case-studies/how-black-rock-coffee-responds-to-monthly-customers-in-under-6-hours"
+  },
+  {
+   "customer": "Mr. Pickle's",
+   "text": "Incidents down 46%, 10x surveys, 57% more issues resolved.",
+   "source": "https://www.momos.com/case-studies/mr-pickles-cuts-incidents-by-46-and-scales-personalized-service-across-every-location"
+  },
+  {
+   "customer": "Hash House A Go Go",
+   "text": "Google rating from 4.22 to 4.9, CSAT 97%, reviews up 746%, 70%+ email open rate.",
+   "source": "https://www.momos.com/case-studies/hash-house-a-go-go-increased-customer-satisfaction-by-23-and-improved-google-ratings-to-4-9-stars"
+  },
+  {
+   "customer": "Sumo Sushi & Bento",
+   "text": "97% CSAT, 4.8 stars, reviews up 125%, 400+ hours saved a month (5,000 a year).",
+   "source": "https://www.momos.com/case-studies/how-sumo-sushi-increased-customer-satisfaction-to-97-and-saved-5-000-hours-a-year-with-momos"
+  },
+  {
+   "customer": "bb.q Chicken",
+   "text": "Response rate from 38% to 91% (2.5x), 300+ hours saved a month, 7,500+ interactions.",
+   "source": "https://www.momos.com/case-studies/unlocking-engagement-excellence-momos-skyrockets-bb-q-chickens-response-rate-by-2-5x"
+  },
+  {
+   "customer": "Guzman y Gomez Singapore",
+   "text": "19 locations: from about 300 reviews to 1,400+, 4.8 stars, 481 hours saved, 96% CSAT.",
+   "source": "https://www.momos.com/case-studies/guzman-y-gomez-achieves-96-csat-scores-and-enhances-customer-experience"
+  },
+  {
+   "customer": "Paris Baguette Southeast Asia",
+   "text": "20+ locations: CSAT from 56% to 97% in 3 months, rating from 3.35 to 4.5, 350+ hours saved.",
+   "source": "https://www.momos.com/case-studies/paris-baguette-achieves-97-csat-and-saves-350-hours-with-momos"
+  },
+  {
+   "customer": "EN Group",
+   "text": "50+ outlets: 98% response rate, 150+ hours saved a month, rating from 4.3 to 4.7, weekly report from 1-2 days to 2 hours.",
+   "source": "https://www.momos.com/case-studies/how-en-group-achieved-98-customer-response-rate"
+  },
+  {
+   "customer": "Baskin-Robbins Malaysia",
+   "text": "150+ locations: 10x ROI in 8 weeks, 40% of survey respondents returned within 30 days, 5,000+ profiles.",
+   "source": "https://www.momos.com/case-studies/how-baskin-robbins-malaysia-tripled-google-ratings-and-achieved-10x-roi-in-8-weeks"
+  },
+  {
+   "customer": "Ezell's Famous Chicken",
+   "text": "17 locations: 9.8x faster responses, CSAT up 27%, rating up 12%.",
+   "source": "https://www.momos.com/case-studies/ezells-famous-chicken"
+  },
+  {
+   "customer": "Poke Theory",
+   "text": "25 locations: 90% response rate, 1 in 3 survey respondents returned within 30 days.",
+   "source": "https://www.momos.com/case-studies/poke-theory"
+  },
+  {
+   "customer": "San Pedro Fish",
+   "text": "38,000 customers in the database, 50% open rate, 20% redemption, $10,000+ in sales.",
+   "source": "https://www.momos.com/case-studies/how-san-pedro-fish-transformed-their-restaurant-marketing"
   }
  ],
  "pros": [

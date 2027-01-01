@@ -54,6 +54,10 @@ export function uniquePart(html) {
         .replace(/<strong>[^<]{2,80}:<\/strong>|<strong>[^<]{2,80}<\/strong>:?/g, " ")
 }
 
+// A review either has the four labels (Key features, Pros, Cons, Price and plans), or none of them: then
+// it's written freely, and only its facts, links, images, embeds and wording are checked.
+export const isFreestyle = html => !labels(html).some(l => LABELS.includes(l))
+
 // Everything that breaks the rules for a rewritten review. `original` is the section it replaces,
 // `facts` the tool's fact sheet (a number must appear in it), `others` other reviews' HTML.
 // `swap` is the heading of a different tool taking this slot ("13. Ada"): the old tool's image and
@@ -79,8 +83,13 @@ export function checkReview(html, { original, facts = "", others = [], swap = ""
     let website = ""
     try { website = JSON.parse(facts).website ?? "" } catch {}
     const intro = [...String(html).replace(/^[\s\S]*?<\/h2>/, "").matchAll(/<p>([\s\S]*?)<\/p>/g)].find(m => text(m[1]))
-    const linksName = intro && /^\s*<a href="[^"]+">[^<]+<\/a>/.test(intro[1])
-    if (!linksName) problems.push("the first paragraph should open with the tool's name linked to its website")
+    const free = isFreestyle(html)
+    const bareWebsite = website && norm(website.replace(/[?#].*$/, ""))
+    const siteLink = [...String(html).matchAll(/href="([^"]+)"/g)].some(m => norm(m[1].replace(/[?#].*$/, "")) === bareWebsite)
+    const linksName = free ? siteLink : intro && /^\s*<a href="[^"]+">[^<]+<\/a>/.test(intro[1])
+    if (free && website && !siteLink) problems.push(`link the tool's website, ${website}, once`)
+    else if (free) {} // The link can sit wherever it reads best.
+    else if (!linksName) problems.push("the first paragraph should open with the tool's name linked to its website")
     else if (website && norm(intro[1].match(/href="([^"]+)"/)[1]) !== norm(website)) problems.push(`the tool's name should link to ${website}`)
     // The old website link (a "Website:" line, or a link opening the old intro) is replaced by the
     // name's link, which may point to a newer domain (meetsoci.com → soci.ai); every other link stays.
@@ -94,24 +103,31 @@ export function checkReview(html, { original, facts = "", others = [], swap = ""
         problems.push(`the link ${m[1]} is missing`)
     }
     const found = labels(html)
-    if (found.join("|") !== LABELS.join("|")) problems.push(`the labels should be ${LABELS.join(" → ")}, they are ${found.join(" → ") || "none"}`)
-    for (const label of LABELS) if (!new RegExp(`<p>\\s*<strong>${label}<\\/strong>\\s*<\\/p>`).test(html)) problems.push(`"${label}" should be a line of its own: <p><strong>${label}</strong></p>`)
-    for (const [label, min, max] of [["Key features", 4, 6], ["Pros", 3, 6], ["Cons", 2, 5]]) {
-        const items = listAfter(html, label)
-        if (!items) { problems.push(`the ${label.toLowerCase()} should be a <ul> right after the "${label}" line`); continue }
-        if (items.length < min || items.length > max) problems.push(`${items.length} ${label.toLowerCase()} (${min} to ${max})`)
-        for (const item of items) {
-            if (!/^\s*<strong>[^<]+:<\/strong>/.test(item)) problems.push(`"${text(item).slice(0, 40)}…" (${label.toLowerCase()}) should start with a bold lead-in ending in a colon`)
-            if (words(text(item)).length > 40) problems.push(`"${text(item).slice(0, 40)}…" (${label.toLowerCase()}) is longer than 40 words`)
+    if (free) {
+        const count = words(text(html)).length
+        if (count < 250) problems.push(`only ${count} words; explain what the tool is like to use (250 or more)`)
+        const old = found.filter(l => !LABELS.includes(l))
+        if (old.length) problems.push(`leftover labels: ${old.join(", ")}`)
+    } else {
+        if (found.join("|") !== LABELS.join("|")) problems.push(`the labels should be ${LABELS.join(" → ")}, they are ${found.join(" → ") || "none"}`)
+        for (const label of LABELS) if (!new RegExp(`<p>\\s*<strong>${label}<\\/strong>\\s*<\\/p>`).test(html)) problems.push(`"${label}" should be a line of its own: <p><strong>${label}</strong></p>`)
+        for (const [label, min, max] of [["Key features", 4, 6], ["Pros", 3, 6], ["Cons", 2, 5]]) {
+            const items = listAfter(html, label)
+            if (!items) { problems.push(`the ${label.toLowerCase()} should be a <ul> right after the "${label}" line`); continue }
+            if (items.length < min || items.length > max) problems.push(`${items.length} ${label.toLowerCase()} (${min} to ${max})`)
+            for (const item of items) {
+                if (!/^\s*<strong>[^<]+:<\/strong>/.test(item)) problems.push(`"${text(item).slice(0, 40)}…" (${label.toLowerCase()}) should start with a bold lead-in ending in a colon`)
+                if (words(text(item)).length > 40) problems.push(`"${text(item).slice(0, 40)}…" (${label.toLowerCase()}) is longer than 40 words`)
+            }
         }
     }
-    const price = String(html).split(/<p>\s*<strong>Price and plans<\/strong>\s*<\/p>/)[1]
+    const price = free ? undefined : String(html).split(/<p>\s*<strong>Price and plans<\/strong>\s*<\/p>/)[1]
     if (price !== undefined && !/<p>|<li>/.test(price)) problems.push("the price and plans need a sentence or a list")
     const plain = text(html)
     if (/,\s*not\s+\w|\s[—–-]\s*not\s|\bnot (just |only )?[^.,;]{1,60},? but\b|\bisn't [^.;]{1,40}; it's\b/i.test(plain)) problems.push(`it uses an "X, not Y" construction`)
     const hype = plain.match(/\b(game[- ]changer|unlock|leverag\w*|supercharg\w*|seamless\w*|robust|in today's fast-paced)\b/i)
     if (hype) problems.push(`"${hype[0]}"`)
-    for (const n of new Set(plain.match(/\$?\d[\d,.]*\+?%?/g) ?? [])) {
+    for (const n of new Set(plain.match(/(?<![A-Za-z\d,.])\$?\d[\d,.]*\+?%?/g) ?? [])) {
         const bare = n.replace(/[.,]$/, "")
         if (/^\d{1,2}$/.test(bare) && Number(bare) <= 20) continue
         if (!facts.includes(bare.replace(/^\$/, "")) && !facts.includes(bare)) problems.push(`"${bare}" isn't in the fact sheet`)

@@ -173,7 +173,9 @@ Every post opens with a "Key takeaways" box: 3–5 one-sentence takeaways (at mo
 
 ## Tool reviews in best-software posts
 
-Each review in a "best software" post has the same shape:
+**The Momos section is written freely.** It has no fixed labels or order. It explains, for that post's reader, how Momos handles the exact problem they came with: what comes in, what Alfie does, what a person decides, what it can't do. One or two customer results told as short stories, honest advice on who should pick something else, 380–700 words, in the voice of a person talking. Every post's section opens differently and is shaped differently. Facts come from `blog-migration/tools/momos.json`. Good examples: `reviews/best-fast-food-restaurant-software/01-momos.html` and `reviews/podium-alternatives/01-momos.html`.
+
+Reviews of other tools can be written freely in the same way, or use the older labeled shape:
 
 1. **Intro**: one or two paragraphs that open with the tool's name linked to its website ("[Salesflare](https://salesflare.com/) is a sales CRM built for…"), saying what it is, who it's for and what it does, angled to the post's topic. The section's images and internal links stay.
 2. **Key features**: a 4–6 item list, each item a bold lead-in with a colon ("**Automated CRM data input:** …").
