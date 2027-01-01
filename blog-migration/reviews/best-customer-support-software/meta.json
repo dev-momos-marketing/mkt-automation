@@ -2,27 +2,30 @@
  "fields": {
   "Title": [
    [
-    "24 Best Customer Support Software",
-    "18 Best Customer Support Software"
+    "18 Best",
+    "19 Best"
    ]
   ],
   "Description": [
    [
-    "The 20 best customer support software",
-    "The 18 best customer support software"
+    "The 18 best",
+    "The 19 best"
    ]
   ]
  },
  "text": [
   [
-   "The 24 Best Customer Support Software For Restaurants",
-   "The 18 Best Customer Support Software For Restaurants"
+   "The 18 Best Customer Support Software",
+   "The 19 Best Customer Support Software"
   ],
   [
-   "list of the 40 best customer support software",
-   "list of the 18 best customer support software"
+   "list of the 18 best customer support software",
+   "list of the 19 best customer support software"
   ]
  ],
+ "add": {
+  "19": "MagpieReply"
+ },
  "swap": {
   "13": "Ada"
  }

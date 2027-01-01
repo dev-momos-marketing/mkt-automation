@@ -1,0 +1,61 @@
+{
+ "name": "RiseLocale",
+ "website": "https://riselocale.com/",
+ "oneLiner": "AI receptionist for local businesses. It answers phone calls 24/7, answers questions, books appointments, takes pickup orders and transfers urgent calls.",
+ "bestFor": "Independent restaurants and small groups in the US that miss calls and take simple pickup orders or bookings by phone.",
+ "customers": [],
+ "updates": [],
+ "features": [
+  "Answers 24/7; you choose how calls are handled after closing",
+  "Drafts its greeting and answers from your website, for you to review",
+  "Pickup orders by phone: reads the order back and waits for a yes; with Square it uses your real Square menu and gives a total",
+  "Bookings in a built-in calendar, one per location, offering only open times, with a six-character code and a text confirmation",
+  "Transfers to named staff when a caller asks, the call is urgent or a handoff rule applies; takes a message if nobody picks up",
+  "Text alerts to up to five phones per location when someone needs a call back or places an order",
+  "43 languages, up to six per receptionist",
+  "Recording and transcript of every call; Insights lists questions it couldn't answer; nightly summary by email",
+  "Updates by chatting with Claude",
+  "One agent can serve all locations, with separate numbers, hours, staff, booking and order settings"
+ ],
+ "featuresSource": [
+  "https://riselocale.com/",
+  "https://riselocale.com/docs/pickup-orders",
+  "https://riselocale.com/docs/bookings",
+  "https://riselocale.com/docs/transfers-and-alerts",
+  "https://riselocale.com/docs/languages",
+  "https://riselocale.com/docs/locations",
+  "https://riselocale.com/docs/claude"
+ ],
+ "cons": [
+  {
+   "text": "Connects to Square and Claude only; Toast, Clover and OpenTable don't connect yet",
+   "source": "https://riselocale.com/docs/limits"
+  },
+  {
+   "text": "Orders are pickup only and customers pay on arrival; no delivery or card payments by phone",
+   "source": "https://riselocale.com/docs/pickup-orders"
+  },
+  {
+   "text": "Square orders arrive unpaid and don't show on the register until paid, so staff work from a text and ring the order up at pickup",
+   "source": "https://riselocale.com/blog/best-ai-phone-ordering-systems-for-restaurants"
+  },
+  {
+   "text": "Local US numbers only; inbound calls only; no reply to texts",
+   "source": "https://riselocale.com/docs/limits"
+  },
+  {
+   "text": "One calendar per location with one booking length; no reminder texts or deposits",
+   "source": "https://riselocale.com/docs/bookings"
+  },
+  {
+   "text": "Calls are always recorded; this can't be turned off",
+   "source": "https://riselocale.com/docs/privacy"
+  }
+ ],
+ "pricing": {
+  "text": "Priced per location by calls answered; every plan has every feature. Spam, test calls and calls under 15 seconds are free; going over never costs more than the next plan up. 14-day free trial, no card; it then keeps answering for at least two more weeks or until 60 free calls. The site says prices are being finalized; contact the company for 20+ locations.",
+  "source": "https://riselocale.com/pricing.html",
+  "checked": "2027-01"
+ },
+ "notes": "No published customers, reviews or G2 rating found on its site. Everything here is from the company's own pages; the product wasn't tested."
+}

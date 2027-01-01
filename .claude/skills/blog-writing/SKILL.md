@@ -173,7 +173,9 @@ Every post opens with a "Key takeaways" box: 3–5 one-sentence takeaways (at mo
 
 ## Tool reviews in best-software posts
 
-Each review in a "best software" post has the same shape:
+**The Momos section is a detailed product description.** It opens with "Momos is a…", using a category that fits the post's topic, and describes the features that matter to that post's reader under 3 to 6 descriptive `<h3>` headings: what data comes in, what the AI does, which rules and limits exist, what the user sees. The feature closest to the topic comes first and gets the most detail. One or two customer results in a sentence each, then who it suits, its limits, and pricing and setup. Professional and factual: no stories, scenes, jokes or opinions. 400–650 words, no fixed labels. Facts come from `blog-migration/tools/momos.json`. Good examples: `reviews/best-restaurant-reputation-management-software/01-momos.html` and `reviews/chatbot-for-restaurants/01-momos.html`.
+
+Reviews of other tools can be written freely in the same way, or use the older labeled shape:
 
 1. **Intro**: one or two paragraphs that open with the tool's name linked to its website ("[Salesflare](https://salesflare.com/) is a sales CRM built for…"), saying what it is, who it's for and what it does, angled to the post's topic. The section's images and internal links stay.
 2. **Key features**: a 4–6 item list, each item a bold lead-in with a colon ("**Automated CRM data input:** …").

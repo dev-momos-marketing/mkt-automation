@@ -1,0 +1,33 @@
+{
+ "fields": {
+  "Title": [
+   [
+    "16 Best",
+    "17 Best"
+   ]
+  ],
+  "Description": [
+   [
+    "The 16 best",
+    "The 17 best"
+   ]
+  ]
+ },
+ "text": [
+  [
+   "here are 16 AI software best suited",
+   "here are 17 AI software best suited"
+  ]
+ ],
+ "add": {
+  "17": "RiseLocale"
+ },
+ "embedText": {
+  "D71RonTgh": [
+   [
+    "<tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px;\"><a href=\"#th-16\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">Lineup.ai</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">Inventory &amp; Food Cost</td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">AI demand forecasting for prep, ordering and labor</td>\n    </tr>",
+    "<tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px;\"><a href=\"#th-16\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">Lineup.ai</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">Inventory &amp; Food Cost</td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">AI demand forecasting for prep, ordering and labor</td>\n    </tr>\n    <tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px;\"><a href=\"#th-17\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">RiseLocale</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">Phone answering</td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">AI receptionist for calls, bookings and pickup orders</td>\n    </tr>"
+   ]
+  ]
+ }
+}

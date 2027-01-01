@@ -1,0 +1,59 @@
+{
+ "name": "MagpieReply",
+ "website": "https://magpiereply.com/",
+ "oneLiner": "Customer support software with an AI agent, Magpie, a voice agent and a shared inbox. It checks each chat and email reply against your own content before it goes out.",
+ "bestFor": "Small and mid-sized teams that want AI to answer everyday questions on chat, email, messaging apps and the phone, with staff approval first.",
+ "customers": [],
+ "updates": [
+  {
+   "date": "2026-12",
+   "text": "December 2026: procedures and escalation rules (15th), monthly spending limit (20th), business hours for the agent, translation and a Cal.com calendar connection (27th).",
+   "source": "https://magpiereply.com/changelog/"
+  }
+ ],
+ "features": [
+  "Shared inbox for 11 channels: website chat, email, WhatsApp, Instagram, Messenger, Telegram, LINE, SMS, TikTok, X and an API channel",
+  "AI agent that learns from your website (read again every day), help articles and files (up to 5 websites of 50 pages each and 50 files)",
+  "Fact check: each claim is matched to a source, and a reply with an unsupported claim waits for a person",
+  "Draft mode, where staff send each reply; Auto unlocks for an inbox after a replay test of 10 or more past replies with at least 90% passing",
+  "Procedures: steps in plain words, followed in order",
+  "Voice agent answers the phone, takes messages and transfers calls, in about 40 languages",
+  "Handoffs with a note for the team",
+  "Help center, automations, macros and reports",
+  "Lookups in Stripe, Linear, Cal.com and your own API, read-only in Stripe and Linear",
+  "Monthly spending cap"
+ ],
+ "featuresSource": [
+  "https://magpiereply.com/",
+  "https://magpiereply.com/pricing/",
+  "https://magpiereply.com/voice/",
+  "https://magpiereply.com/channels/",
+  "https://magpiereply.com/features/draft-and-auto/",
+  "https://magpiereply.com/integrations/",
+  "https://magpiereply.com/security/"
+ ],
+ "cons": [
+  {
+   "text": "No restaurant integrations listed (POS, online ordering, delivery apps, loyalty, review sites); HubSpot and Shopify are marked as coming",
+   "source": "https://magpiereply.com/integrations/"
+  },
+  {
+   "text": "Conversations and phone minutes share one pool of credits",
+   "source": "https://magpiereply.com/pricing/"
+  },
+  {
+   "text": "Refunds are never issued by the AI; a person decides",
+   "source": "https://magpiereply.com/security/"
+  },
+  {
+   "text": "New product: several core features, such as procedures, arrived in December 2026",
+   "source": "https://magpiereply.com/changelog/"
+  }
+ ],
+ "pricing": {
+  "text": "Starter $49 a month with 300 credits ($44 billed yearly), Growth $149 with 1,000 credits ($134), Business $399 with 3,000 credits ($359). One credit is one AI conversation, covering 7 days, or one phone minute. 100 extra credits cost $20. Every plan has every feature and unlimited teammates. Conversations the team handles alone are free. 14-day free trial, no card.",
+  "source": "https://magpiereply.com/pricing/",
+  "checked": "2027-01"
+ },
+ "notes": "No published customers, reviews or G2 rating found on its site. Everything here is from the company's own pages; the product wasn't tested."
+}

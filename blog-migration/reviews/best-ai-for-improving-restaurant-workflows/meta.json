@@ -1,0 +1,27 @@
+{
+ "fields": {
+  "Title": [
+   [
+    "16 Best",
+    "17 Best"
+   ]
+  ]
+ },
+ "text": [
+  [
+   "here are 16 AI tools best suited",
+   "here are 17 AI tools best suited"
+  ]
+ ],
+ "add": {
+  "17": "RiseLocale"
+ },
+ "embedText": {
+  "igpab3BON": [
+   [
+    "<tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px;\"><a href=\"#th-16\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">Marqii</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">Listings &amp; Content</td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">Menus, listings, reviews and social in one place</td>\n    </tr>",
+    "<tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px;\"><a href=\"#th-16\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">Marqii</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">Listings &amp; Content</td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">Menus, listings, reviews and social in one place</td>\n    </tr>\n    <tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px;\"><a href=\"#th-17\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">RiseLocale</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">Phone answering</td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">AI receptionist for calls, bookings and pickup orders</td>\n    </tr>"
+   ]
+  ]
+ }
+}

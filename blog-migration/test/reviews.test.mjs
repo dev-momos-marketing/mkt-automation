@@ -1,7 +1,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { readFile, readdir } from "node:fs/promises"
-import { checkReview, labels, sections, sharedRuns, uniquePart } from "../scripts/reviews.mjs"
+import { addSlots, checkReview, fixText, labels, sections, sharedRuns, uniquePart } from "../scripts/reviews.mjs"
 import { checkPost } from "../scripts/posts.mjs"
 
 const original = '<h2 dir="auto">2. Zendesk</h2><p><br></p><img alt width="1470" height="791" src="https://framerusercontent.com/images/abc.png"><p>Old intro.</p><ul><li><p><strong>What you can do with Zendesk:</strong> old.</p></li><li><p><strong>Why Zendesk stands out:</strong> old.</p></li><li><p><strong>It\'s best for:</strong> old.</p></li><li><p><strong>Pricing:</strong> old.</p></li></ul><p><strong>Website:</strong> <a href="https://www.zendesk.com/">Zendesk</a></p>'
@@ -72,6 +72,19 @@ test("checkReview reports missing assets, wrong labels, a missing list, unsource
     assert.deepEqual(checkReview(good, { original: framerWebsite, facts }), [])
 })
 
+test("a review without the four labels is written freely, with its facts, assets and wording still checked", () => {
+    const filler = Array.from({ length: 30 }, (_, i) => `<p>Point ${"abcdefghij"[i % 10]}${"klm"[i % 3]} explains how a support lead would spend one shift with it.</p>`).join("\n")
+    const free = `<h2>2. Zendesk</h2>
+<p>If your inbox has turned into a wall of tickets, <a href="https://www.zendesk.com/">Zendesk</a> was made for that day.</p>
+<img alt="Zendesk" width="1470" height="791" src="https://framerusercontent.com/images/abc.png">
+<h3>Where it helps most</h3>
+${filler}`
+    assert.deepEqual(checkReview(free, { original, facts }), [])
+    const problems = checkReview(free.replace(/<img[^>]*>/, "").replace("that day", "that day, not every day, for $49").replace(filler, ""), { original, facts }).join("\n")
+    for (const part of ["image", "$49", "X, not Y", "250 or more"]) assert.ok(problems.includes(part), part)
+    assert.match(checkReview(free.replace('href="https://www.zendesk.com/"', 'href="/blog/x"'), { original, facts }).join(), /link the tool's website/)
+})
+
 test("checkReview doesn't count lead-ins or the price and plans toward copied text", () => {
     const other = good.replace("is a service suite for support teams", "helps service teams answer guests").replace("Zendesk shares prices on request.", "Zendesk shares prices on request.")
     assert.deepEqual(checkReview(good, { original, facts, others: [other.replace(/<p><a[^]*?<\/p>/, "<p>Another tool entirely, written in other words.</p>").replace(/<li><strong>([^<]+)<\/strong>[^<]*<\/li>/g, "<li><strong>$1</strong> different words here.</li>")] }), [])
@@ -94,4 +107,21 @@ test("checkReview lets a different tool take a slot with swap", () => {
     const adaFacts = '{"website": "https://www.ada.cx/"}'
     assert.match(checkReview(ada, { original, facts: adaFacts }).join(), /heading should be "2. Zendesk"/)
     assert.deepEqual(checkReview(ada, { original, facts: adaFacts, swap: "2. Ada" }), [])
+})
+
+test("addSlots makes room for a new tool after the last number, once", () => {
+    const parts = sections("<p>Intro</p><h2>1. Momos</h2><p>a</p><h2>2. Zendesk</h2><p>b</p><h2>FAQ</h2>")
+    const { parts: out, problems } = addSlots(parts, { 3: "RiseLocale" })
+    assert.deepEqual(problems, [])
+    assert.deepEqual(out.map(p => p.heading), ["", "1. Momos", "2. Zendesk", "3. RiseLocale", "FAQ"])
+    assert.equal(addSlots(out, { 3: "RiseLocale" }).parts.length, out.length)
+    assert.match(addSlots(parts, { 2: "RiseLocale" }).problems.join(), /already "2. Zendesk"/)
+    assert.match(addSlots(parts, { 9: "RiseLocale" }).problems.join(), /no number 8/)
+})
+
+test("fixText replaces once and can run twice", () => {
+    const once = fixText("<tr>a</tr>", "<tr>a</tr>", "<tr>a</tr><tr>$1</tr>")
+    assert.equal(once, "<tr>a</tr><tr>$1</tr>")
+    assert.equal(fixText(once, "<tr>a</tr>", "<tr>a</tr><tr>$1</tr>"), once)
+    assert.equal(fixText("x", "y", "z"), null)
 })

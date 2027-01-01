@@ -3,7 +3,9 @@
 //   <NN>-<tool>.html  replaces the section from the "NN. Tool" heading to the next heading
 //   meta.json         {"fields": {"Title": [[from, to]]}, "text": [[from, to]], "swap": {"13": "Ada"}}:
 //                     exact text fixes in string fields and in the rest of the post (e.g. "24 Best" →
-//                     "18 Best"), and slots where a different tool replaces the reviewed one
+//                     "18 Best"), and slots where a different tool replaces the reviewed one.
+//                     "add": {"16": "RiseLocale"} puts a new tool after number 15, and
+//                     "embedText": {"<ID>": [[from, to]]} fixes text in an embed (e.g. a new table row)
 //   embeds/<ID>.html  replaces that embed's code in the Embeds field
 // Each review is checked first: same heading, images, embeds and links as the section it replaces,
 // the tool's name linked to its website, the Key features, Pros, Cons and Price and plans lists,
@@ -14,7 +16,7 @@
 import { readFile, readdir } from "node:fs/promises"
 import { COLLECTION, FIELD_NAMES } from "./lib.mjs"
 import { embedsField, parseEmbedsField } from "./merge.mjs"
-import { checkReview, sections } from "./reviews.mjs"
+import { addSlots, checkReview, fixText, sections } from "./reviews.mjs"
 import { openBlogSession } from "./session.mjs"
 
 const args = process.argv.slice(2)
@@ -51,7 +53,8 @@ try {
         const item = items.find(i => i.slug === slug)
         if (!item) { problems.push(`${slug}: no post with this slug`); continue }
         const entry = item.fieldData[content.id] ?? {}
-        const parts = sections(entry.value ?? "")
+        const { parts, problems: slotProblems } = addSlots(sections(entry.value ?? ""), plan.meta.add)
+        problems.push(...slotProblems.map(p => `${slug}: ${p}`))
         const changed = []
         for (const review of plan.reviews) {
             const at = parts.findIndex(p => p.n === review.n)
@@ -62,7 +65,8 @@ try {
             // Other reviews on the blog, minus the posts being rewritten now (their new reviews count instead).
             const others = allReviews.filter(r => !plans.has(r.slug)).map(r => r.html)
                 .concat([...plans.values()].flatMap(p => p.reviews).filter(r => r !== review).map(r => r.html))
-            const swap = plan.meta.swap?.[String(review.n)] ? `${review.n}. ${plan.meta.swap[String(review.n)]}` : ""
+            const tool = plan.meta.swap?.[String(review.n)] ?? plan.meta.add?.[String(review.n)]
+            const swap = tool ? `${review.n}. ${tool}` : ""
             const found = checkReview(review.html, { original: parts[at].html, facts, others, swap })
             if (found.length) { problems.push(...found.map(p => `${slug}/${review.file}: ${p}`)); continue }
             parts[at] = { ...parts[at], html: review.html.trim().replace(/>\s*\n\s*</g, "><") }
@@ -90,6 +94,13 @@ try {
         let embedsChanged = false
         for (const [id, code] of plan.embeds) {
             if (codes.get(id) !== code) { codes.set(id, code); embedsChanged = true; changed.push(`embed ${id}`) }
+        }
+        for (const [id, pairs] of Object.entries(plan.meta.embedText ?? {})) {
+            for (const [from, to] of pairs) {
+                const fixed = fixText(codes.get(id) ?? "", from, to)
+                if (fixed === null) problems.push(`${slug}: the embed ${id} doesn't contain "${from.slice(0, 80)}"`)
+                else if (fixed !== codes.get(id)) { codes.set(id, fixed); embedsChanged = true; changed.push(`embed ${id} text`) }
+            }
         }
         if (embedsChanged) fieldData[embedsDef.id] = { type: "string", value: embedsField([...codes].map(([id, code]) => ({ id, html: code }))) }
         if (html !== String(entry.value ?? "")) {

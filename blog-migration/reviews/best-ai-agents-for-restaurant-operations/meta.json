@@ -1,0 +1,37 @@
+{
+ "fields": {
+  "Title": [
+   [
+    "16 Best",
+    "17 Best"
+   ]
+  ],
+  "Description": [
+   [
+    "The 16 best",
+    "The 17 best"
+   ]
+  ]
+ },
+ "text": [
+  [
+   "16 software that we highly recommend",
+   "17 software that we highly recommend"
+  ],
+  [
+   "list of 16 restaurant operations software",
+   "list of 17 restaurant operations software"
+  ]
+ ],
+ "add": {
+  "17": "RiseLocale"
+ },
+ "embedText": {
+  "tgms7XV5U": [
+   [
+    "<tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px;\"><a href=\"#th-16\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">Tenzo</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">Unified operational dashboard &amp; performance benchmarking</td>\n    </tr>",
+    "<tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px;\"><a href=\"#th-16\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">Tenzo</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">Unified operational dashboard &amp; performance benchmarking</td>\n    </tr>\n    <tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px;\"><a href=\"#th-17\" style=\"color:#D73E33; text-decoration:underline; text-underline-offset:3px; font-weight:500;\">RiseLocale</a></td>\n      <td style=\"padding:16px 20px; font-size:15px; color:#353D4D; border-left:1px solid #EFEFEF;\">AI receptionist for phone calls, bookings and pickup orders</td>\n    </tr>"
+   ]
+  ]
+ }
+}

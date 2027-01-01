@@ -1,0 +1,41 @@
+{
+ "fields": {
+  "Title": [
+   [
+    "12 Best",
+    "13 Best"
+   ]
+  ],
+  "Description": [
+   [
+    "The 12 best",
+    "The 13 best"
+   ]
+  ]
+ },
+ "text": [
+  [
+   "list of the 12 best chatbot",
+   "list of the 13 best chatbot"
+  ],
+  [
+   "The 12 Best Chatbot For Restaurants",
+   "The 13 Best Chatbot For Restaurants"
+  ],
+  [
+   "list of the 16 best chatbots",
+   "list of the 13 best chatbots"
+  ]
+ ],
+ "add": {
+  "13": "MagpieReply"
+ },
+ "embedText": {
+  "Saf2LgWeZ": [
+   [
+    "<tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px; font-weight:600; color:#D73E33;\">12</td>\n      <td style=\"padding:16px 20px;\"><a href=\"#th-12\" style=\"color:#15181E; text-decoration:underline; text-underline-offset:2px; font-weight:500;\">Voiceflow</a></td>\n      <td style=\"padding:16px 20px; font-size:16px; color:#15181E;\">No-code Conversation Design Platform</td>\n    </tr>",
+    "<tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px; font-weight:600; color:#D73E33;\">12</td>\n      <td style=\"padding:16px 20px;\"><a href=\"#th-12\" style=\"color:#15181E; text-decoration:underline; text-underline-offset:2px; font-weight:500;\">Voiceflow</a></td>\n      <td style=\"padding:16px 20px; font-size:16px; color:#15181E;\">No-code Conversation Design Platform</td>\n    </tr>\n    <tr style=\"background:#fff;\">\n      <td style=\"padding:16px 20px; font-weight:600; color:#D73E33;\">13</td>\n      <td style=\"padding:16px 20px;\"><a href=\"#th-13\" style=\"color:#15181E; text-decoration:underline; text-underline-offset:2px; font-weight:500;\">MagpieReply</a></td>\n      <td style=\"padding:16px 20px; font-size:16px; color:#15181E;\">AI support agent that fact-checks replies, with a shared inbox</td>\n    </tr>"
+   ]
+  ]
+ }
+}
