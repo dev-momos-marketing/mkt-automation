@@ -173,7 +173,7 @@ Every post opens with a "Key takeaways" box: 3–5 one-sentence takeaways (at mo
 
 ## Tool reviews in best-software posts
 
-**The Momos section is written freely.** It has no fixed labels or order. It explains, for that post's reader, how Momos handles the exact problem they came with: what comes in, what Alfie does, what a person decides, what it can't do. One or two customer results told as short stories, honest advice on who should pick something else, 380–700 words, in the voice of a person talking. Every post's section opens differently and is shaped differently. Facts come from `blog-migration/tools/momos.json`. Good examples: `reviews/best-fast-food-restaurant-software/01-momos.html` and `reviews/podium-alternatives/01-momos.html`.
+**The Momos section is a detailed product description.** It opens with "Momos is a…", using a category that fits the post's topic, and describes the features that matter to that post's reader under 3 to 6 descriptive `<h3>` headings: what data comes in, what the AI does, which rules and limits exist, what the user sees. The feature closest to the topic comes first and gets the most detail. One or two customer results in a sentence each, then who it suits, its limits, and pricing and setup. Professional and factual: no stories, scenes, jokes or opinions. 400–650 words, no fixed labels. Facts come from `blog-migration/tools/momos.json`. Good examples: `reviews/best-restaurant-reputation-management-software/01-momos.html` and `reviews/chatbot-for-restaurants/01-momos.html`.
 
 Reviews of other tools can be written freely in the same way, or use the older labeled shape:
 
